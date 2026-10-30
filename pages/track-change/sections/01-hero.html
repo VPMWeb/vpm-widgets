@@ -1,7 +1,9 @@
 <!-- Track Change: hero. Paste order: see PASTE-ORDER.md. Image paths: swap assets/ for vpm.org media URLs before ship. -->
 <style>
+/* own margin/padding/border per element, so host element rules can't move anything */
+.vpm-tc-hero__inner,.vpm-tc-hero__text,.vpm-tc-hero__title,.vpm-tc-hero__art{margin:0;padding:0;border:0}
 .vpm-tc-hero{--vpm-tc-navy:#161032;--vpm-tc-red:#d6433e;--vpm-tc-lavender:#e8ebf7;--vpm-tc-ink:#4e4e4e;--vpm-tc-teal:#73eedc;--vpm-tc-white:#ffffff;
-  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;background:var(--vpm-tc-navy);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
+  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;margin:0;border:0;background:var(--vpm-tc-navy);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
 .vpm-tc-hero *,.vpm-tc-hero *::before,.vpm-tc-hero *::after{box-sizing:border-box}
 .vpm-tc-hero__inner{max-width:1080px;margin:0 auto}
 .vpm-tc-hero img{display:block;max-width:100%;height:auto}
@@ -14,13 +16,15 @@
 .vpm-tc-hero__btn:hover{background:var(--vpm-tc-lavender)}
 .vpm-tc-hero__btn:focus-visible{outline-color:var(--vpm-tc-white)}
 .vpm-tc-hero__art{width:100%}
+.vpm-tc-hero__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;font-size:16px}
+.vpm-tc-hero__btn{position:relative}
 @media (max-width:720px){.vpm-tc-hero{padding:40px 24px}.vpm-tc-hero__inner{grid-template-columns:1fr;gap:32px}.vpm-tc-hero__title{font-size:28px}.vpm-tc-hero__art{order:-1}}
 </style>
 <section class="vpm-tc-hero" aria-labelledby="vpm-tc-hero-title">
   <div class="vpm-tc-hero__inner">
     <div class="vpm-tc-hero__text">
       <h2 class="vpm-tc-hero__title" id="vpm-tc-hero-title">From a studio inside the walls of Richmond City Jail, hear the soundtrack to rebuilding a life after being incarcerated in America.</h2>
-      <a class="vpm-tc-hero__btn" href="https://www.npr.org/podcasts/510378/track-change" target="_blank" rel="noopener">Subscribe Now<span class="vpm-tc-hero__sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> (opens in a new tab)</span></a>
+      <a class="vpm-tc-hero__btn" href="https://www.npr.org/podcasts/510378/track-change" target="_blank" rel="noopener">Subscribe Now<span class="vpm-tc-hero__sr"> (opens in a new tab)</span></a>
     </div>
     <img class="vpm-tc-hero__art" src="assets/track-change-art.jpg" width="1024" height="1024" alt="Track Change podcast artwork: red type over piano keys and sound-wave lines, Volume 1">
   </div>

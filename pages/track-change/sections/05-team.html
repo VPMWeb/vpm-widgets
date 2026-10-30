@@ -1,13 +1,15 @@
 <!-- Track Change: team. Paste order: see PASTE-ORDER.md. Image paths: swap assets/ for vpm.org media URLs before ship. -->
 <style>
+/* own margin/padding/border per element, so host element rules can't move anything */
+.vpm-tc-team__inner,.vpm-tc-team__title,.vpm-tc-team__list,.vpm-tc-team__card,.vpm-tc-team__role,.vpm-tc-team__name,.vpm-tc-team__img,.vpm-tc-team__bio,.vpm-tc-team__ack,.vpm-tc-team__ack-title,.vpm-tc-team__ack-p{margin:0;padding:0;border:0}
 .vpm-tc-team{--vpm-tc-navy:#161032;--vpm-tc-red:#d6433e;--vpm-tc-lavender:#e8ebf7;--vpm-tc-ink:#4e4e4e;--vpm-tc-teal:#73eedc;--vpm-tc-white:#ffffff;
-  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;background:var(--vpm-tc-lavender);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
+  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;margin:0;border:0;background:var(--vpm-tc-lavender);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
 .vpm-tc-team *,.vpm-tc-team *::before,.vpm-tc-team *::after{box-sizing:border-box}
 .vpm-tc-team__inner{max-width:1080px;margin:0 auto}
 .vpm-tc-team img{display:block;max-width:100%;height:auto}
 
 .vpm-tc-team__title{margin:0 0 32px;font:italic 400 28px/1.3 var(--vpm-tc-sans);color:var(--vpm-tc-navy);text-align:center}
-.vpm-tc-team__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px}
+.vpm-tc-team__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px;align-items:start}
 .vpm-tc-team__card{margin:0;padding:24px;background:var(--vpm-tc-white)}
 .vpm-tc-team__role{margin:0 0 4px;font:600 13px/1.4 var(--vpm-tc-sans);letter-spacing:.08em;color:var(--vpm-tc-navy)}
 .vpm-tc-team__name{margin:0 0 16px;font:italic 400 22px/1.3 var(--vpm-tc-sans);color:var(--vpm-tc-navy)}

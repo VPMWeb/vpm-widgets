@@ -1,7 +1,9 @@
 <!-- Track Change: about. Paste order: see PASTE-ORDER.md. Image paths: swap assets/ for vpm.org media URLs before ship. -->
 <style>
+/* own margin/padding/border per element, so host element rules can't move anything */
+.vpm-tc-about__inner,.vpm-tc-about__title,.vpm-tc-about__p,.vpm-tc-about__host,.vpm-tc-about__photo,.vpm-tc-about__host-text,.vpm-tc-about__name{margin:0;padding:0;border:0}
 .vpm-tc-about{--vpm-tc-navy:#161032;--vpm-tc-red:#d6433e;--vpm-tc-lavender:#e8ebf7;--vpm-tc-ink:#4e4e4e;--vpm-tc-teal:#73eedc;--vpm-tc-white:#ffffff;
-  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;background:var(--vpm-tc-white);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
+  --vpm-tc-sans:'Public Sans','GT America','Helvetica Neue',Arial,sans-serif;box-sizing:border-box;margin:0;border:0;background:var(--vpm-tc-white);font-family:var(--vpm-tc-sans);color:var(--vpm-tc-ink);padding:64px 24px}
 .vpm-tc-about *,.vpm-tc-about *::before,.vpm-tc-about *::after{box-sizing:border-box}
 .vpm-tc-about__inner{max-width:1080px;margin:0 auto}
 .vpm-tc-about img{display:block;max-width:100%;height:auto}
@@ -23,8 +25,8 @@
     <p class="vpm-tc-about__p">In each music-infused episode of this documentary series, host and trailblazing hip-hop artist Speech Thomas meets a musician at a crossroads in their uphill struggle for freedom, learns what brought them to this inflection point, and helps them record a song that captures this critical moment in their life.</p>
     <p class="vpm-tc-about__p">From soulful country to fiery hip-hop and haunting R&amp;B, this music affirms the lives of people who are written off by society. And amidst a re-entry crisis afflicting millions of Americans every year, these intimate stories from behind the walls of Richmond City Jail ask: What does it take to rebuild a life after incarceration?</p>
     <div class="vpm-tc-about__host">
-      <img src="assets/speech-thomas.jpg" width="600" height="750" alt="Speech Thomas, host of Track Change, smiling in sunglasses and a burgundy jacket" loading="lazy">
-      <div>
+      <img class="vpm-tc-about__photo" src="assets/speech-thomas.jpg" width="600" height="750" alt="Speech Thomas, host of Track Change, smiling in sunglasses and a burgundy jacket" loading="lazy">
+      <div class="vpm-tc-about__host-text">
         <h3 class="vpm-tc-about__name">Track Change is hosted by Speech Thomas</h3>
         <p class="vpm-tc-about__p">Todd “Speech” Thomas is an award-winning artist, consistently pushing the artistic and social envelope. From writing some of the most iconic hip-hop songs to leading the trailblazing two-time Grammy Award winning group, Arrested Development, to superstardom, this Milwaukee native has been a ground-breaking force in hip-hop culture since 1991.</p>
         <a class="vpm-tc-about__btn" href="#tc-team">Track Change Team Bios</a>

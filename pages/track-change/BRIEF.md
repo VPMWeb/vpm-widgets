@@ -11,7 +11,7 @@ A listener hears about *Track Change* from NPR or a friend and lands on the show
 - The show page is live at `vpm.org/show/trakt-change` and renders the archive's content: hero and show description, episode list (intro plus episodes 01 to 05), team and host bios, streaming links (Apple, Spotify, Amazon, Castbox), Support the Show link.
 - Every old trackchange.vpm.org URL redirects to its closest new location.
 - Checked in a real browser at mobile and desktop widths, inside the CMS harness.
-- Looks like the archive (navy hero, red accents, Montserrat/Oxygen type, same section order), not a VPM-branded redesign.
+- Looks like the archive (navy hero, red accents, same section order and layout) using VPM's token fonts, not the archive's Montserrat/Oxygen.
 - Proof of concept first: a working preview (GitHub Pages / share link, plus the draft show post) that Mark can review before any cutover. Nothing goes live or redirects until he approves it.
 - The archive copy stays in `~/Projects/vpm/trackchange-archive/` as a backup (not deployed).
 
@@ -30,6 +30,6 @@ No fixed date. Cutover happens when Mark approves the proof of concept.
 
 ## Open questions
 - **Old-site redirects:** trackchange.vpm.org URLs should land on `/show/trakt-change`, with anchors for episodes and team. Confirm the target for each old URL once the page shape is set.
-- **Palette and fonts:** the archive's colors aren't in `tokens.css`, and Montserrat/Oxygen would be external fonts. Ask first: page-scoped custom properties for the show palette (no raw hex in rules), and self-hosting or system fallbacks for fonts. Needs Mark's approval either way.
+- **Palette and fonts (decided 2026-10-30):** show palette as page-scoped custom properties (no raw hex in rules). Fonts come from VPM's own tokens, not the archive's Montserrat/Oxygen, with the layout kept the same. No new fonts added.
 - **Section split:** which sections map to which page-builder blocks (hero, listen, about/host, streaming links, footer), and does the show template already render a title or footer?
 - **REAL LIFE link:** keep or drop?

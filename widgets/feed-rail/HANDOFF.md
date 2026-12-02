@@ -12,7 +12,7 @@ non-clickable note). Content lives entirely in a `FEED_ITEMS` array near the top
 `<script>` block — editing that list is the whole "no-code" content workflow. Passed
 `/ship-widget`'s CMS harness, a full design critique (2 bugs found and fixed), and a Codex
 second-opinion review (3 more bugs found and fixed, more severe than anything caught earlier —
-see below). Live preview: https://mhdesigns98.github.io/vpm-widgets/widgets/feed-rail/
+see below). Live preview: https://vpmweb.github.io/vpm-widgets/widgets/feed-rail/
 
 ## Decisions made (and why)
 - **Inline config array, not a fetched JSON file or WordPress CPT.** ACF widgets in this repo

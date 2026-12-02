@@ -79,4 +79,4 @@ If a build seems to need a value the tokens don't have, say so rather than inven
 ## Design system source
 
 - Living brand guide: https://claude.ai/design/p/548f9e49-14a7-437d-9bef-9c5aa193f4f8
-- Widget Lab (live): https://mhdesigns98.github.io/vpm-widgets/
+- Widget Lab (live): https://vpmweb.github.io/vpm-widgets/

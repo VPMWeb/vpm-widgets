@@ -39,7 +39,7 @@ find-and-replace, not an archaeology project.
    The harness simulates the parts of Brightspot and WordPress that break widgets. Work the
    full pre-ship checklist in `SHIP-CHECKLIST.md`.
 7. Add a row to `INDEX.md` and to the table in `README.md`.
-8. Open a PR. Pages preview: `https://mhdesigns98.github.io/vpm-widgets/widgets/[slug]/`
+8. Open a PR. Pages preview: `https://vpmweb.github.io/vpm-widgets/widgets/[slug]/`
 
 ## Changing a token or the brand guide
 

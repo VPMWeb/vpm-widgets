@@ -1,7 +1,7 @@
 # Widget Lab
 
 ## Purpose
-This project is for building standalone HTML/CSS/JS embeds and web components for VPM and personal use. It holds two kinds of build in one GitHub repo (https://github.com/mhdesigns98/vpm-widgets): **widgets** (reusable blocks, `widgets/`) and **page builds** (full pages for vpm.org, `pages/`).
+This project is for building standalone HTML/CSS/JS embeds and web components for VPM and personal use. It holds two kinds of build in one GitHub repo (https://github.com/VPMweb/vpm-widgets): **widgets** (reusable blocks, `widgets/`) and **page builds** (full pages for vpm.org, `pages/`).
 
 ## ⚠️ This repo is PUBLIC
 
@@ -96,8 +96,8 @@ see `CONTRIBUTING.md`.
 4. Write a one-paragraph `README.md` describing purpose, source, and usage
 5. **Pre-ship check** (`/ship`) — required before pasting into any CMS, see `SHIP-CHECKLIST.md`
 6. Add a row to `INDEX.md`, then open a PR — this repo is shared and public, don't push to `main`
-7. GitHub Pages preview: `https://mhdesigns98.github.io/vpm-widgets/widgets/[name]/`
-   — to send it to someone, use the share link instead (`/share [name]`): `https://mhdesigns98.github.io/vpm-widgets/share/?w=[name]`
+7. GitHub Pages preview: `https://vpmweb.github.io/vpm-widgets/widgets/[name]/`
+   — to send it to someone, use the share link instead (`/share [name]`): `https://vpmweb.github.io/vpm-widgets/share/?w=[name]`
 
 **If a `BRIEF.md` exists in the widget folder, read it before building** and flag requests that contradict or expand its scope.
 
@@ -185,7 +185,7 @@ need no scroll offset. See `~/Projects/research/vpm-theme-anchor-links.md`.
   rebuilds an existing live page as one build.
 - Measured facts about vpm.org's `wpp-base` theme (root font-size, inherited type, widths) are in
   `HOST-THEME.md`. Read it before building a page's type scale or converting a Rich Text section.
-- GitHub Pages preview: `https://mhdesigns98.github.io/vpm-widgets/pages/[slug]/`
+- GitHub Pages preview: `https://vpmweb.github.io/vpm-widgets/pages/[slug]/`
 
 ## Index
 

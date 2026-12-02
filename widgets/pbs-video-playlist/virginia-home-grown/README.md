@@ -21,11 +21,11 @@ itself by, so the widget posts its real content height to the parent page —
 paste both the iframe and the small listener script together in the ACF code
 block:
 ```html
-<iframe src="https://mhdesigns98.github.io/vpm-widgets/widgets/pbs-video-playlist/virginia-home-grown/" width="100%" height="500" style="border:0;display:block;" title="Virginia Home Grown Episodes"></iframe>
+<iframe src="https://vpmweb.github.io/vpm-widgets/widgets/pbs-video-playlist/virginia-home-grown/" width="100%" height="500" style="border:0;display:block;" title="Virginia Home Grown Episodes"></iframe>
 <script>
 (function () {
   window.addEventListener("message", function (e) {
-    if (e.origin !== "https://mhdesigns98.github.io") return;
+    if (e.origin !== "https://vpmweb.github.io") return;
     if (!e.data || typeof e.data.vpmVhgpHeight !== "number") return;
     document.querySelectorAll('iframe[src*="pbs-video-playlist/virginia-home-grown"]').forEach(function (f) {
       if (f.contentWindow === e.source) f.style.height = e.data.vpmVhgpHeight + "px";

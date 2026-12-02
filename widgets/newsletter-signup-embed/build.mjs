@@ -11,7 +11,7 @@ const src = (p) => readFileSync(join(here, 'src', p), 'utf8');
 const outArg = process.argv.indexOf('--out');
 const out = outArg > -1 ? process.argv[outArg + 1] : here;
 const ASSET_BASE = process.env.ASSET_BASE
-  || 'https://mhdesigns98.github.io/vpm-widgets/widgets/newsletter-signup-embed/assets/';
+  || 'https://vpmweb.github.io/vpm-widgets/widgets/newsletter-signup-embed/assets/';
 
 const BRANDS = JSON.parse(src('brands.json'));
 // Lab preview only: the same block shown in columns of these widths, one per layout tier.

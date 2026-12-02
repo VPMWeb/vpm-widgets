@@ -2,13 +2,13 @@
 
 Standalone HTML/CSS/JS embeds for VPM (vpm.org, Brightspot, WordPress ACF). Every widget must work when pasted into a CMS you don't control, twice on one page, next to hostile CSS.
 
-- Repo: https://github.com/mhdesigns98/vpm-widgets
-- Live previews: https://mhdesigns98.github.io/vpm-widgets/ (each widget at `/widgets/<name>/`)
+- Repo: https://github.com/VPMweb/vpm-widgets
+- Live previews: https://vpmweb.github.io/vpm-widgets/ (each widget at `/widgets/<name>/`)
 
 ## 1. Get running
 
 ```bash
-git clone https://github.com/mhdesigns98/vpm-widgets.git
+git clone https://github.com/VPMweb/vpm-widgets.git
 cd vpm-widgets
 python3 -m http.server 8471
 # widget preview:  http://localhost:8471/widgets/<name>/index.html
@@ -95,7 +95,7 @@ Copy this into your PR.
 3. Copy the tokens you need into the widget's scoped `<style>`.
 4. Build, then run it through the harness and the checklist above.
 5. Add a row to `INDEX.md`.
-6. Open a PR. After merge, the preview appears at `https://mhdesigns98.github.io/vpm-widgets/widgets/<slug>/`.
+6. Open a PR. After merge, the preview appears at `https://vpmweb.github.io/vpm-widgets/widgets/<slug>/`.
 7. Paste into the CMS only after the checklist passes.
 
 ## 8. Known drift to avoid

@@ -113,7 +113,7 @@ Scaffold mode:
 
 Import mode:
 > Saved **NAME** → `widgets/SLUG/` (FORMAT) and registered it in `INDEX.md` and the gallery.
-> Preview after push: `https://mhdesigns98.github.io/vpm-widgets/widgets/SLUG/`
+> Preview after push: `https://vpmweb.github.io/vpm-widgets/widgets/SLUG/`
 > Run `/ship-widget SLUG` before deploying it into the CMS.
 
 If a handoff was written, add:

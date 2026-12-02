@@ -35,8 +35,8 @@ shorthand (namespaces, "imported from…"), suggest a plain-language rewrite rat
 ## Step 3: Build the link
 
 ```
-https://mhdesigns98.github.io/vpm-widgets/share/?w=<slug>
-https://mhdesigns98.github.io/vpm-widgets/share/?p=<slug>
+https://vpmweb.github.io/vpm-widgets/share/?w=<slug>
+https://vpmweb.github.io/vpm-widgets/share/?p=<slug>
 ```
 
 Optional parameters:

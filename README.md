@@ -20,10 +20,10 @@ Pick the row that matches what you came for.
 
 | I want to… | Go to |
 |---|---|
-| See VPM colors, type, and spacing | **[Brand guide (rendered)](https://mhdesigns98.github.io/vpm-widgets/brand-guide.html)** — swatches, type scale, copyable CSS blocks. No git required. |
+| See VPM colors, type, and spacing | **[Brand guide (rendered)](https://vpmweb.github.io/vpm-widgets/brand-guide.html)** — swatches, type scale, copyable CSS blocks. No git required. |
 | Look up an exact token value | [`tokens.css`](tokens.css) — the source of truth for widgets and pages. [`BRAND_GUIDE.md`](BRAND_GUIDE.md) has the same values as tables plus a paste-ready `:root` block. |
-| Find or reuse an existing widget | [`INDEX.md`](INDEX.md) — every widget and page build, what it does, where it's used, its namespace. Live previews at [mhdesigns98.github.io/vpm-widgets](https://mhdesigns98.github.io/vpm-widgets/). |
-| Send someone a link to one widget or page | `https://mhdesigns98.github.io/vpm-widgets/share/?w=<widget>` or `?p=<page>`. Opens with a title, a plain-language summary, where it goes, and a wide/desktop/tablet/mobile toggle at true widths, so they don't have to find it in the gallery. Add `&note=…` for what you want from them. `/share` builds the link. |
+| Find or reuse an existing widget | [`INDEX.md`](INDEX.md) — every widget and page build, what it does, where it's used, its namespace. Live previews at [vpmweb.github.io/vpm-widgets](https://vpmweb.github.io/vpm-widgets/). |
+| Send someone a link to one widget or page | `https://vpmweb.github.io/vpm-widgets/share/?w=<widget>` or `?p=<page>`. Opens with a title, a plain-language summary, where it goes, and a wide/desktop/tablet/mobile toggle at true widths, so they don't have to find it in the gallery. Add `&note=…` for what you want from them. `/share` builds the link. |
 | Build or change something | [`CONTRIBUTING.md`](CONTRIBUTING.md), then [`CLAUDE.md`](CLAUDE.md) for conventions and [`SHIP-CHECKLIST.md`](SHIP-CHECKLIST.md) for the pre-ship checklist. |
 | Use Claude Code on VPM work | Just clone this repo and open a session in it. See below. |
 
@@ -104,4 +104,4 @@ single list — check it before picking a new slug so prefixes don't collide.
 5. `/ship [name]` — runs the harness and the pre-ship checklist in [`SHIP-CHECKLIST.md`](SHIP-CHECKLIST.md);
    required before it goes near a CMS
 6. Add a row to [`INDEX.md`](INDEX.md) (`/new-widget` does this for you)
-7. Open a PR. Pages preview: `https://mhdesigns98.github.io/vpm-widgets/widgets/[name]/`
+7. Open a PR. Pages preview: `https://vpmweb.github.io/vpm-widgets/widgets/[name]/`

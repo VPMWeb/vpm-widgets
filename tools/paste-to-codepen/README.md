@@ -6,7 +6,7 @@ A standalone utility (not a VPM widget) for taking HTML/CSS/JS output from a cha
 
 Open `index.html` in a browser (or via GitHub Pages). Paste HTML, CSS, and JS into the three panes, optionally set a title, then click **Open in CodePen** or press ⌘/Ctrl+Enter. It POSTs to the [CodePen Prefill API](https://blog.codepen.io/documentation/prefill/) with `target="_blank"`, so nothing is uploaded anywhere except CodePen itself.
 
-Live: `https://mhdesigns98.github.io/vpm-widgets/tools/paste-to-codepen/`
+Live: `https://vpmweb.github.io/vpm-widgets/tools/paste-to-codepen/`
 
 ## Notes
 

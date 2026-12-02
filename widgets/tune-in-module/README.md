@@ -1,10 +1,12 @@
 # Tune-in Module
 
-Merged Watch + Listen call to action: one VPM dark-blue band with a "Watch and listen" eyebrow, a Watch group (VPM PBS, PBS Kids, VPM on YouTube, More PBS channels), a Listen group (VPM News 88.9, VPM Music, Podcasts, Past music shows) and a single schedules link.
+Merged Watch + Listen call to action: one VPM dark-blue band with a "Watch and listen" eyebrow, a Watch group (VPM PBS, PBS Kids, VPM on YouTube, More PBS channels), a Listen group (Podcasts, Past music shows) and a single schedules link.
 
 **Origin:** Combines `watch-page-header` (image tiles + schedules bar) and `listen-stream-bar` into one compact module. Image tiles became text buttons so the module stays short above a show list.
 
-**Look (2026-12-02 refresh):** the intro sits on a darker blue panel with the brand's 45° line texture and a slanted edge; Watch and Listen get condensed headings with an icon tile and a rule (Watch light blue, Listen yellow); buttons are solid blue tiles with a group-colored left edge, primary buttons white. Class names unchanged. Rebuilt on current `tokens.css` (Public Sans / IBM Plex Sans Condensed, current accent bar, sharp corners, 2px hover lift).
+**Look (2026-12-02 refresh):** the intro sits on a darker blue panel with the brand's 45° line texture and a slanted edge; Watch and Listen get condensed headings with an icon tile and a rule (Watch light blue, Listen yellow); buttons are solid blue tiles with a group-colored left edge, primary buttons white. Class names unchanged. PBS Kids and More PBS channels carry a red "Live" tag (they open live streams).
+
+**Listen is on-demand only (2026-12-02):** the live News and Music stream buttons were removed. vpm.org's header already has an in-page player and a Radio Streams button; the band's stream links opened raw MP3s off-site, a worse version of the same thing. Rebuilt on current `tokens.css` (Public Sans / IBM Plex Sans Condensed, current accent bar, sharp corners, 2px hover lift).
 
 **First placement:** vpm.org/shows, between the page title and Recent Stories. Candidate to replace the Watch and Listen page headers later.
 

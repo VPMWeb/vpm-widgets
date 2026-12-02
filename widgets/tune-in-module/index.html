@@ -109,6 +109,8 @@
       display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px;
     }
     .vpm-tunein .vpm-tunein__list li { margin: 0; padding: 0; }
+    /* Listen is on-demand only (live radio lives in the site header player): one stacked column */
+    .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr; }
     .vpm-tunein .vpm-tunein__btn {
       position: relative;
       display: flex; align-items: center; justify-content: center;
@@ -188,6 +190,7 @@
       .vpm-tunein .vpm-tunein__group-label { font-size: 20px; margin-bottom: 8px; }
       .vpm-tunein .vpm-tunein__group-icon { width: 26px; height: 26px; }
       .vpm-tunein .vpm-tunein__list { gap: 6px; }
+      .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr 1fr; }
       .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; margin-top: 12px; padding: 0 0 4px; }
       .vpm-tunein .vpm-tunein__schedules { font-size: 13px; }
     }
@@ -216,9 +219,7 @@
     <nav class="vpm-tunein__group vpm-tunein__group--listen" aria-label="Listen to VPM">
       <p class="vpm-tunein__group-label"><span class="vpm-tunein__group-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="6" width="2.5" height="4"/><rect x="5.5" y="3" width="2.5" height="10"/><rect x="9.5" y="1" width="2.5" height="14"/><rect x="13" y="5" width="2" height="6"/></svg></span>Listen</p>
       <ul class="vpm-tunein__list">
-        <li><a class="vpm-tunein__btn vpm-tunein__btn--primary" href="https://bit.ly/4hXz2VY">VPM News&nbsp;88.9 <span class="vpm-tunein__live">Live</span></a></li>
-        <li><a class="vpm-tunein__btn" href="https://bit.ly/3V1SQh0">VPM Music <span class="vpm-tunein__live">Live</span></a></li>
-        <li><a class="vpm-tunein__btn" href="https://www.vpm.org/vpm-podcasts">Podcasts</a></li>
+        <li><a class="vpm-tunein__btn vpm-tunein__btn--primary" href="https://www.vpm.org/vpm-podcasts">Podcasts</a></li>
         <li><a class="vpm-tunein__btn" href="https://www.vpm.org/music-archive">Past music shows</a></li>
       </ul>
     </nav>

@@ -2,7 +2,9 @@
 
 Merged Watch + Listen call to action: one VPM dark-blue band with a "Watch and listen" eyebrow, a Watch group (VPM PBS, PBS Kids, VPM on YouTube, More PBS channels), a Listen group (VPM News 88.9, VPM Music, Podcasts, Past music shows) and a single schedules link.
 
-**Origin:** Combines `watch-page-header` (image tiles + schedules bar) and `listen-stream-bar` into one compact module. Image tiles became text buttons so the module stays short above a show list. Rebuilt on current `tokens.css` (Public Sans / IBM Plex Sans Condensed, current accent bar, sharp corners, 2px hover lift).
+**Origin:** Combines `watch-page-header` (image tiles + schedules bar) and `listen-stream-bar` into one compact module. Image tiles became text buttons so the module stays short above a show list.
+
+**Look (2026-12-02 refresh):** the intro sits on a darker blue panel with the brand's 45° line texture and a slanted edge; Watch and Listen get condensed headings with an icon tile and a rule (Watch light blue, Listen yellow); buttons are solid blue tiles with a group-colored left edge, primary buttons white. Class names unchanged. Rebuilt on current `tokens.css` (Public Sans / IBM Plex Sans Condensed, current accent bar, sharp corners, 2px hover lift).
 
 **First placement:** vpm.org/shows, between the page title and Recent Stories. Candidate to replace the Watch and Listen page headers later.
 

@@ -7,6 +7,7 @@
 `widgets/tune-in-module/` is a single-file, no-JS WordPress HTML block: a VPM dark-blue band with a Watch group (VPM PBS, PBS Kids, VPM on YouTube, More PBS channels), a Listen group (VPM News 88.9, VPM Music, Podcasts, Past music shows) and a "TV and radio schedules" link. It merges the old `watch-page-header` and `listen-stream-bar`. `/ship` passed (harness, hostile CSS, keyboard, WebKit) before the later label/size/dot changes; each later change was re-linted and re-measured, but the full harness was not re-run after #61–#64.
 
 ## Decisions made (and why)
+- **Visual refresh (2026-12-02)** — Mark found the outlined-button band too utilitarian. Added the brand's diagonal-line texture on a blue-900 intro panel, display-face group headings with icon tiles, and solid blue-600 buttons with a group-colored left edge. Watch = light blue, Listen = yellow is a local choice (pillar colors map to News/Arts/Education, not Watch/Listen). Class names kept for GA4 continuity. Also folded in three hardening items: `clip-path` on the sr text, `aria-hidden` arrow, schedules link in the reduced-motion reset.
 - **Text buttons, not image tiles** — the module sits above a show list and must stay short; tile images said less than labels.
 - **Container queries, not viewport media queries** — a sidebar copy on a wide screen overflowed under media queries.
 - **Every button 52px (room for two lines)** — wrapped labels made rows uneven; uniform height beats avoiding every wrap. Costs ~60px of height on phones.
@@ -19,9 +20,9 @@
 ## In progress / next steps
 - [ ] Decide placement on vpm.org/shows (below the "Shows" heading, or a sidebar) by viewing it on staging; both widths pass.
 - [ ] Paste `<section class="vpm-tunein">…</section>` from `index.html` into a WordPress Custom HTML block on vpm.org/shows.
-- [ ] Re-run `/ship tune-in-module` once before the vpm.org paste (the harness pass predates #61–#64).
+- [ ] Re-run `/ship tune-in-module` before the vpm.org paste (the harness pass predates #61–#64 and the 2026-12-02 visual refresh).
 - [ ] Ask the site team whether the header radio player can be linked to; the stream buttons currently open raw MP3 files (WCVEFM.mp3, WCVEHD2.mp3) outside vpm.org.
-- [ ] Small hardening PR from the end-of-session review (Codex + agy): add `position: relative` to `.vpm-tunein__btn` so the hidden screen-reader span is contained; add `clip-path: inset(50%)` alongside `clip` in `.vpm-tunein__sr`; wrap the schedules `&rarr;` in `<span aria-hidden="true">`; merge the duplicate `.vpm-tunein__intro` rule in the 600px block; add the schedules link to the reduced-motion reset. Re-run `/ship` after.
+- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh. Re-run `/ship` after.
 - [ ] Later: consider replacing the Watch and Listen page headers with this widget.
 
 ## Gotchas / things that will bite you

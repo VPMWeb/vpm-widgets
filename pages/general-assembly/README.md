@@ -64,7 +64,7 @@ the link's `data-vpm-gahdr-heading`.
 ```
 
 The match is case-insensitive and on the start of the heading, so `"Bill Tracker"` matches
-"Bill Tracker: what's moving". Add a row to the anchor table above; `/ship` reads it. The
+"Bill Tracker: what's moving". Add a row to the anchor table above; `/vpm-ship` reads it. The
 news-tips-cta block can be linked with `data-vpm-gahdr-heading="Contact the VPM News"`.
 
 ## Resources module

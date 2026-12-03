@@ -13,7 +13,7 @@ A reader lands on an elections article from social or search. Halfway down, they
 - Fallback: no tags or no matches → latest posts from the article's category
 - Sticky in the aside while scrolling (desktop), offset clear of the site header and Stream Player; stops at the bottom of the article column
 - Loads after the page renders; has loading, empty, and error states (error → hides cleanly, no broken box)
-- ~~Passes `/ship-widget`~~ N/A since 2026-10-06: the client-side widget won't go to production (see direction change below), so it isn't run through `/ship`
+- ~~Passes `/ship-widget`~~ N/A since 2026-10-06: the client-side widget won't go to production (see direction change below), so it isn't run through `/vpm-ship`
 
 ## Out of scope (v1)
 - ~~Ranking by shared tags~~ Pulled into v1 on 2026-10-06 after staging showed broad tags (Elections, Health) crowding out on-topic stories. Ranked by tag specificity.

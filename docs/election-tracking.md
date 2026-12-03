@@ -48,7 +48,7 @@ Auto-Event Variable > **Element Attribute** only. These attributes are in the DO
 Test on the homepage, /elections, and one article page that carries a promo.
 - [ ] Scroll each module into view: exactly one `module_view` per wrapper, with the right `module`. Check that the results block fires once it loads.
 - [ ] Click each link on its **text** and again on its **arrow**: `module_click` with the right `module` and `position`.
-  - If an arrow click shows an empty `module` or `position`, the fallback is `pointer-events: none` on that widget's decorative `aria-hidden` arrow span, so the click lands on the link. That's a one-line CSS change; ship it through `/ship`.
+  - If an arrow click shows an empty `module` or `position`, the fallback is `pointer-events: none` on that widget's decorative `aria-hidden` arrow span, so the click lands on the link. That's a one-line CSS change; ship it through `/vpm-ship`.
 - [ ] If the results block re-renders and fires a second `module_view`, note it. "Once per element" counts each DOM instance, so read views as instances, not unique readers.
 - [ ] No events from inside the AP iframe.
 - [ ] Publish the GTM container. Version: ______ Date: ______ Signed off by: ______

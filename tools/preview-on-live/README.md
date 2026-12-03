@@ -36,5 +36,5 @@ By default, it replaces the live element that has the same classes as the paste'
 
 - **Stand-in for the paste.** It does what the paste would do. Any `<style>` and `<script>` tags land where they sit in the paste, and scripts run as fresh scripts. The live block's own `<style>` stays as it is.
 - **Previewing again after an edit.** Rerunning works. Refresh the page first if you want a clean test of the scripts, because a rerun leaves the previous run's scroll listeners in place.
-- **Not a substitute for `/ship`.** The preview checks how the paste looks on the real page, and that's all. `/ship` is still the gate before anything goes into the CMS.
+- **Not a substitute for `/vpm-ship`.** The preview checks how the paste looks on the real page, and that's all. `/vpm-ship` is still the gate before anything goes into the CMS.
 - **One source.** `inject.js` holds the in-page code, and both routes use it.

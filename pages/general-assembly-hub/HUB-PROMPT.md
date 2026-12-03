@@ -38,6 +38,6 @@ GA story feed, Shaban Athuman's photo updates from the Capitol, quick links (LIS
 - Final summary: every placeholder to fill, every glossary definition to verify, the Shaban flag, and the reuse decision for header/resources.
 
 ## Done when
-- /ship general-assembly-hub passes.
+- /vpm-ship general-assembly-hub passes.
 - Every editable value is a bracketed placeholder (except the confirmed Jan. 13 convene date).
 - Checked in a real browser at 360px, 768px and desktop, with screenshots. Bills and glossary checked by keyboard.

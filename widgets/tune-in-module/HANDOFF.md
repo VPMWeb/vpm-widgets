@@ -1,6 +1,6 @@
 # Tune-in Module — Handoff
 *Status: active — merged to main (PRs #78, #80); not yet pasted on staging or vpm.org*
-*Last updated: 2026-12-03 · Visual refresh, Live tags, on-demand Listen, checklist run by hand · Last verified: 2026-12-03 — full VPM checklist passed after one fix: ship-lint, hostile CSS, keyboard, 320px, contrast, console, CMS harness, WebKit at 1600/760/375px*
+*Last updated: 2026-12-03 · Visual refresh, Live tags, on-demand Listen, checklist run by hand, review follow-ups · Last verified: 2026-12-03 — full VPM checklist passed after one fix: ship-lint, hostile CSS, keyboard, 320px, contrast, console, CMS harness, WebKit at 1600/760/375px*
 *Live vs repo: diverged — staging test post still has the 2026-11-17 outlined-button version; vpm.org has nothing yet. Re-paste from main.*
 
 ## Current state
@@ -29,7 +29,7 @@
 - [ ] Click through All VPM channels signed out: the video site showed a "Continue Without Passport" prompt; confirm channels play without Passport.
 - [ ] Check the header player is visible on phones; if it collapses, a placement without live radio links may need them back.
 - [x] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh; checklist re-run 2026-12-03.
-- [ ] Small hardening from the 2026-12-03 review, then re-run `/vpm-ship tune-in-module`: remove the 4 blank lines inside `<style>` (cheap insurance in case `wpautop` ever runs); drop the unused `--vpm-blue-800`; give `.vpm-tunein__live` a `1px solid transparent` border so it stays boxed in Windows High Contrast; check whether a focused top-row button's 5px focus ring overlaps the Live tag below it, and the tags at 200% text zoom.
+- [x] Review follow-ups done 2026-12-03 (PR #82): blank lines removed from `<style>`, unused `--vpm-blue-800` dropped, Live tag has a transparent border for High Contrast, focused buttons sit above the Live tag below (`z-index: 2`); tags clear text at 200% zoom from 320 to 1280px.
 - [ ] Later: consider replacing the Watch and Listen page headers with this widget.
 
 ## Gotchas / things that will bite you

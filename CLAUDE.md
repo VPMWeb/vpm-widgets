@@ -24,7 +24,7 @@ Those are known and judged acceptable. **Do not add worse.** Specifically, never
   already does for the AP elections API.
 - Embargoed editorial content, unpublished results, or anything under a publication date
 - Named individuals' contact details, or verbatim internal email threads
-- Anything a `/brief` or `/ship` run produced that reads as criticism of a colleague or vendor
+- Anything a `/brief` or `/vpm-ship` run produced that reads as criticism of a colleague or vendor
 
 If a page genuinely needs sensitive material to be useful, keep that file outside the repo and
 reference it by path from the page `README.md` — don't commit it and don't paraphrase it.
@@ -38,7 +38,7 @@ Both live in this repo and share one `INDEX.md` with a **Used on** column. The t
 size**: `elections-2026-primary` was a small ACF split-file block and is a page build, because it only
 ever appeared on the primary page. Its sibling `elections-2026-cta` (formerly `elections-2026-primary-cta`) is a widget, because
 it's an election CTA reused across placements and races. Which kind it is decides only which checklist runs
-(`/ship` picks it from the slug).
+(`/vpm-ship` picks it from the slug).
 
 If you're about to build the second copy of a page build's block for another page, that's the signal
 to promote it to `widgets/` and have both pages consume a copy.
@@ -94,7 +94,7 @@ see `CONTRIBUTING.md`.
 2. Scaffold with `/new-widget`, then build in a Claude Code conversation
 3. When satisfied, add it under `/widgets/[name]/` following the structure above (`/new-widget --from file.html` does this; `/save-component` is an alias)
 4. Write a one-paragraph `README.md` describing purpose, source, and usage
-5. **Pre-ship check** (`/ship`) — required before pasting into any CMS, see `SHIP-CHECKLIST.md`
+5. **Pre-ship check** (`/vpm-ship`) — required before pasting into any CMS, see `SHIP-CHECKLIST.md`
 6. Add a row to `INDEX.md`, then open a PR — this repo is shared and public, don't push to `main`
 7. GitHub Pages preview: `https://vpmweb.github.io/vpm-widgets/widgets/[name]/`
    — to send it to someone, use the share link instead (`/share [name]`): `https://vpmweb.github.io/vpm-widgets/share/?w=[name]`
@@ -107,7 +107,7 @@ invoke anything.
 
 ## Pre-Ship Checklist
 
-`SHIP-CHECKLIST.md` is the one canonical checklist (Core, Widget only, Page only). `/ship <slug>`
+`SHIP-CHECKLIST.md` is the one canonical checklist (Core, Widget only, Page only). `/vpm-ship <slug>`
 runs it and is required before pasting anything into a CMS. Build to pass it from the start.
 
 ## Page Builds
@@ -180,7 +180,7 @@ need no scroll offset. See `~/Projects/research/vpm-theme-anchor-links.md`.
 - Prefer `px` over `rem` for font-size and spacing in CMS-pasted markup — `rem` resolves against the
   host document root, which WordPress and Brightspot each set differently (see the note at the top of
   `pages/basics-virginia/index.html`). This applies to widgets pasted into the same CMS too.
-- Page workflow: `/brief` → `/new-page` → build → `/ship` → PR. Page folders hold a `README.md`
+- Page workflow: `/brief` → `/new-page` → build → `/vpm-ship` → PR. Page folders hold a `README.md`
   covering purpose, live URL, paste order, and any `Uses widget:` lines. `/consolidate-page <url>`
   rebuilds an existing live page as one build.
 - Measured facts about vpm.org's `wpp-base` theme (root font-size, inherited type, widths) are in

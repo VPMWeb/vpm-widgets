@@ -33,7 +33,7 @@ its own top rule because the hero grid already draws one.
 pledge gold `#f2a900`, pledge hover `#7a5200`, and the theme's `--red` (fallback `#c8102e`, which
 differs from `--vpm-red`). Don't move them into `tokens.css` or "correct" them to token values.
 If the theme changes a preset, update the matching block at the end of the widget's `<style>`.
-`/ship` treats these three values as an accepted exception to the no-hard-coded-hex rule.
+`/vpm-ship` treats these three values as an accepted exception to the no-hard-coded-hex rule.
 
 See `BRIEF.md` for original requirements and `HANDOFF.md` for build history and open items.
 Not yet pasted into wp-admin → Widgets sidebar area. Staging's homepage hero runs an older paste

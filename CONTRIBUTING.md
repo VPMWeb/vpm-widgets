@@ -119,7 +119,7 @@ anything separately.
 | `/brief [idea]` | Asks you a handful of questions (who's it for, what does "done" look like, what's out of scope, where does it get deployed) and writes the answers to `widgets/[slug]/BRIEF.md`. | First, before any code — for anything beyond a trivial tweak. Saves a round trip where the shape of the widget gets renegotiated mid-build. |
 | `/new-widget [name]` | Creates `widgets/[slug]/` with the right file layout (single file or ACF split files), namespaces the CSS, inlines the brand tokens it needs, writes a `README.md` stub, and adds it to `INDEX.md`. Add `--from file.html` instead of a name if you already have a working file from earlier in the conversation. | Once you know what you're building — either to start a blank scaffold, or to file something you already built. |
 | `/save-component [file.html]` | Same as `/new-widget --from`, just shorter to type. | Interchangeable with the line above — pick whichever you remember. |
-| `/ship [slug]` (aliases `/ship-widget`, `/ship-page`) | Loads the widget into the CMS test harness and checks it against the things that have actually broken widgets in production before (a sticky player stealing focus, delayed hydration, hostile host CSS), then runs an accessibility pass and prints copy-paste-ready HTML/CSS/JS blocks for WordPress or Brightspot. | Required before pasting anything into a real CMS field. Not optional — see `SHIP-CHECKLIST.md`. |
+| `/vpm-ship [slug]` (aliases `/ship-widget`, `/ship-page`) | Loads the widget into the CMS test harness and checks it against the things that have actually broken widgets in production before (a sticky player stealing focus, delayed hydration, hostile host CSS), then runs an accessibility pass and prints copy-paste-ready HTML/CSS/JS blocks for WordPress or Brightspot. | Required before pasting anything into a real CMS field. Not optional — see `SHIP-CHECKLIST.md`. |
 
 ### Building your first widget, start to finish
 
@@ -132,7 +132,7 @@ anything separately.
 
   (build the widget here — describe what you want, iterate in the session)
 
-/ship vpm-pledge27-banner
+/vpm-ship vpm-pledge27-banner
   → runs the harness, fixes anything it finds, prints the deploy-ready code blocks
 
 git add widgets/vpm-pledge27-banner INDEX.md index.html
@@ -140,4 +140,4 @@ git commit -m "Add pledge-drive-banner-2027 widget"
 ```
 
 Then open a PR — don't push straight to `main` (see "Working on a widget" above). Once it's
-merged, paste the blocks `/ship` printed into the CMS.
+merged, paste the blocks `/vpm-ship` printed into the CMS.

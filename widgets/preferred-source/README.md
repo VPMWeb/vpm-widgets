@@ -29,4 +29,4 @@ The same URL works in newsletters and social posts.
 - If the block appears twice on one page, rename `vpm-ps-title` in the second copy (it's an `id`).
 - Layout follows the block's own width (container query): stacked under 560px, one row above.
 
-Run `/ship preferred-source` before pasting into the CMS.
+Run `/vpm-ship preferred-source` before pasting into the CMS.

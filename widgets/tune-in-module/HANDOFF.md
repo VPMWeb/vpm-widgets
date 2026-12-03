@@ -22,10 +22,10 @@
 ## In progress / next steps
 - [ ] Decide placement on vpm.org/shows (below the "Shows" heading, or a sidebar) by viewing it on staging; both widths pass.
 - [ ] Paste `<section class="vpm-tunein">…</section>` from `index.html` into a WordPress Custom HTML block on vpm.org/shows.
-- [ ] Re-run `/ship tune-in-module` before the vpm.org paste (the harness pass predates #61–#64 and the 2026-12-02 visual refresh).
+- [ ] Re-run `/vpm-ship tune-in-module` before the vpm.org paste (the harness pass predates #61–#64 and the 2026-12-02 visual refresh).
 - [ ] Click through All VPM channels signed out: the video site showed a "Continue Without Passport" prompt; confirm channels play without Passport.
 - [ ] Check the header player is visible on phones; if it collapses, a placement without live radio links may need them back.
-- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh. Re-run `/ship` after.
+- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh. Re-run `/vpm-ship` after.
 - [ ] Later: consider replacing the Watch and Listen page headers with this widget.
 
 ## Gotchas / things that will bite you

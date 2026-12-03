@@ -159,7 +159,8 @@
     var sec = h("section", "page-section page-code-block" + (fullWidth ? " is-full-width" : ""));
     var c = h("div", "container");
     var inner = h("div", "page-code-block-html");
-    inner.innerHTML = html;
+    // Templates ship with src="[photo-url]"; drop it before parsing so the browser doesn't request it.
+    inner.innerHTML = html.replace(/ src="\[photo-url\]"/g, "");
     c.appendChild(inner); sec.appendChild(c);
     return sec;
   }
@@ -192,16 +193,23 @@
         setText(li, ".vpm-imp26-timeline__month", e.month);
         setText(li, ".vpm-imp26-timeline__title", e.title);
         setText(li, ".vpm-imp26-timeline__body", e.body);
+        var text = li.querySelector(".vpm-imp26-timeline__text") || li;
         var a = li.querySelector(".vpm-imp26-timeline__link");
         if (!a) {
           a = h("a", "vpm-imp26-timeline__link");
-          li.appendChild(a);
+          text.appendChild(a);
         }
         if (e.link) {
           a.href = e.link; a.textContent = "Read more about " + e.title;
           a.classList.remove("vpm-imp26-placeholder");
         } else {
           a.remove(); // no story to link to: no link
+        }
+        var img = li.querySelector(".vpm-imp26-timeline__img");
+        if (!img && "image" in e) { img = h("img", "vpm-imp26-timeline__img"); li.appendChild(img); }
+        if (img) {
+          if ("image" in e) photo(img, e.image, e.title, e.alt);
+          else img.remove(); // no image key: text-only event
         }
       });
     },
@@ -269,6 +277,17 @@
       fillList(root.querySelector(".vpm-imp26-also__list"), d.items, function (li, it) {
         setText(li, ".vpm-imp26-also__item-title", it.title);
         setText(li, ".vpm-imp26-also__item-body", it.body);
+      });
+    },
+    "09-beats.html": function (root, d) {
+      setText(root, ".vpm-imp26-beats__title", d.title);
+      setText(root, ".vpm-imp26-beats__dek", d.dek);
+      fillList(root.querySelector(".vpm-imp26-beats__panels"), d.reporters, function (panel, r) {
+        setText(panel, ".vpm-imp26-beats__area", r.beat);
+        setText(panel, ".vpm-imp26-beats__quote-text", r.quote);
+        setText(panel, ".vpm-imp26-beats__name", r.name);
+        setText(panel, ".vpm-imp26-beats__role", r.role);
+        photo(panel.querySelector(".vpm-imp26-beats__photo"), r.image, r.name, r.name);
       });
     },
     "04-awards.html": function (root, d) {

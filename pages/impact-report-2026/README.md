@@ -31,13 +31,14 @@ Open before build-out:
 | File | Block |
 |---|---|
 | `sections/01-hero-nav.html` | Hero + jump links. **Carries the whole stylesheet and the page script.** Full-width Code Block. |
-| `sections/02-impact-timeline.html` | Making an Impact timeline |
+| `sections/02-impact-timeline.html` | Making an Impact timeline, optional photo per event |
 | `sections/03-financials.html` | Revenue and expense bars, each row labeled in text |
 | `sections/04-awards.html` | Awards grid with static final numbers |
 | `sections/05-chapter-opener.html` | Chapter opener: photo with the cover's chevron, pillar color, carries the chapter's jump-link id (template) |
 | `sections/06-lead-story.html` | Lead story with stat callouts in the margin beside their paragraphs (template) |
 | `sections/07-when-then.html` | Education's "When, Then" tap-to-reveal cards |
 | `sections/08-also-this-year.html` | Quieter list of the chapter's smaller stories (template) |
+| `sections/09-beats.html` | News: pick a beat, see that reporter's photo and quote (tabs; all panels show without JS) |
 | `demo/` | Full-page demo, never pasted. See below. |
 
 ## Demo: preview the whole page before building it in WordPress
@@ -52,13 +53,14 @@ Open before build-out:
   placeholder rows. What you see is the markup you will paste.
 - **Content and page order come from one JSON file.** `content.local.json` if it exists, otherwise
   `content.example.json`. The badge in the corner says which one loaded (red means placeholders).
-  Rearrange sections or switch a block's type there. A section can offer **variants**: Education has
+  Rearrange sections or switch a block's type there. A section can offer **variants**: Education and News have
   `chapter` (default) and `current`, switched with `?v=` or the links in the badge.
 - **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
   repo is public.
 - **Photos load only from `local-images/`.** Every `image` in the content file is a path like
   `"local-images/education-opener.jpg"`. Until that file exists, the slot shows a striped
-  placeholder naming the file to add; drop the file in and reload. Remote URLs and empty values
+  placeholder naming the file to add; drop the file in and reload. The browser console logs a 404 for each photo not added yet; that's
+  the check, not a bug. Remote URLs and empty values
   always show the placeholder, so no stand-in or unapproved photo can slip into a review.
 
 Run it from the repo root with a local server (fetch doesn't work from `file://`):
@@ -83,6 +85,9 @@ anyone with that link can read the unreleased report.
 - **When/Then cards:** each card is a `<button>` with `aria-expanded` / `aria-controls`; the script
   hides each "then" and the button reveals it. Markup ships expanded, so without JS all are visible.
   The reveal animation is off under `prefers-reduced-motion`.
+- **Reporters by beat:** the script builds a `tablist` from the panels (beat + name), with
+  `aria-selected`, roving `tabindex`, and arrow / Home / End keys. Without JS the tabs stay hidden
+  and every reporter shows, stacked. On phones the tabs are a horizontal scrolling row.
 - **PJAX-safe:** the script is an IIFE and marks the nav `data-imp26-ready`, so `pjax.js`
   re-running it doesn't double-bind.
 

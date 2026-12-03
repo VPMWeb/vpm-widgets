@@ -1,0 +1,30 @@
+<!--
+  VPM 2026 Impact Report — Block 9: reporters by beat (News chapter)
+  Code Block, after the News lead story. Requires block 1 for styles and script.
+  One .vpm-imp26-beats__panel per reporter. The script builds the beat tabs from the
+  panels (area + name), so there's nothing to keep in sync. Without JavaScript the
+  tabs stay hidden and every panel shows, stacked.
+  Portrait photos, 4:5, at least 600px wide.
+-->
+<div class="vpm-imp26">
+  <section class="vpm-imp26-chapter vpm-imp26-chapter--news vpm-imp26-beats" aria-labelledby="vpm-imp26-beats-title">
+    <h3 class="vpm-imp26-beats__title" id="vpm-imp26-beats-title">[Heading]</h3>
+    <p class="vpm-imp26-beats__dek">[One line on the reporters.]</p>
+    <div class="vpm-imp26-beats__layout">
+      <div class="vpm-imp26-beats__tabs" aria-label="Choose a beat"></div>
+      <div class="vpm-imp26-beats__panels">
+        <div class="vpm-imp26-beats__panel">
+          <img class="vpm-imp26-beats__photo" src="[photo-url]" alt="[Reporter name]" loading="lazy">
+          <div class="vpm-imp26-beats__copy">
+            <p class="vpm-imp26-eyebrow vpm-imp26-beats__area">[Beat]</p>
+            <blockquote class="vpm-imp26-beats__quote">
+              <p class="vpm-imp26-beats__quote-text">[Quote]</p>
+            </blockquote>
+            <p class="vpm-imp26-beats__name">[Reporter name]</p>
+            <p class="vpm-imp26-beats__role">[Title]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

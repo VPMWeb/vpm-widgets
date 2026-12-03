@@ -15,9 +15,11 @@ link whose id isn't on the page.
 | 3 | Leadership letters (CMS text/image blocks) | editor | — |
 | 4 | CMS section header "Making an Impact in Our Communities" | editor | `making-impact` |
 | 5 | Code Block: event timeline | `sections/02-impact-timeline.html` | — |
-| 6 | CMS section header "News" | editor | `news` |
-| 7 | News intro (Rich Text), reporter cards (**Card Grid**, 3 columns), Voter Guide (Rich Text) | editor | — |
-| 8 | **Stats block (CMS)**, navy background: "2026 By the Numbers — …" | editor | — |
+| 6 | **Chapter version (in review):** Code Block, **Full width ON**: chapter opener, `--news`, `id="news"` | `sections/05-chapter-opener.html` | (on the block) |
+| 7 | Code Block: lead story, `--news` | `sections/06-lead-story.html` | — |
+| 7a | Code Block: reporters by beat | `sections/09-beats.html` | — |
+| 7b | Code Block: Also this year, `--news` | `sections/08-also-this-year.html` | — |
+| 8 | *Current version instead of 6–7b:* CMS section header (`news`), intro (Rich Text), reporter cards (Card Grid), Voter Guide (Rich Text), Stats block | editor | `news` |
 | 9 | CMS section header "Arts & Culture" | editor | `arts-culture` |
 | 10 | Arts & Culture story blocks (CMS) | editor | — |
 | 11 | **Stats block (CMS)**, navy background: "2026 By the Numbers — …" | editor | — |
@@ -43,6 +45,6 @@ where the editor can update it without touching code.
 
 The full-page `demo/` lays out every CMS block with the theme's real markup and stylesheets, so it is the reference for what each CMS block should look like.
 
-**Chapter pattern (Education mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`. If adopted for News and Arts & Culture too, those chapters' section headers and Stats blocks go away the same way.
+**Chapter pattern (Education and News mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`. If adopted for Arts & Culture too, those chapters' section headers and Stats blocks go away the same way.
 
 Tradeoff: chapter text lives in Code Blocks, so editors need the HTML to change it. Stats blocks and Rich Text in the current version are editable in the CMS.

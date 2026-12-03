@@ -46,3 +46,4 @@ body.demo-body { margin: 0; background: #fff; }
 .vpm-imp26-opener__img.demo-photo-missing { position: absolute; inset: 0; }
 .vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }
 .demo-photo-missing__file { font: 400 12px ui-monospace, Menlo, monospace; color: #0B4F85; }
+.vpm-imp26-timeline__img.demo-photo-missing, .vpm-imp26-beats__photo.demo-photo-missing { font-size: 12px; }

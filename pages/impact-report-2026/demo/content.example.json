@@ -54,13 +54,15 @@
                 "month": "[Month]",
                 "title": "[Event]",
                 "body": "[Two or three sentences.]",
-                "link": ""
+                "link": "",
+                "image": ""
               },
               {
                 "month": "[Month]",
                 "title": "[Event]",
                 "body": "[Two or three sentences.]",
-                "link": ""
+                "link": "",
+                "image": ""
               }
             ]
           }
@@ -68,60 +70,164 @@
       ]
     },
     {
-      "id": "news",
-      "title": "News",
-      "subtitle": "[Subtitle]",
-      "blocks": [
-        {
-          "type": "richtext",
-          "html": "<p>[Section intro]</p>"
-        },
-        {
-          "type": "cards",
-          "cols": 3,
-          "items": [
+      "variants": {
+        "chapter": {
+          "id": "news",
+          "title": "News",
+          "header": false,
+          "blocks": [
             {
-              "eyebrow": "[Beat]",
-              "title": "[Reporter]",
-              "body": "[Quote]",
-              "image": "",
-              "link": ""
+              "type": "code",
+              "file": "05-chapter-opener.html",
+              "fullWidth": true,
+              "pillar": "news",
+              "anchor": "news",
+              "data": {
+                "eyebrow": "News",
+                "title": "[Chapter headline]",
+                "dek": "[One sentence that sets up the lead story.]",
+                "image": "",
+                "alt": ""
+              }
             },
             {
-              "eyebrow": "[Beat]",
-              "title": "[Reporter]",
-              "body": "[Quote]",
-              "image": "",
-              "link": ""
+              "type": "code",
+              "file": "06-lead-story.html",
+              "pillar": "news",
+              "data": {
+                "title": "[Lead story headline]",
+                "lede": "[Lede]",
+                "flow": [
+                  {
+                    "type": "p",
+                    "text": "[Paragraph]"
+                  },
+                  {
+                    "type": "callout",
+                    "num": "[0]",
+                    "label": "[what it counts]"
+                  },
+                  {
+                    "type": "p",
+                    "text": "[Paragraph]"
+                  },
+                  {
+                    "type": "quote",
+                    "text": "[Pull quote]",
+                    "name": "[Name]",
+                    "role": "[Title]"
+                  },
+                  {
+                    "type": "p",
+                    "text": "[Paragraph]"
+                  }
+                ]
+              }
             },
             {
-              "eyebrow": "[Beat]",
-              "title": "[Reporter]",
-              "body": "[Quote]",
-              "image": "",
-              "link": ""
+              "type": "code",
+              "file": "09-beats.html",
+              "data": {
+                "title": "[Heading]",
+                "dek": "[One line]",
+                "reporters": [
+                  {
+                    "beat": "[Beat]",
+                    "name": "[Reporter]",
+                    "role": "[Title]",
+                    "image": "",
+                    "quote": "[Quote]"
+                  },
+                  {
+                    "beat": "[Beat]",
+                    "name": "[Reporter]",
+                    "role": "[Title]",
+                    "image": "",
+                    "quote": "[Quote]"
+                  },
+                  {
+                    "beat": "[Beat]",
+                    "name": "[Reporter]",
+                    "role": "[Title]",
+                    "image": "",
+                    "quote": "[Quote]"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "code",
+              "file": "08-also-this-year.html",
+              "pillar": "news",
+              "data": {
+                "items": [
+                  {
+                    "title": "[Item]",
+                    "body": "[One or two sentences.]"
+                  }
+                ]
+              }
             }
           ]
         },
-        {
-          "type": "stats",
-          "title": "2026 By the Numbers — VPM News",
-          "items": [
+        "current": {
+          "id": "news",
+          "title": "News",
+          "subtitle": "[Subtitle]",
+          "blocks": [
             {
-              "num": "[0]",
-              "label": "[what it counts]"
+              "type": "richtext",
+              "html": "<p>[Section intro]</p>"
             },
             {
-              "num": "[0]",
-              "label": "[what it counts]"
+              "type": "cards",
+              "cols": 3,
+              "items": [
+                {
+                  "eyebrow": "[Beat]",
+                  "title": "[Reporter]",
+                  "body": "[Quote]",
+                  "image": "",
+                  "link": ""
+                },
+                {
+                  "eyebrow": "[Beat]",
+                  "title": "[Reporter]",
+                  "body": "[Quote]",
+                  "image": "",
+                  "link": ""
+                },
+                {
+                  "eyebrow": "[Beat]",
+                  "title": "[Reporter]",
+                  "body": "[Quote]",
+                  "image": "",
+                  "link": ""
+                }
+              ]
             },
             {
-              "num": "[0]",
-              "label": "[what it counts]"
+              "type": "stats",
+              "title": "2026 By the Numbers — VPM News",
+              "items": [
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                },
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                },
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                }
+              ]
             }
           ]
         }
-      ]
+      },
+      "default": "chapter"
     },
     {
       "id": "arts-culture",

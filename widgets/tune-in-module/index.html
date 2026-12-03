@@ -11,9 +11,14 @@
   <style>
     .vpm-tunein {
       --vpm-dark-blue: #003865;
+      --vpm-blue-900: #002244;
+      --vpm-blue-800: #002E54;
+      --vpm-blue-600: #0B4F85;
       --vpm-light-blue: #6CACE4;
       --vpm-yellow: #E0E721;
       --vpm-red: #EE2737;
+      --vpm-red-700: #B81E2A;
+      --radius-sm: 2px;
       --vpm-white: #FFFFFF;
       --font-sans: 'Public Sans', 'GT America', 'Helvetica Neue', Arial, sans-serif;
       --font-display: 'IBM Plex Sans Condensed', 'Oswald', 'GT America Condensed', 'Arial Narrow', sans-serif;
@@ -33,6 +38,7 @@
       font-size: 16px;
       line-height: 1.4;
       position: relative;
+      overflow: hidden;
       container: vpm-tunein / inline-size;
       padding: 0;
     }
@@ -41,10 +47,33 @@
       content: ""; display: block; height: 4px; background: var(--accent-bar);
     }
     .vpm-tunein .vpm-tunein__inner {
-      max-width: 1200px; margin: 0 auto; padding: 28px 20px 20px;
-      display: grid; gap: 24px 40px;
-      grid-template-columns: minmax(160px, 220px) 1fr 1fr;
-      align-items: start;
+      max-width: 1200px; margin: 0 auto; padding: 0 20px 0 0;
+      display: grid; gap: 0 32px;
+      grid-template-columns: minmax(200px, 260px) 1fr 1fr;
+      align-items: stretch;
+    }
+
+    /* Intro panel: darker blue with the brand's 45-degree line texture, faded out behind the type */
+    .vpm-tunein .vpm-tunein__intro {
+      position: relative; margin: 0; padding: 28px 24px 24px 20px;
+      background: var(--vpm-blue-900);
+      display: flex; flex-direction: column; justify-content: center;
+      isolation: isolate;
+      /* Extend the panel color to the band's left edge when the band is wider than 1200px (clipped by the section) */
+      border-image: linear-gradient(var(--vpm-blue-900), var(--vpm-blue-900)) fill 0 / 0 / 0 0 0 100vw;
+    }
+    .vpm-tunein .vpm-tunein__intro::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: repeating-linear-gradient(-45deg,
+        rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 12px);
+      -webkit-mask-image: linear-gradient(115deg, transparent 35%, var(--vpm-white) 100%);
+              mask-image: linear-gradient(115deg, transparent 35%, var(--vpm-white) 100%);
+    }
+    /* Hard-edged slant into the main band (color-block move) */
+    .vpm-tunein .vpm-tunein__intro::after {
+      content: ""; position: absolute; top: 0; bottom: 0; right: -24px; width: 24px;
+      background: var(--vpm-blue-900);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
     }
     .vpm-tunein .vpm-tunein__eyebrow {
       margin: 0 0 6px; font-size: 13px; font-weight: 700;
@@ -53,33 +82,65 @@
     .vpm-tunein .vpm-tunein__heading {
       margin: 0; padding: 0; border: 0; background: none;
       font-family: var(--font-display); font-weight: 700;
-      font-size: 32px; line-height: 1.1; color: var(--vpm-white);
+      font-size: 44px; line-height: 0.95; letter-spacing: -0.01em; color: var(--vpm-white);
     }
+    /* Inline span + <br> (not display:block) so VoiceOver reads the heading as one phrase */
+    .vpm-tunein .vpm-tunein__heading-em { color: var(--vpm-light-blue); }
+
+    .vpm-tunein .vpm-tunein__group { margin: 0; padding: 24px 0 18px 12px; }
+    .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding-left: 0; }
     .vpm-tunein .vpm-tunein__group-label {
-      display: flex; align-items: center; gap: 8px;
-      margin: 0 0 10px; font-size: 14px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--vpm-white);
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 12px; font-family: var(--font-display); font-size: 24px; line-height: 1;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--vpm-white);
     }
+    .vpm-tunein .vpm-tunein__group-label::after {
+      content: ""; flex: 1; height: 2px; background: var(--group-accent); opacity: 0.6;
+    }
+    .vpm-tunein .vpm-tunein__group-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; flex: none;
+      background: var(--group-accent); color: var(--vpm-dark-blue);
+      border-radius: var(--radius-md);
+    }
+    .vpm-tunein .vpm-tunein__group-icon svg { width: 16px; height: 16px; display: block; }
+    .vpm-tunein .vpm-tunein__group--watch { --group-accent: var(--vpm-light-blue); }
+    .vpm-tunein .vpm-tunein__group--listen { --group-accent: var(--vpm-yellow); }
+
     .vpm-tunein .vpm-tunein__list {
       list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px 8px; /* taller row gap clears the Live tags */
     }
     .vpm-tunein .vpm-tunein__list li { margin: 0; padding: 0; }
-    .vpm-tunein .vpm-tunein__intro, .vpm-tunein .vpm-tunein__group { margin: 0; padding: 0; }
+    /* Listen is on-demand only (live radio lives in the site header player): one stacked column */
+    .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr; }
     .vpm-tunein .vpm-tunein__btn {
+      position: relative;
       display: flex; align-items: center; justify-content: center;
-      min-height: 52px; padding: 6px 12px; line-height: 1.25;
-      border: 2px solid var(--vpm-white); border-radius: var(--radius-md);
-      background: transparent; color: var(--vpm-white) !important;
+      height: 100%; min-height: 52px; padding: 6px 12px 6px 16px; line-height: 1.25;
+      border: 1px solid rgba(255, 255, 255, 0.45); border-left: 4px solid var(--group-accent); border-radius: var(--radius-md);
+      background: var(--vpm-blue-600); color: var(--vpm-white) !important;
       font-family: var(--font-sans); font-size: 14px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.02em; text-align: center;
       text-decoration: none !important; margin: 0;
       transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease,
                   transform var(--dur-base) ease, box-shadow var(--dur-base) ease;
     }
-    .vpm-tunein .vpm-tunein__btn--primary { background: var(--vpm-white); color: var(--vpm-dark-blue) !important; }
+    .vpm-tunein .vpm-tunein__btn--primary {
+      background: var(--vpm-white); border-color: var(--vpm-white); border-left-color: var(--group-accent);
+      color: var(--vpm-dark-blue) !important;
+    }
+    /* "Live" tag: marks links that open a live stream, as opposed to on-demand.
+       Sits on the button's top edge so it never shares a line with the label. */
+    .vpm-tunein .vpm-tunein__live {
+      position: absolute; top: -8px; right: 8px; margin: 0; padding: 2px 5px;
+      background: var(--vpm-red-700); color: var(--vpm-white);
+      box-shadow: 0 0 0 2px var(--vpm-dark-blue);
+      border-radius: var(--radius-sm); font-size: 10px; line-height: 1.2; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
     .vpm-tunein .vpm-tunein__btn:hover {
-      background: var(--vpm-yellow); border-color: var(--vpm-yellow); color: var(--vpm-dark-blue) !important;
+      background: var(--vpm-yellow); border-color: var(--vpm-yellow); border-left-color: var(--vpm-dark-blue); color: var(--vpm-dark-blue) !important;
       transform: translateY(-2px); box-shadow: var(--shadow-md);
     }
     .vpm-tunein .vpm-tunein__btn:focus-visible,
@@ -87,49 +148,60 @@
       outline: 3px solid var(--vpm-yellow); outline-offset: 2px;
     }
     .vpm-tunein .vpm-tunein__footer {
-      grid-column: 1 / -1;
+      grid-column: 2 / -1;
       display: flex; justify-content: flex-end;
-      border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 0; padding: 6px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2); margin: 0 0 0 12px; padding: 4px 0 6px;
     }
     .vpm-tunein .vpm-tunein__schedules {
       color: var(--vpm-white) !important; font-size: 14px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none !important;
-      display: inline-flex; align-items: center; min-height: 44px;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
       transition: color var(--dur-fast) ease;
     }
     .vpm-tunein .vpm-tunein__schedules:hover { color: var(--vpm-yellow) !important; text-decoration: underline !important; }
     .vpm-tunein .vpm-tunein__sr {
       position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap; font-size: 14px; margin: 0; padding: 0;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; font-size: 14px; margin: 0; padding: 0;
+    }
+    /* Intro spans both rows on wide layouts */
+    @container vpm-tunein (width > 900px) {
+      .vpm-tunein .vpm-tunein__intro { grid-row: 1 / span 2; }
     }
     @container vpm-tunein (max-width: 900px) {
-      .vpm-tunein .vpm-tunein__inner { grid-template-columns: 1fr 1fr; }
+      .vpm-tunein .vpm-tunein__inner { grid-template-columns: 1fr 1fr; padding: 0 20px; gap: 0 24px; }
       .vpm-tunein .vpm-tunein__intro {
-        grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+        grid-column: 1 / -1; margin: 0 -20px; padding: 20px;
+        flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 4px 16px;
       }
-      .vpm-tunein .vpm-tunein__eyebrow { flex-basis: 100%; }
-      .vpm-tunein .vpm-tunein__btn { font-size: 13px; padding: 6px 8px; }
+      .vpm-tunein .vpm-tunein__intro::after { display: none; }
+      .vpm-tunein .vpm-tunein__intro { border-image: none; }
+      .vpm-tunein .vpm-tunein__eyebrow { flex-basis: 100%; margin: 0; }
+      .vpm-tunein .vpm-tunein__heading { font-size: 36px; }
+      .vpm-tunein .vpm-tunein__heading-br { display: none; }
+      .vpm-tunein .vpm-tunein__group,
+      .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding: 20px 0 14px; }
+      .vpm-tunein .vpm-tunein__footer { grid-column: 1 / -1; margin: 0; }
+      .vpm-tunein .vpm-tunein__btn { font-size: 13px; padding: 6px 8px 6px 10px; }
     }
     @container vpm-tunein (max-width: 600px) {
-      .vpm-tunein .vpm-tunein__inner {
-        grid-template-columns: 1fr; gap: 14px; padding: 16px 16px 14px;
-      }
+      .vpm-tunein .vpm-tunein__inner { grid-template-columns: 1fr; padding: 0 16px; }
+      .vpm-tunein .vpm-tunein__intro { margin: 0 -16px; padding: 14px 16px; }
       /* One visible heading line on phones (the eyebrow); h2 stays for screen readers */
-      .vpm-tunein .vpm-tunein__intro { display: flex; align-items: center; justify-content: space-between; }
-      .vpm-tunein .vpm-tunein__intro { flex-wrap: nowrap; }
-      .vpm-tunein .vpm-tunein__eyebrow { margin: 0; flex-basis: auto; }
       .vpm-tunein .vpm-tunein__heading {
         position: absolute; width: 1px; height: 1px; overflow: hidden;
-        clip: rect(0 0 0 0); white-space: nowrap;
+        clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
       }
-      .vpm-tunein .vpm-tunein__group-label { margin-bottom: 6px; font-size: 13px; }
-      .vpm-tunein .vpm-tunein__list { gap: 6px; }
-      .vpm-tunein .vpm-tunein__btn { padding: 6px 8px; font-size: 13px; }
-      .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; padding-top: 2px; }
+      .vpm-tunein .vpm-tunein__group,
+      .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding: 14px 0 0; }
+      .vpm-tunein .vpm-tunein__group-label { font-size: 20px; margin-bottom: 12px; }
+      .vpm-tunein .vpm-tunein__group-icon { width: 26px; height: 26px; }
+      .vpm-tunein .vpm-tunein__list { gap: 12px 6px; }
+      .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr 1fr; }
+      .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; margin-top: 12px; padding: 0 0 6px; }
       .vpm-tunein .vpm-tunein__schedules { font-size: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .vpm-tunein .vpm-tunein__btn { transition: none; }
+      .vpm-tunein .vpm-tunein__btn, .vpm-tunein .vpm-tunein__schedules { transition: none; }
       .vpm-tunein .vpm-tunein__btn:hover { transform: none; }
     }
   </style>
@@ -137,31 +209,29 @@
   <div class="vpm-tunein__inner">
     <div class="vpm-tunein__intro">
       <p class="vpm-tunein__eyebrow">Watch and listen</p>
-      <h2 class="vpm-tunein__heading">Tune in to VPM</h2>
+      <h2 class="vpm-tunein__heading">Tune in<br class="vpm-tunein__heading-br"> <span class="vpm-tunein__heading-em">to VPM</span></h2>
     </div>
 
-    <nav class="vpm-tunein__group" aria-label="Watch VPM">
-      <p class="vpm-tunein__group-label">Watch</p>
+    <nav class="vpm-tunein__group vpm-tunein__group--watch" aria-label="Watch VPM">
+      <p class="vpm-tunein__group-label"><span class="vpm-tunein__group-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>Watch</p>
       <ul class="vpm-tunein__list">
         <li><a class="vpm-tunein__btn vpm-tunein__btn--primary" href="https://video.vpm.org/" target="_blank" rel="noopener noreferrer">VPM PBS<span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
-        <li><a class="vpm-tunein__btn" href="https://video.vpm.org/livestream/?selected=kids-main" target="_blank" rel="noopener noreferrer">PBS Kids<span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
+        <li><a class="vpm-tunein__btn" href="https://video.vpm.org/livestream/?selected=kids-main" target="_blank" rel="noopener noreferrer">PBS Kids <span class="vpm-tunein__live">Live</span><span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
         <li><a class="vpm-tunein__btn" href="https://www.youtube.com/channel/UC0G2XnXhO8SA0CGvxQUawEA" target="_blank" rel="noopener noreferrer">VPM on YouTube<span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
-        <li><a class="vpm-tunein__btn" href="https://www.pbs.org/livestream/" target="_blank" rel="noopener noreferrer">More PBS channels<span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
+        <li><a class="vpm-tunein__btn" href="https://video.vpm.org/livestream/" target="_blank" rel="noopener noreferrer">All VPM channels <span class="vpm-tunein__live">Live</span><span class="vpm-tunein__sr"> (opens in new tab)</span></a></li>
       </ul>
     </nav>
 
-    <nav class="vpm-tunein__group" aria-label="Listen to VPM">
-      <p class="vpm-tunein__group-label">Listen</p>
+    <nav class="vpm-tunein__group vpm-tunein__group--listen" aria-label="Listen to VPM">
+      <p class="vpm-tunein__group-label"><span class="vpm-tunein__group-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="6" width="2.5" height="4"/><rect x="5.5" y="3" width="2.5" height="10"/><rect x="9.5" y="1" width="2.5" height="14"/><rect x="13" y="5" width="2" height="6"/></svg></span>Listen</p>
       <ul class="vpm-tunein__list">
-        <li><a class="vpm-tunein__btn vpm-tunein__btn--primary" href="https://bit.ly/4hXz2VY">VPM News&nbsp;88.9</a></li>
-        <li><a class="vpm-tunein__btn" href="https://bit.ly/3V1SQh0">VPM Music</a></li>
-        <li><a class="vpm-tunein__btn" href="https://www.vpm.org/vpm-podcasts">Podcasts</a></li>
+        <li><a class="vpm-tunein__btn vpm-tunein__btn--primary" href="https://www.vpm.org/vpm-podcasts">Podcasts</a></li>
         <li><a class="vpm-tunein__btn" href="https://www.vpm.org/music-archive">Past music shows</a></li>
       </ul>
     </nav>
 
     <div class="vpm-tunein__footer">
-      <a class="vpm-tunein__schedules" href="https://www.vpm.org/vpm-tv-schedule/">TV and radio schedules &rarr;</a>
+      <a class="vpm-tunein__schedules" href="https://www.vpm.org/vpm-tv-schedule/">TV and radio schedules <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>

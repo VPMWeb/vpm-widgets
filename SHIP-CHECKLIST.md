@@ -1,14 +1,14 @@
 # Pre-Ship Checklist
 
-**This is the one canonical checklist** — `/ship` enforces it (`/ship-widget` and `/ship-page` are
+**This is the one canonical checklist** — `/vpm-ship` enforces it (`/ship-widget` and `/ship-page` are
 aliases for the same command). Don't restate it elsewhere; link here instead.
 
-`/ship <slug>` looks the slug up (`widgets/` or `pages/`), runs **Core** for everything, then
+`/vpm-ship <slug>` looks the slug up (`widgets/` or `pages/`), runs **Core** for everything, then
 **Widget** or **Page** depending on what it is. The two extra lists are separate on purpose: the
 Widget items exist because a block can be dropped into a hostile page more than once and re-injected;
 the Page items exist because a page owns its URL. Don't move items between them to make something pass.
 
-`/ship` runs `tools/ship-lint/` first, which checks the parts of these items a file scan can see
+`/vpm-ship` runs `tools/ship-lint/` first, which checks the parts of these items a file scan can see
 (namespacing, hex, rem, alt and titles, heading order, ids, script loading, jump-link targets,
 paste-order files). It is part of how the checklist gets enforced, not a separate list: this file
 stays canonical, and the lint's README says which items it covers.

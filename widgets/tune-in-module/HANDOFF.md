@@ -25,7 +25,7 @@
 - [x] Pre-ship checklist re-run 2026-12-03 (by hand). One fail fixed: a host `span{font-size}` rule resized "to VPM" and the schedules arrow.
 - [ ] Click through All VPM channels signed out: the video site showed a "Continue Without Passport" prompt; confirm channels play without Passport.
 - [ ] Check the header player is visible on phones; if it collapses, a placement without live radio links may need them back.
-- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh; checklist re-run 2026-12-03.
+- [x] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh; checklist re-run 2026-12-03.
 - [ ] Later: consider replacing the Watch and Listen page headers with this widget.
 
 ## Gotchas / things that will bite you

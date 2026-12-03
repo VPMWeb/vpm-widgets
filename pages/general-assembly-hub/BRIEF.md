@@ -14,7 +14,7 @@ bill's status in under two minutes without touching HTML they don't understand.
 ## What done looks like
 - Live at vpm.org/general-assembly and linked from the main nav, by Jan. 6, 2027
 - The news team has updated at least one bill row using only `EDITING.md`
-- `/ship general-assembly-hub` passes, and the page is checked in a browser at 360px, 768px and desktop
+- `/vpm-ship general-assembly-hub` passes, and the page is checked in a browser at 360px, 768px and desktop
 - Every value that changes each session is a bracketed placeholder, except the confirmed
   Jan. 13, 2027 convene date
 

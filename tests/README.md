@@ -11,5 +11,5 @@ npm test
 ```
 
 Each spec runs at desktop and mobile (Pixel 7) and checks: content renders, keyboard focus
-ring, no horizontal overflow, and axe WCAG A/AA violations. This supplements `/ship`; it
+ring, no horizontal overflow, and axe WCAG A/AA violations. This supplements `/vpm-ship`; it
 does not replace the CMS harness checks.

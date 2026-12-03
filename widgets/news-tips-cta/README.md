@@ -24,4 +24,4 @@ text on the right when wide; stacked in narrow spaces.
   bar can link to it by adding `data-vpm-gahdr-heading="Contact the VPM News"` (see
   `pages/general-assembly/README.md`).
 
-Run `/ship news-tips-cta` before pasting into the CMS.
+Run `/vpm-ship news-tips-cta` before pasting into the CMS.

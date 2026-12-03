@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// ship-lint: the mechanical half of /ship. Reads a build's pasted files and checks the
-// SHIP-CHECKLIST.md items that need no browser. /ship runs it first, then does the
+// ship-lint: the mechanical half of /vpm-ship. Reads a build's pasted files and checks the
+// SHIP-CHECKLIST.md items that need no browser. /vpm-ship runs it first, then does the
 // judgment and browser checks. Usage and the check list: tools/ship-lint/README.md.
 //
 //   node tools/ship-lint/ship-lint.mjs <slug|path> [--prefix vpm-x-] [--json]
 //
-// Exit 0 = no fails (warns are leads for /ship to check by hand), 1 = fails, 2 = usage error.
+// Exit 0 = no fails (warns are leads for /vpm-ship to check by hand), 1 = fails, 2 = usage error.
 
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, dirname, basename } from 'node:path';
@@ -169,7 +169,7 @@ const prefixes = (prefixArg ? [prefixArg] : fromIndex.length ? fromIndex : [...n
 
 // Deliberate host overrides opt out of one check with a comment: `/* ship-lint: allow <check> */`
 // covers the next rule; `/* ship-lint: allow <check> start */` … `/* ship-lint: end */` covers a run of
-// rules. Allowed hits are reported as warns, so /ship still reviews them.
+// rules. Allowed hits are reported as warns, so /vpm-ship still reviews them.
 const allowed = (r, check) => {
   const before = r.src.text.slice(0, r.offset);
   const tail = before.slice(before.lastIndexOf('}') + 1);
@@ -409,6 +409,6 @@ if (json) {
     }
     console.log('');
   }
-  console.log(`${fails.length} fail, ${warns.length} warn. ${fails.length ? 'Not ship-ready.' : 'No mechanical fails; /ship still runs the browser and judgment checks.'}`);
+  console.log(`${fails.length} fail, ${warns.length} warn. ${fails.length ? 'Not ship-ready.' : 'No mechanical fails; /vpm-ship still runs the browser and judgment checks.'}`);
 }
 process.exit(fails.length ? 1 : 0);

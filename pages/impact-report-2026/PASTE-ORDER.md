@@ -21,9 +21,11 @@ link whose id isn't on the page.
 | 9 | CMS section header "Arts & Culture" | editor | `arts-culture` |
 | 10 | Arts & Culture story blocks (CMS) | editor | — |
 | 11 | **Stats block (CMS)**, navy background: "2026 By the Numbers — …" | editor | — |
-| 12 | CMS section header "Education" | editor | `education` |
-| 13 | Education story blocks (CMS) | editor | — |
-| 14 | **Stats block (CMS)**, navy background: "2026 By the Numbers — …" | editor | — |
+| 12 | **Chapter version (in review):** Code Block, **Full width ON**: chapter opener, `--education`. Replaces the section header and carries `id="education"` | `sections/05-chapter-opener.html` | (on the block) |
+| 13 | Code Block: lead story with stat callouts | `sections/06-lead-story.html` | — |
+| 13a | Code Block: When/Then cards | `sections/07-when-then.html` | — |
+| 13b | Code Block: Also this year | `sections/08-also-this-year.html` | — |
+| 14 | *Current version instead of 12–13b:* CMS section header (`education`), story blocks (CMS), Stats block | editor | `education` |
 | 15 | CMS section header "Supporting VPM Content" | editor | `supporting-content` |
 | 16 | Donor quotes (Rich Text, as the 2025 page did, or a copy of the `impact-testimonial` widget) | editor | — |
 | 17 | CMS section header "Thank You" | editor | `thank-you` |
@@ -40,3 +42,7 @@ Content that changes from year to year (stories, quotes, stats wording) stays in
 where the editor can update it without touching code.
 
 The full-page `demo/` lays out every CMS block with the theme's real markup and stylesheets, so it is the reference for what each CMS block should look like.
+
+**Chapter pattern (Education mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`. If adopted for News and Arts & Culture too, those chapters' section headers and Stats blocks go away the same way.
+
+Tradeoff: chapter text lives in Code Blocks, so editors need the HTML to change it. Stats blocks and Rich Text in the current version are editable in the CMS.

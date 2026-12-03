@@ -34,6 +34,10 @@ Open before build-out:
 | `sections/02-impact-timeline.html` | Making an Impact timeline |
 | `sections/03-financials.html` | Revenue and expense bars, each row labeled in text |
 | `sections/04-awards.html` | Awards grid with static final numbers |
+| `sections/05-chapter-opener.html` | Chapter opener: photo with the cover's chevron, pillar color, carries the chapter's jump-link id (template) |
+| `sections/06-lead-story.html` | Lead story with stat callouts in the margin beside their paragraphs (template) |
+| `sections/07-when-then.html` | Education's "When, Then" tap-to-reveal cards |
+| `sections/08-also-this-year.html` | Quieter list of the chapter's smaller stories (template) |
 | `demo/` | Full-page demo, never pasted. See below. |
 
 ## Demo: preview the whole page before building it in WordPress
@@ -48,7 +52,8 @@ Open before build-out:
   placeholder rows. What you see is the markup you will paste.
 - **Content and page order come from one JSON file.** `content.local.json` if it exists, otherwise
   `content.example.json`. The badge in the corner says which one loaded (red means placeholders).
-  Rearrange sections or switch a block's type there.
+  Rearrange sections or switch a block's type there. A section can offer **variants**: Education has
+  `chapter` (default) and `current`, switched with `?v=` or the links in the badge.
 - **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
   repo is public. Put photos in `local-images/` and reference them as `"local-images/name.jpg"`.
   An empty `image` shows a striped "Photo:" slot.
@@ -72,6 +77,9 @@ anyone with that link can read the unreleased report.
 - **Current section:** the link for the section at the top gets `aria-current="true"`. At the very
   bottom of the page, the last section in view wins. It also re-checks after a nav click or hash
   change, because some browsers skip scroll events on an instant anchor jump.
+- **When/Then cards:** each card is a `<button>` with `aria-expanded` / `aria-controls`; the script
+  hides each "then" and the button reveals it. Markup ships expanded, so without JS all are visible.
+  The reveal animation is off under `prefers-reduced-motion`.
 - **PJAX-safe:** the script is an IIFE and marks the nav `data-imp26-ready`, so `pjax.js`
   re-running it doesn't double-bind.
 

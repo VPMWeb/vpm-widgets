@@ -205,6 +205,59 @@
         });
       });
     },
+    "05-chapter-opener.html": function (root, d) {
+      setText(root, ".vpm-imp26-opener__eyebrow", d.eyebrow);
+      setText(root, ".vpm-imp26-opener__title", d.title);
+      setText(root, ".vpm-imp26-opener__dek", d.dek);
+      var img = root.querySelector(".vpm-imp26-opener__img");
+      if (d.image) { img.src = d.image; img.alt = d.alt || ""; img.loading = "eager"; }
+      else img.replaceWith(h("div", "vpm-imp26-opener__img demo-photo-missing", "Photo: chapter opener"));
+    },
+    "06-lead-story.html": function (root, d) {
+      var body = root.querySelector(".vpm-imp26-story__body");
+      var tpl = {
+        p: body.querySelector(".vpm-imp26-story__p").cloneNode(true),
+        callout: body.querySelector(".vpm-imp26-callout").cloneNode(true),
+        figure: body.querySelector(".vpm-imp26-story__figure").cloneNode(true),
+        quote: body.querySelector(".vpm-imp26-story__quote").cloneNode(true)
+      };
+      setText(body, ".vpm-imp26-story__title", d.title);
+      setText(body, ".vpm-imp26-story__lede", d.lede);
+      var keep = [body.querySelector(".vpm-imp26-story__title"), body.querySelector(".vpm-imp26-story__lede")];
+      Array.prototype.slice.call(body.children).forEach(function (c) { if (keep.indexOf(c) < 0) c.remove(); });
+      (d.flow || []).forEach(function (it) {
+        var n = tpl[it.type].cloneNode(true);
+        if (it.type === "p") n.textContent = it.text;
+        if (it.type === "callout") { setText(n, ".vpm-imp26-callout__num", it.num); setText(n, ".vpm-imp26-callout__label", it.label); }
+        if (it.type === "quote") {
+          setText(n, ".vpm-imp26-story__quote-text", it.text);
+          var cite = n.querySelector(".vpm-imp26-story__quote-cite");
+          cite.textContent = ""; cite.appendChild(h("strong", null, it.name)); cite.appendChild(document.createTextNode(", " + it.role));
+        }
+        if (it.type === "figure") {
+          setText(n, ".vpm-imp26-story__caption", it.caption);
+          var img = n.querySelector("img");
+          if (it.image) { img.src = it.image; img.alt = it.alt || ""; }
+          else img.replaceWith(h("div", "vpm-imp26-story__img demo-photo-missing", "Photo: " + (it.caption || "to come")));
+        }
+        body.appendChild(n);
+      });
+    },
+    "07-when-then.html": function (root, d) {
+      setText(root, ".vpm-imp26-whenthen__title", d.title);
+      setText(root, ".vpm-imp26-whenthen__dek", d.dek);
+      fillList(root.querySelector(".vpm-imp26-whenthen__grid"), d.cards, function (li, c) {
+        setText(li, ".vpm-imp26-whenthen__when", c.when);
+        setText(li, ".vpm-imp26-whenthen__then-text", c.then);
+      });
+    },
+    "08-also-this-year.html": function (root, d) {
+      if (d.title) setText(root, ".vpm-imp26-also__title", d.title);
+      fillList(root.querySelector(".vpm-imp26-also__list"), d.items, function (li, it) {
+        setText(li, ".vpm-imp26-also__item-title", it.title);
+        setText(li, ".vpm-imp26-also__item-body", it.body);
+      });
+    },
     "04-awards.html": function (root, d) {
       fillList(root.querySelector(".vpm-imp26-awards__grid"), d.items, function (li, a) {
         setText(li, ".vpm-imp26-awards__num", a.count);
@@ -214,12 +267,47 @@
     }
   };
 
+  /* ---------- Variants ----------
+     A section may offer {"variants": {"current": {...}, "chapter": {...}}, "default": "..."}.
+     ?v=<name> picks one for every section that has it; the badge offers a switch. */
+
+  var params = new URLSearchParams(location.search);
+  var variantNames = [];
+  function resolveSections(content) {
+    return (content.sections || []).map(function (s) {
+      if (!s.variants) return s;
+      Object.keys(s.variants).forEach(function (k) { if (variantNames.indexOf(k) < 0) variantNames.push(k); });
+      var pick = params.get("v");
+      return s.variants[pick] || s.variants[s["default"]] || s.variants[Object.keys(s.variants)[0]];
+    });
+  }
+  function variantSwitch(content) {
+    resolveSections(content);
+    if (variantNames.length < 2) return;
+    var current = params.get("v") || (content.sections.filter(function (s) { return s.variants; })[0] || {})["default"];
+    var wrap = h("span", "demo-variants");
+    wrap.appendChild(document.createTextNode(" · version: "));
+    variantNames.forEach(function (name) {
+      var a = h("a", null, name);
+      a.href = "?v=" + encodeURIComponent(name) + location.hash;
+      if (name === current) a.setAttribute("aria-current", "true");
+      wrap.appendChild(a);
+    });
+    badge.parentElement.appendChild(wrap);
+  }
+
   /* ---------- Build ---------- */
 
   function render(content, files) {
     var scripts = [];
     function addCode(block) {
-      var sec = codeBlock(files[block.file], block.fullWidth);
+      var html = files[block.file];
+      // Chapter templates ship as Education; retarget pillar, ids and anchor per use.
+      if (block.pillar && block.pillar !== "education") {
+        html = html.replace(/--education/g, "--" + block.pillar).replace(/-education-/g, "-" + block.pillar + "-");
+      }
+      if (block.anchor) html = html.replace(/ id="education"/, ' id="' + block.anchor + '"');
+      var sec = codeBlock(html, block.fullWidth);
       if (block.data && fillers[block.file]) fillers[block.file](sec, block.data);
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
       main.appendChild(sec);
@@ -227,8 +315,8 @@
     var builders = { richtext: richText, cards: cards, stats: stats, letters: letters, quotes: quotes };
 
     if (content.hero) addCode({ file: "01-hero-nav.html", fullWidth: true, data: content.hero });
-    (content.sections || []).forEach(function (s) {
-      main.appendChild(sectionHeader(s));
+    resolveSections(content).forEach(function (s) {
+      if (s.header !== false) main.appendChild(sectionHeader(s));
       (s.blocks || []).forEach(function (b) {
         if (b.type === "code") addCode(b);
         else if (builders[b.type]) main.appendChild(builders[b.type](b));
@@ -256,8 +344,12 @@
   load().then(function (content) {
     var names = ["01-hero-nav.html"];
     (content.sections || []).forEach(function (s) {
-      (s.blocks || []).forEach(function (b) { if (b.type === "code" && names.indexOf(b.file) < 0) names.push(b.file); });
+      var all = s.variants ? Object.keys(s.variants).map(function (k) { return s.variants[k]; }) : [s];
+      all.forEach(function (v) {
+        (v.blocks || []).forEach(function (b) { if (b.type === "code" && names.indexOf(b.file) < 0) names.push(b.file); });
+      });
     });
+    variantSwitch(content);
     return Promise.all(names.map(function (n) { return getText("../sections/" + n); })).then(function (texts) {
       var files = {};
       names.forEach(function (n, i) { files[n] = texts[i]; });

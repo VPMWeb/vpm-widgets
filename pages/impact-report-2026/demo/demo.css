@@ -39,3 +39,8 @@ body.demo-body { margin: 0; background: #fff; }
 .demo-quote p { font-style: italic; margin: 0 0 12px; }
 .demo-quote footer { font-style: normal; font-weight: 700; }
 .demo-quote footer span { display: block; font-weight: 400; color: #5A6470; font-size: 14px; }
+
+.demo-variants a { color: #fff; margin-left: 6px; text-decoration: underline; text-underline-offset: 2px; }
+.demo-variants a[aria-current="true"] { color: #E0E721; text-decoration: none; font-weight: 700; }
+.vpm-imp26-opener__img.demo-photo-missing { position: absolute; inset: 0; }
+.vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }

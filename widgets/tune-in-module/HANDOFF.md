@@ -1,7 +1,7 @@
 # Tune-in Module — Handoff
-*Status: active — built and merged; pasted on the staging test post, not yet on vpm.org*
-*Last updated: 2026-11-17 · Built, critiqued, shipped and iterated the merged Watch + Listen CTA (PRs #58–#64) · Last verified: 2026-11-17 — staging test post measured in-browser after the final re-paste: both copies (623px main, 296px sidebar) have all 8 labels centered, all buttons 52px, no overflow, Public Sans loaded*
-*Live vs repo: in sync on staging (re-pasted from `main` after #64); not on vpm.org yet*
+*Status: active — 2026-12-02 visual refresh on branch `tune-in-module-visual-refresh` (not merged, not on staging); vpm.org placement still pending*
+*Last updated: 2026-12-02 · Visual refresh, Live tags, Listen trimmed to on-demand, All VPM channels link · Last verified: 2026-12-02 — CMS harness (main 796px, sidebar 316px), phone and 1600px widths; full /ship checklist not yet re-run*
+*Live vs repo: staging still has the 2026-11-17 version; re-paste after this branch merges*
 
 ## Current state
 `widgets/tune-in-module/` is a single-file, no-JS WordPress HTML block: a VPM dark-blue band with a Watch group (VPM PBS, PBS Kids, VPM on YouTube, All VPM channels), a Listen group (Podcasts, Past music shows; live streams removed 2026-12-02) and a "TV and radio schedules" link. It merges the old `watch-page-header` and `listen-stream-bar`. `/ship` passed (harness, hostile CSS, keyboard, WebKit) before the later label/size/dot changes; each later change was re-linted and re-measured, but the full harness was not re-run after #61–#64.

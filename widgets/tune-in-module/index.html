@@ -59,13 +59,15 @@
       background: var(--vpm-blue-900);
       display: flex; flex-direction: column; justify-content: center;
       isolation: isolate;
+      /* Extend the panel color to the band's left edge when the band is wider than 1200px (clipped by the section) */
+      border-image: linear-gradient(var(--vpm-blue-900), var(--vpm-blue-900)) fill 0 / 0 / 0 0 0 100vw;
     }
     .vpm-tunein .vpm-tunein__intro::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       background: repeating-linear-gradient(-45deg,
         rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 12px);
-      -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
-              mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
+      -webkit-mask-image: linear-gradient(115deg, transparent 35%, var(--vpm-white) 100%);
+              mask-image: linear-gradient(115deg, transparent 35%, var(--vpm-white) 100%);
     }
     /* Hard-edged slant into the main band (color-block move) */
     .vpm-tunein .vpm-tunein__intro::after {
@@ -159,7 +161,7 @@
       clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; font-size: 14px; margin: 0; padding: 0;
     }
     /* Intro spans both rows on wide layouts */
-    @container vpm-tunein (min-width: 901px) {
+    @container vpm-tunein (width > 900px) {
       .vpm-tunein .vpm-tunein__intro { grid-row: 1 / span 2; }
     }
     @container vpm-tunein (max-width: 900px) {
@@ -169,6 +171,7 @@
         flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 4px 16px;
       }
       .vpm-tunein .vpm-tunein__intro::after { display: none; }
+      .vpm-tunein .vpm-tunein__intro { border-image: none; }
       .vpm-tunein .vpm-tunein__eyebrow { flex-basis: 100%; margin: 0; }
       .vpm-tunein .vpm-tunein__heading { font-size: 36px; }
       .vpm-tunein .vpm-tunein__heading-em { display: inline; }
@@ -191,7 +194,7 @@
       .vpm-tunein .vpm-tunein__group-icon { width: 26px; height: 26px; }
       .vpm-tunein .vpm-tunein__list { gap: 6px; }
       .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr 1fr; }
-      .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; margin-top: 12px; padding: 0 0 4px; }
+      .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; margin-top: 12px; padding: 0 0 6px; }
       .vpm-tunein .vpm-tunein__schedules { font-size: 13px; }
     }
     @media (prefers-reduced-motion: reduce) {

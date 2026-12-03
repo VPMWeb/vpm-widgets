@@ -1,0 +1,49 @@
+<!--
+  VPM 2026 Impact Report — Block 4: Financials
+  Code Block, directly below the #financials CMS section header.
+  Requires block 1 (01-hero-nav.html) on the page for its styles.
+
+  Bars, not donuts: each row states its label, dollars and percent in text, so the
+  chart reads the same to a screen reader and needs no legend. Set each bar's width
+  with --w (the row's percent). Percentages must be computed from the dollars and
+  add up; if rounding makes them total 99 or 101, say so in the note.
+  No real figures until the report is released (this repo is public).
+-->
+<div class="vpm-imp26">
+  <section class="vpm-imp26-section" aria-label="Financial report">
+    <div class="vpm-imp26-wrap">
+      <p class="vpm-imp26-section__dek">[Fiscal year dates and intro from the final copy.]</p>
+      <div class="vpm-imp26-fin__grid">
+        <figure style="margin:0">
+          <figcaption>
+            <h3 class="vpm-imp26-fin__chart-title">Operating revenues</h3>
+            <span class="vpm-imp26-fin__total">[$0]</span>
+          </figcaption>
+          <ul class="vpm-imp26-fin__rows">
+            <li class="vpm-imp26-fin__row">
+              <div class="vpm-imp26-fin__row-head"><span class="vpm-imp26-fin__row-label">[Revenue category]</span><span class="vpm-imp26-fin__row-value">[$0] · [0]%</span></div>
+              <div class="vpm-imp26-fin__bar" aria-hidden="true"><span class="vpm-imp26-fin__bar-fill" style="--w:40%"></span></div>
+            </li>
+            <li class="vpm-imp26-fin__row">
+              <div class="vpm-imp26-fin__row-head"><span class="vpm-imp26-fin__row-label">[Revenue category]</span><span class="vpm-imp26-fin__row-value">[$0] · [0]%</span></div>
+              <div class="vpm-imp26-fin__bar" aria-hidden="true"><span class="vpm-imp26-fin__bar-fill" style="--w:25%"></span></div>
+            </li>
+          </ul>
+        </figure>
+        <figure style="margin:0">
+          <figcaption>
+            <h3 class="vpm-imp26-fin__chart-title">Operating expenses</h3>
+            <span class="vpm-imp26-fin__total">[$0]</span>
+          </figcaption>
+          <ul class="vpm-imp26-fin__rows">
+            <li class="vpm-imp26-fin__row">
+              <div class="vpm-imp26-fin__row-head"><span class="vpm-imp26-fin__row-label">[Expense category]</span><span class="vpm-imp26-fin__row-value">[$0] · [0]%</span></div>
+              <div class="vpm-imp26-fin__bar" aria-hidden="true"><span class="vpm-imp26-fin__bar-fill" style="--w:60%"></span></div>
+            </li>
+          </ul>
+        </figure>
+      </div>
+      <p class="vpm-imp26-fin__note">Complete audited financial statements are at <a href="https://www.vpm.org/reports">vpm.org/reports</a>.</p>
+    </div>
+  </section>
+</div>

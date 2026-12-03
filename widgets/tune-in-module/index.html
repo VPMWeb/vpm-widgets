@@ -109,7 +109,7 @@
 
     .vpm-tunein .vpm-tunein__list {
       list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px 8px; /* taller row gap clears the Live tags */
     }
     .vpm-tunein .vpm-tunein__list li { margin: 0; padding: 0; }
     /* Listen is on-demand only (live radio lives in the site header player): one stacked column */
@@ -130,10 +130,12 @@
       background: var(--vpm-white); border-color: var(--vpm-white); border-left-color: var(--group-accent);
       color: var(--vpm-dark-blue) !important;
     }
-    /* "Live" tag: marks links that open a live stream, as opposed to on-demand */
+    /* "Live" tag: marks links that open a live stream, as opposed to on-demand.
+       Sits on the button's top edge so it never shares a line with the label. */
     .vpm-tunein .vpm-tunein__live {
-      display: inline-block; margin: 0 0 0 6px; padding: 2px 5px; vertical-align: 1px;
+      position: absolute; top: -8px; right: 8px; margin: 0; padding: 2px 5px;
       background: var(--vpm-red-700); color: var(--vpm-white);
+      box-shadow: 0 0 0 2px var(--vpm-dark-blue);
       border-radius: var(--radius-sm); font-size: 10px; line-height: 1.2; letter-spacing: 0.08em;
       white-space: nowrap;
     }
@@ -193,7 +195,7 @@
       .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding: 14px 0 0; }
       .vpm-tunein .vpm-tunein__group-label { font-size: 20px; margin-bottom: 8px; }
       .vpm-tunein .vpm-tunein__group-icon { width: 26px; height: 26px; }
-      .vpm-tunein .vpm-tunein__list { gap: 6px; }
+      .vpm-tunein .vpm-tunein__list { gap: 12px 6px; }
       .vpm-tunein .vpm-tunein__group--listen .vpm-tunein__list { grid-template-columns: 1fr 1fr; }
       .vpm-tunein .vpm-tunein__footer { justify-content: flex-start; margin-top: 12px; padding: 0 0 6px; }
       .vpm-tunein .vpm-tunein__schedules { font-size: 13px; }

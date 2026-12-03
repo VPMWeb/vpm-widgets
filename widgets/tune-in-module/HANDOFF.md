@@ -1,6 +1,6 @@
 # Tune-in Module — Handoff
-*Status: active — 2026-12-02 visual refresh on branch `tune-in-module-visual-refresh` (not merged, not on staging); vpm.org placement still pending*
-*Last updated: 2026-12-02 · Visual refresh, Live tags, Listen trimmed to on-demand, All VPM channels link · Last verified: 2026-12-02 — CMS harness (main 796px, sidebar 316px), phone and 1600px widths; full /ship checklist not yet re-run*
+*Status: active — merged to main (PR #78); span-size fix on `tune-in-module-ship-fixes`; not yet pasted on staging or vpm.org*
+*Last updated: 2026-12-03 · Pre-ship checklist run by hand (the built-in `/ship` shadowed ours) · Last verified: 2026-12-03 — full checklist passed after one fix: ship-lint, hostile CSS, keyboard, 320px, contrast, console, CMS harness, WebKit at 1600/760/375px*
 *Live vs repo: staging still has the 2026-11-17 version; re-paste after this branch merges*
 
 ## Current state
@@ -22,10 +22,10 @@
 ## In progress / next steps
 - [ ] Decide placement on vpm.org/shows (below the "Shows" heading, or a sidebar) by viewing it on staging; both widths pass.
 - [ ] Paste `<section class="vpm-tunein">…</section>` from `index.html` into a WordPress Custom HTML block on vpm.org/shows.
-- [ ] Re-run `/ship tune-in-module` before the vpm.org paste (the harness pass predates #61–#64 and the 2026-12-02 visual refresh).
+- [x] Pre-ship checklist re-run 2026-12-03 (by hand). One fail fixed: a host `span{font-size}` rule resized "to VPM" and the schedules arrow.
 - [ ] Click through All VPM channels signed out: the video site showed a "Continue Without Passport" prompt; confirm channels play without Passport.
 - [ ] Check the header player is visible on phones; if it collapses, a placement without live radio links may need them back.
-- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh. Re-run `/ship` after.
+- [ ] Small hardening PR from the end-of-session review (Codex + agy): done in the 2026-12-02 refresh; checklist re-run 2026-12-03.
 - [ ] Later: consider replacing the Watch and Listen page headers with this widget.
 
 ## Gotchas / things that will bite you
@@ -43,4 +43,5 @@ Review: multi-model (Codex + agy, 2026-11-17) on the full widget diff. Rejected 
 - Staging test post: `https://stg-vpmnews-staging.kinsta.cloud/uncategorized/2026-11-17/test-preferred-source-widget/`
 
 ## Session log
+- 2026-12-02/03: Visual refresh (textured intro, icon headings, solid buttons, Live tags), Listen trimmed to on-demand, All VPM channels link (PR #78). Checklist run by hand afterwards; span-size fix.
 - 2026-11-17: Evaluated merging Watch + Listen headers; built, critiqued (Codex), shipped; GA4 attributes added then dropped for existing click tracking; relabelled for outsiders; equal-height buttons; centered labels; removed live dots. PRs #58–#64 merged.

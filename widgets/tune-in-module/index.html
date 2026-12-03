@@ -84,7 +84,8 @@
       font-family: var(--font-display); font-weight: 700;
       font-size: 44px; line-height: 0.95; letter-spacing: -0.01em; color: var(--vpm-white);
     }
-    .vpm-tunein .vpm-tunein__heading-em { display: block; color: var(--vpm-light-blue); }
+    /* Inline span + <br> (not display:block) so VoiceOver reads the heading as one phrase */
+    .vpm-tunein .vpm-tunein__heading-em { color: var(--vpm-light-blue); }
 
     .vpm-tunein .vpm-tunein__group { margin: 0; padding: 24px 0 18px 12px; }
     .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding-left: 0; }
@@ -174,7 +175,7 @@
       .vpm-tunein .vpm-tunein__intro { border-image: none; }
       .vpm-tunein .vpm-tunein__eyebrow { flex-basis: 100%; margin: 0; }
       .vpm-tunein .vpm-tunein__heading { font-size: 36px; }
-      .vpm-tunein .vpm-tunein__heading-em { display: inline; }
+      .vpm-tunein .vpm-tunein__heading-br { display: none; }
       .vpm-tunein .vpm-tunein__group,
       .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding: 20px 0 14px; }
       .vpm-tunein .vpm-tunein__footer { grid-column: 1 / -1; margin: 0; }
@@ -206,7 +207,7 @@
   <div class="vpm-tunein__inner">
     <div class="vpm-tunein__intro">
       <p class="vpm-tunein__eyebrow">Watch and listen</p>
-      <h2 class="vpm-tunein__heading">Tune in <span class="vpm-tunein__heading-em">to VPM</span></h2>
+      <h2 class="vpm-tunein__heading">Tune in<br class="vpm-tunein__heading-br"> <span class="vpm-tunein__heading-em">to VPM</span></h2>
     </div>
 
     <nav class="vpm-tunein__group vpm-tunein__group--watch" aria-label="Watch VPM">

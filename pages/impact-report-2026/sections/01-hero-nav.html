@@ -228,6 +228,8 @@
    On vpm.org the story goes in the wide column of a 2-column row; the narrow column holds a vertical ad. */
 .vpm-imp26 .vpm-imp26-story { padding: var(--space-8) 0 var(--space-6); }
 .vpm-imp26 .vpm-imp26-story__body { max-width: 720px; }
+/* No ad beside it: center the story so the right side isn't left empty. */
+.vpm-imp26 .vpm-imp26-story--centered .vpm-imp26-story__body { margin: 0 auto; }
 .vpm-imp26 .vpm-imp26-story__title {
   font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; color: var(--vpm-dark-blue); text-wrap: balance;
 }
@@ -340,6 +342,40 @@
   .vpm-imp26 .vpm-imp26-beats__tab[aria-selected="true"] { border-bottom-color: var(--imp26-pillar); }
   .vpm-imp26 .vpm-imp26-beats__panel { grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-4); }
 }
+
+/* Block 10: film feature (Arts & Culture): trailer + scrollable photo strip */
+.vpm-imp26 .vpm-imp26-film { background: var(--vpm-black); color: var(--vpm-white); padding: var(--space-7) var(--space-6); margin: var(--space-3) 0 var(--space-6); }
+.vpm-imp26 .vpm-imp26-film__eyebrow { color: var(--vpm-yellow); }
+.vpm-imp26 .vpm-imp26-film__title { font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.2; margin-top: var(--space-2); }
+.vpm-imp26 .vpm-imp26-film__video { position: relative; aspect-ratio: 16 / 9; margin-top: var(--space-5); background: var(--vpm-blue-900); }
+.vpm-imp26 .vpm-imp26-film__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vpm-imp26 .vpm-imp26-film__strip-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-6); }
+.vpm-imp26 .vpm-imp26-film__strip-title { font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.vpm-imp26 .vpm-imp26-film__controls { display: flex; gap: var(--space-2); }
+.vpm-imp26 .vpm-imp26-film__btn {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--border-on-dark); color: var(--vpm-white); font-size: 20px; line-height: 1;
+  transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
+}
+.vpm-imp26 .vpm-imp26-film__btn:hover { border-color: var(--vpm-yellow); }
+.vpm-imp26 .vpm-imp26-film__btn:focus-visible { box-shadow: var(--shadow-focus); }
+.vpm-imp26 .vpm-imp26-film__btn[disabled] { opacity: 0.35; cursor: default; }
+.vpm-imp26 .vpm-imp26-film__controls[hidden] { display: none; }
+.vpm-imp26 .vpm-imp26-film__strip {
+  list-style: none; margin: var(--space-4) 0 0; padding: 0 0 var(--space-3);
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); gap: var(--space-4);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin;
+}
+.vpm-imp26 .vpm-imp26-film__strip:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.vpm-imp26 .vpm-imp26-film__shot { scroll-snap-align: start; margin: 0; }
+.vpm-imp26 .vpm-imp26-film__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 4px solid var(--vpm-yellow); }
+.vpm-imp26 .vpm-imp26-film__caption { font-size: 14px; line-height: 1.45; color: var(--fg-on-dark-muted); margin-top: var(--space-2); }
+@media (max-width: 767px) {
+  .vpm-imp26 .vpm-imp26-film { padding: var(--space-6) var(--space-4); }
+  .vpm-imp26 .vpm-imp26-film__strip { grid-auto-columns: 80%; }
+}
+@media (prefers-reduced-motion: reduce) { .vpm-imp26 .vpm-imp26-film__strip { scroll-behavior: auto; } }
 
 @media (prefers-reduced-motion: reduce) {
   .vpm-imp26 *, .vpm-imp26 *::before, .vpm-imp26 *::after { transition: none !important; animation: none !important; }
@@ -506,7 +542,31 @@
       select(0, false);
     });
   }
-  function start() { init(); initWhenThen(); initBeats(); }
+  // Film photo strip: previous/next buttons scroll one photo; they're shown only with JS
+  // and disabled at the ends. The strip itself scrolls by touch, trackpad or arrow keys.
+  function initFilm() {
+    var strips = document.querySelectorAll(".vpm-imp26-film__strip:not([data-imp26-ready])");
+    Array.prototype.forEach.call(strips, function (strip) {
+      strip.setAttribute("data-imp26-ready", "1");
+      var film = strip.closest(".vpm-imp26-film");
+      var controls = film && film.querySelector(".vpm-imp26-film__controls");
+      if (!controls) return;
+      var prev = controls.querySelector("[data-dir='prev']"), next = controls.querySelector("[data-dir='next']");
+      function step() { var shot = strip.querySelector(".vpm-imp26-film__shot"); return shot ? shot.getBoundingClientRect().width + 16 : strip.clientWidth; }
+      function update() {
+        prev.disabled = strip.scrollLeft <= 2;
+        next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+        controls.hidden = strip.scrollWidth <= strip.clientWidth + 2;
+      }
+      function later() { window.setTimeout(update, 450); } // after a smooth scroll settles
+      prev.addEventListener("click", function () { strip.scrollBy({ left: -step() }); later(); });
+      next.addEventListener("click", function () { strip.scrollBy({ left: step() }); later(); });
+      strip.addEventListener("scroll", function () { window.clearTimeout(strip._t); strip._t = window.setTimeout(update, 80); }, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    });
+  }
+  function start() { init(); initWhenThen(); initBeats(); initFilm(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

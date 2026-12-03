@@ -39,6 +39,7 @@ Open before build-out:
 | `sections/07-when-then.html` | Education's "When, Then" tap-to-reveal cards |
 | `sections/08-also-this-year.html` | Quieter list of the chapter's smaller stories (template) |
 | `sections/09-beats.html` | News: pick a beat, see that reporter's photo and quote (tabs; all panels show without JS) |
+| `sections/10-film-feature.html` | Arts & Culture: trailer embed and a sideways photo strip with previous/next buttons |
 | `demo/` | Full-page demo, never pasted. See below. |
 
 ## Demo: preview the whole page before building it in WordPress
@@ -53,7 +54,7 @@ Open before build-out:
   placeholder rows. What you see is the markup you will paste.
 - **Content and page order come from one JSON file.** `content.local.json` if it exists, otherwise
   `content.example.json`. The badge in the corner says which one loaded (red means placeholders).
-  Rearrange sections or switch a block's type there. A section can offer **variants**: Education and News have
+  Rearrange sections or switch a block's type there. A section can offer **variants**: Education, News and Arts & Culture have
   `chapter` (default) and `current`, switched with `?v=` or the links in the badge.
 - **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
   repo is public.
@@ -88,6 +89,10 @@ anyone with that link can read the unreleased report.
 - **Reporters by beat:** the script builds a `tablist` from the panels (beat + name), with
   `aria-selected`, roving `tabindex`, and arrow / Home / End keys. Without JS the tabs stay hidden
   and every reporter shows, stacked. On phones the tabs are a horizontal scrolling row.
+- **Film photo strip:** scrolls sideways by touch, trackpad or arrow keys (the strip is focusable).
+  Previous/next buttons appear only with JS and when there's more to see, move one photo per click,
+  and disable at each end. Three photos per view on desktop; on phones one, with the next peeking in.
+  A missing trailer URL shows a placeholder in the demo; on the page, delete the video block.
 - **PJAX-safe:** the script is an IIFE and marks the nav `data-imp26-ready`, so `pjax.js`
   re-running it doesn't double-bind.
 

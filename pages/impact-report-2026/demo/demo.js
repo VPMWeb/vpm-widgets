@@ -194,7 +194,7 @@
     var c = h("div", "container");
     var inner = h("div", "page-code-block-html");
     // Templates ship with src="[photo-url]"; drop it before parsing so the browser doesn't request it.
-    inner.innerHTML = html.replace(/ src="\[photo-url\]"/g, "");
+    inner.innerHTML = html.replace(/ src="\[(photo|embed)-url\]"/g, "");
     c.appendChild(inner); sec.appendChild(c);
     return sec;
   }
@@ -330,6 +330,26 @@
         photo(panel.querySelector(".vpm-imp26-beats__photo"), r.image, r.name, r.name);
       });
     },
+    "10-film-feature.html": function (root, d) {
+      setText(root, ".vpm-imp26-film__eyebrow", d.eyebrow);
+      setText(root, ".vpm-imp26-film__title", d.title);
+      setText(root, ".vpm-imp26-film__strip-title", d.stripTitle);
+      var strip = root.querySelector(".vpm-imp26-film__strip");
+      strip.setAttribute("aria-label", (d.stripTitle || "Photos") + ", photos");
+      var video = root.querySelector(".vpm-imp26-film__video");
+      var iframe = video.querySelector("iframe");
+      if (d.video) { iframe.src = d.video; iframe.title = d.videoTitle || "Trailer"; }
+      else {
+        iframe.remove();
+        video.classList.add("demo-photo-missing");
+        video.appendChild(h("span", "demo-photo-missing__label", "Trailer"));
+        video.appendChild(h("span", "demo-photo-missing__file", "set \"video\" to the embed URL"));
+      }
+      fillList(strip, d.photos, function (li, ph) {
+        setText(li, ".vpm-imp26-film__caption", ph.caption);
+        photo(li.querySelector(".vpm-imp26-film__img"), ph.image, ph.caption, ph.alt);
+      });
+    },
     "04-awards.html": function (root, d) {
       fillList(root.querySelector(".vpm-imp26-awards__grid"), d.items, function (li, a) {
         setText(li, ".vpm-imp26-awards__num", a.count);
@@ -381,6 +401,10 @@
       if (block.anchor) html = html.replace(/ id="education"/, ' id="' + block.anchor + '"');
       var sec = codeBlock(html, block.fullWidth);
       if (block.data && fillers[block.file]) fillers[block.file](sec, block.data);
+      if (block.centered) {
+        var story = sec.querySelector(".vpm-imp26-story");
+        if (story) story.classList.add("vpm-imp26-story--centered");
+      }
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
       main.appendChild(block.aside ? withAside(sec, block.aside) : sec);
     }

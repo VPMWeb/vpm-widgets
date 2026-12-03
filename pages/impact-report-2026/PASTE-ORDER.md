@@ -21,9 +21,11 @@ link whose id isn't on the page.
 | 7a | Code Block: reporters by beat | `sections/09-beats.html` | — |
 | 7b | Code Block: Also this year, `--news` | `sections/08-also-this-year.html` | — |
 | 8 | *Current version instead of 6–7b:* CMS section header (`news`), intro (Rich Text), reporter cards (Card Grid), Voter Guide (Rich Text), Stats block | editor | `news` |
-| 9 | CMS section header "Arts & Culture" | editor | `arts-culture` |
-| 10 | Arts & Culture story blocks (CMS) | editor | — |
-| 11 | **Stats block (CMS)**, navy background: "2026 By the Numbers — …" | editor | — |
+| 9 | **Chapter version (in review):** Code Block, **Full width ON**: chapter opener, `--arts`, `id="arts-culture"` | `sections/05-chapter-opener.html` | (on the block) |
+| 10 | Code Block: lead story, `--arts`, with `vpm-imp26-story--centered` added (no ad beside it) | `sections/06-lead-story.html` | — |
+| 10a | Code Block: film feature (trailer + photo strip) | `sections/10-film-feature.html` | — |
+| 10b | Code Block: Also this year, `--arts` | `sections/08-also-this-year.html` | — |
+| 11 | *Current version instead of 9–10b:* CMS section header (`arts-culture`), story blocks (CMS), Stats block | editor | `arts-culture` |
 | 12 | **Chapter version (in review):** Code Block, **Full width ON**: chapter opener, `--education`. Replaces the section header and carries `id="education"` | `sections/05-chapter-opener.html` | (on the block) |
 | 13 | **2-column builder row**: wide column = Code Block lead story; narrow column = **300×600 ad** | `sections/06-lead-story.html` | — |
 | 13a | Code Block: When/Then cards | `sections/07-when-then.html` | — |
@@ -47,7 +49,9 @@ where the editor can update it without touching code.
 
 The full-page `demo/` lays out every CMS block with the theme's real markup and stylesheets, so it is the reference for what each CMS block should look like.
 
-**Chapter pattern (Education and News mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`. If adopted for Arts & Culture too, those chapters' section headers and Stats blocks go away the same way.
+**Chapter pattern (all three pillars mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News, trailer and photo strip for Arts & Culture), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`.
+
+A lead story with no ad beside it gets `vpm-imp26-story--centered` on its `<article>`, so it doesn't sit left with empty space to its right.
 
 Tradeoff: chapter text lives in Code Blocks, so editors need the HTML to change it. Stats blocks and Rich Text in the current version are editable in the CMS.
 

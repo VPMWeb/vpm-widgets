@@ -237,33 +237,151 @@
       "default": "chapter"
     },
     {
-      "id": "arts-culture",
-      "title": "Arts & Culture",
-      "subtitle": "[Subtitle]",
-      "blocks": [
-        {
-          "type": "richtext",
-          "html": "<p>[Feature story]</p>"
+      "variants": {
+        "chapter": {
+          "id": "arts-culture",
+          "title": "Arts & Culture",
+          "header": false,
+          "blocks": [
+            {
+              "type": "code",
+              "file": "05-chapter-opener.html",
+              "fullWidth": true,
+              "pillar": "arts",
+              "anchor": "arts-culture",
+              "data": {
+                "eyebrow": "Arts & Culture",
+                "title": "[Chapter headline]",
+                "dek": "[One sentence that sets up the lead story.]",
+                "image": "",
+                "alt": "[Describe the photo]"
+              }
+            },
+            {
+              "type": "code",
+              "file": "06-lead-story.html",
+              "pillar": "arts",
+              "centered": true,
+              "data": {
+                "title": "[Lead story headline]",
+                "lede": "[Lede]",
+                "flow": [
+                  {
+                    "type": "callout",
+                    "num": "[0]",
+                    "label": "[what it counts]"
+                  },
+                  {
+                    "type": "callout",
+                    "num": "[0]",
+                    "label": "[what it counts]"
+                  },
+                  {
+                    "type": "p",
+                    "text": "[Paragraph]"
+                  },
+                  {
+                    "type": "quote",
+                    "text": "[Pull quote]",
+                    "name": "[Name]",
+                    "role": "[Title]"
+                  },
+                  {
+                    "type": "p",
+                    "text": "[Paragraph]"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "code",
+              "file": "10-film-feature.html",
+              "data": {
+                "eyebrow": "[Film title]",
+                "title": "[Heading]",
+                "video": "",
+                "videoTitle": "Shenandoah trailer",
+                "stripTitle": "[Strip heading]",
+                "photos": [
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  },
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  },
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  },
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  },
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  },
+                  {
+                    "image": "",
+                    "caption": "[Caption]",
+                    "alt": "[Describe the photo]"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "code",
+              "file": "08-also-this-year.html",
+              "pillar": "arts",
+              "data": {
+                "items": [
+                  {
+                    "title": "[Item]",
+                    "body": "[One or two sentences.]"
+                  }
+                ]
+              }
+            }
+          ]
         },
-        {
-          "type": "stats",
-          "title": "2026 By the Numbers — Arts & Culture",
-          "items": [
+        "current": {
+          "id": "arts-culture",
+          "title": "Arts & Culture",
+          "subtitle": "[Subtitle]",
+          "blocks": [
             {
-              "num": "[0]",
-              "label": "[what it counts]"
+              "type": "richtext",
+              "html": "<p>[Feature story]</p>"
             },
             {
-              "num": "[0]",
-              "label": "[what it counts]"
-            },
-            {
-              "num": "[0]",
-              "label": "[what it counts]"
+              "type": "stats",
+              "title": "2026 By the Numbers — Arts & Culture",
+              "items": [
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                },
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                },
+                {
+                  "num": "[0]",
+                  "label": "[what it counts]"
+                }
+              ]
             }
           ]
         }
-      ]
+      },
+      "default": "chapter"
     },
     {
       "variants": {

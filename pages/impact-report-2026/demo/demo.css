@@ -68,3 +68,5 @@ body.demo-body { margin: 0; background: #fff; }
 @media (max-width: 767px) {
   .demo-ad-row .demo-ad { width: 320px; height: 50px; } /* leaderboard swaps to a mobile banner */
 }
+.vpm-imp26-film__video.demo-photo-missing { color: #003865; }
+.vpm-imp26-film__img.demo-photo-missing { font-size: 12px; }

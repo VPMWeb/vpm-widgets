@@ -1,0 +1,33 @@
+<!--
+  VPM 2026 Impact Report — Block 10: film feature (Arts & Culture chapter)
+  Code Block, after the Arts & Culture lead story. Requires block 1 for styles and script.
+  - Trailer: paste the embed URL (YouTube "embed/…" or PBS player) into the iframe src and
+    give the iframe a title naming the film. Delete the video <div> if there's no trailer.
+  - Photo strip: one <li> per photo, 4-8 photos, horizontal originals at least 1000px wide.
+    It scrolls sideways by touch, trackpad or arrow keys (the strip is focusable); the
+    previous/next buttons appear only when JavaScript runs and there's more to see.
+-->
+<div class="vpm-imp26">
+  <section class="vpm-imp26-chapter vpm-imp26-chapter--arts vpm-imp26-film" aria-labelledby="vpm-imp26-film-title">
+    <p class="vpm-imp26-eyebrow vpm-imp26-film__eyebrow">[Film title]</p>
+    <h3 class="vpm-imp26-film__title" id="vpm-imp26-film-title">[Heading]</h3>
+    <div class="vpm-imp26-film__video">
+      <iframe src="[embed-url]" title="[Film title] trailer" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="vpm-imp26-film__strip-head">
+      <p class="vpm-imp26-film__strip-title">[Strip heading]</p>
+      <div class="vpm-imp26-film__controls" hidden>
+        <button type="button" class="vpm-imp26-film__btn" data-dir="prev" aria-label="Previous photo"><span aria-hidden="true">&#8592;</span></button>
+        <button type="button" class="vpm-imp26-film__btn" data-dir="next" aria-label="Next photo"><span aria-hidden="true">&#8594;</span></button>
+      </div>
+    </div>
+    <ul class="vpm-imp26-film__strip" tabindex="0" aria-label="[Strip heading], photos">
+      <li class="vpm-imp26-film__shot">
+        <figure style="margin:0">
+          <img class="vpm-imp26-film__img" src="[photo-url]" alt="[Describe the photo]" loading="lazy">
+          <figcaption class="vpm-imp26-film__caption">[Caption]</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+</div>

@@ -26,16 +26,30 @@
       return r.text();
     });
   }
-  function photo(el, src, label) {
-    if (src) {
-      if (el.tagName === "IMG") { el.src = src; el.alt = label || ""; }
-      else el.style.backgroundImage = "url('" + src + "')";
-    } else if (el.tagName === "IMG") {
-      el.replaceWith(h("div", el.className + " demo-photo-missing", "Photo: " + (label || "to come")));
-    } else {
-      el.classList.add("demo-photo-missing");
-      el.textContent = "Photo: " + (label || "to come");
-    }
+  /* Photos come ONLY from local-images/ (gitignored). Anything else, a missing file, or an
+     empty value shows a striped placeholder naming the file to add. The placeholder shows
+     first; the photo replaces it once the local file actually loads. */
+  function photo(el, src, label, alt) {
+    var isLocal = typeof src === "string" && /^local-images\/[^\/]+$/.test(src);
+    var ph = el.tagName === "IMG" ? h("div", el.className) : el;
+    ph.classList.add("demo-photo-missing");
+    ph.textContent = "";
+    ph.appendChild(h("span", "demo-photo-missing__label", "Photo: " + (label || "to come")));
+    if (isLocal) ph.appendChild(h("span", "demo-photo-missing__file", "add " + src));
+    if (ph !== el) el.replaceWith(ph);
+    if (!isLocal) return;
+    var probe = new Image();
+    probe.onload = function () {
+      if (el.tagName === "IMG") {
+        el.src = src; el.alt = alt || "";
+        ph.replaceWith(el);
+      } else {
+        ph.classList.remove("demo-photo-missing");
+        ph.textContent = "";
+        ph.style.backgroundImage = "url('" + src + "')";
+      }
+    };
+    probe.src = src;
   }
 
   /* ---------- CMS blocks (theme markup) ---------- */
@@ -112,7 +126,7 @@
       var art = h("article", "demo-letter");
       var img = h("img", "demo-letter__photo");
       art.appendChild(img);
-      photo(img, it.image, it.name);
+      photo(img, it.image, it.name, it.alt || it.name);
       art.appendChild(h("h3", null, it.headline));
       (it.paragraphs || []).forEach(function (p) { art.appendChild(h("p", null, p)); });
       art.appendChild(h("p", "demo-letter__sig", it.name));
@@ -210,8 +224,8 @@
       setText(root, ".vpm-imp26-opener__title", d.title);
       setText(root, ".vpm-imp26-opener__dek", d.dek);
       var img = root.querySelector(".vpm-imp26-opener__img");
-      if (d.image) { img.src = d.image; img.alt = d.alt || ""; img.loading = "eager"; }
-      else img.replaceWith(h("div", "vpm-imp26-opener__img demo-photo-missing", "Photo: chapter opener"));
+      img.loading = "eager";
+      photo(img, d.image, "chapter opener", d.alt);
     },
     "06-lead-story.html": function (root, d) {
       var body = root.querySelector(".vpm-imp26-story__body");
@@ -237,8 +251,7 @@
         if (it.type === "figure") {
           setText(n, ".vpm-imp26-story__caption", it.caption);
           var img = n.querySelector("img");
-          if (it.image) { img.src = it.image; img.alt = it.alt || ""; }
-          else img.replaceWith(h("div", "vpm-imp26-story__img demo-photo-missing", "Photo: " + (it.caption || "to come")));
+          photo(img, it.image, it.caption || "story photo", it.alt);
         }
         body.appendChild(n);
       });

@@ -24,14 +24,15 @@ body.demo-body { margin: 0; background: #fff; }
 /* Empty photo slot (no image file given). */
 .demo-photo-missing {
   background: repeating-linear-gradient(45deg, #EEF4FB 0 12px, #D6E8F6 12px 24px) !important;
-  display: flex; align-items: center; justify-content: center;
+  display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  text-align: center; padding: 12px;
   color: #003865; font: 600 13px 'Public Sans', Arial, sans-serif;
 }
 
 /* Leadership letters and donor quotes: rich-text content laid out the way the editor would. */
 .demo-letters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
 .demo-letter__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.demo-letter__photo.demo-photo-missing { height: auto; }
+.demo-letter__photo.demo-photo-missing { height: auto; display: flex; }
 .demo-letter__sig { margin-top: 12px; font-weight: 700; }
 .demo-letter__role { font-size: 14px; color: #5A6470; }
 .demo-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
@@ -44,3 +45,4 @@ body.demo-body { margin: 0; background: #fff; }
 .demo-variants a[aria-current="true"] { color: #E0E721; text-decoration: none; font-weight: 700; }
 .vpm-imp26-opener__img.demo-photo-missing { position: absolute; inset: 0; }
 .vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }
+.demo-photo-missing__file { font: 400 12px ui-monospace, Menlo, monospace; color: #0B4F85; }

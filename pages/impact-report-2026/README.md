@@ -55,8 +55,11 @@ Open before build-out:
   Rearrange sections or switch a block's type there. A section can offer **variants**: Education has
   `chapter` (default) and `current`, switched with `?v=` or the links in the badge.
 - **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
-  repo is public. Put photos in `local-images/` and reference them as `"local-images/name.jpg"`.
-  An empty `image` shows a striped "Photo:" slot.
+  repo is public.
+- **Photos load only from `local-images/`.** Every `image` in the content file is a path like
+  `"local-images/education-opener.jpg"`. Until that file exists, the slot shows a striped
+  placeholder naming the file to add; drop the file in and reload. Remote URLs and empty values
+  always show the placeholder, so no stand-in or unapproved photo can slip into a review.
 
 Run it from the repo root with a local server (fetch doesn't work from `file://`):
 

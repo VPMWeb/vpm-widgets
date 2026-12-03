@@ -224,9 +224,10 @@
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--imp26-pillar);
 }
 
-/* Block 6: lead story, stat callouts sit in the margin beside the paragraph they support */
+/* Block 6: lead story. Its numbers sit in a row under the lede, inside the story column.
+   On vpm.org the story goes in the wide column of a 2-column row; the narrow column holds a vertical ad. */
 .vpm-imp26 .vpm-imp26-story { padding: var(--space-8) 0 var(--space-6); }
-.vpm-imp26 .vpm-imp26-story__body { max-width: 680px; padding-right: 0; }
+.vpm-imp26 .vpm-imp26-story__body { max-width: 720px; }
 .vpm-imp26 .vpm-imp26-story__title {
   font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; color: var(--vpm-dark-blue); text-wrap: balance;
 }
@@ -243,15 +244,13 @@
 }
 .vpm-imp26 .vpm-imp26-story__quote-cite { display: block; margin-top: var(--space-3); font-size: 15px; font-style: normal; color: var(--vpm-gray-600); }
 .vpm-imp26 .vpm-imp26-story__quote-cite strong { color: var(--vpm-black); }
-.vpm-imp26 .vpm-imp26-callout {
-  margin: var(--space-5) 0; padding: var(--space-4) 0 0; border-top: 4px solid var(--imp26-pillar);
+.vpm-imp26 .vpm-imp26-story__stats {
+  list-style: none; margin: var(--space-6) 0 var(--space-2); padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-5);
 }
-.vpm-imp26 .vpm-imp26-callout__num { display: block; font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; color: var(--vpm-dark-blue); }
+.vpm-imp26 .vpm-imp26-callout { margin: 0; padding: var(--space-4) 0 0; border-top: 4px solid var(--imp26-pillar); }
+.vpm-imp26 .vpm-imp26-callout__num { display: block; font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1; color: var(--vpm-dark-blue); }
 .vpm-imp26 .vpm-imp26-callout__label { display: block; font-size: 15px; line-height: 1.4; margin-top: var(--space-2); color: var(--vpm-gray-600); }
-@media (min-width: 1000px) {
-  .vpm-imp26 .vpm-imp26-story__body { padding-right: 0; margin-right: 300px; }
-  .vpm-imp26 .vpm-imp26-callout { float: right; clear: right; width: 240px; margin: var(--space-2) -300px var(--space-5) 0; }
-}
 
 /* Block 7: When/Then cards */
 .vpm-imp26 .vpm-imp26-whenthen { background: var(--vpm-blue-050); padding: var(--space-7) var(--space-6); margin: var(--space-3) 0 var(--space-6); }

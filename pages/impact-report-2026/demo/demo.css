@@ -47,3 +47,24 @@ body.demo-body { margin: 0; background: #fff; }
 .vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }
 .demo-photo-missing__file { font: 400 12px ui-monospace, Menlo, monospace; color: #0B4F85; }
 .vpm-imp26-timeline__img.demo-photo-missing, .vpm-imp26-beats__photo.demo-photo-missing { font-size: 12px; }
+
+/* Ad placeholders: where the theme's ad rows would sit. */
+.demo-ad-row { padding: 24px 0; background: #F2F3F4; }
+.demo-ad-row .container { display: flex; flex-direction: column; align-items: center; }
+.demo-ad-label { margin: 0 0 6px; font: 600 11px 'Public Sans', Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #7B8591; }
+.demo-ad {
+  width: var(--ad-w); max-width: 100%; height: var(--ad-h);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px dashed #B2B4B2; background: #fff; color: #5A6470;
+  font: 600 14px 'Public Sans', Arial, sans-serif;
+}
+.demo-row-2col__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.demo-row-2col__narrow { padding-top: 64px; }
+@media (max-width: 899px) {
+  .demo-row-2col__grid { grid-template-columns: 1fr; gap: 0; }
+  .demo-row-2col__narrow { padding: 0 0 32px; display: flex; flex-direction: column; align-items: center; }
+  .demo-row-2col__narrow .demo-ad { height: 250px; } /* phones get a 300x250 */
+}
+@media (max-width: 767px) {
+  .demo-ad-row .demo-ad { width: 320px; height: 50px; } /* leaderboard swaps to a mobile banner */
+}

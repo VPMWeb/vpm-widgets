@@ -153,6 +153,40 @@
     return sec;
   }
 
+  /* ---------- Ads (stand-ins for the theme's ad builder rows) ----------
+     On vpm.org an ad is its own builder row or the narrow column of a 2-column row; a Code
+     Block can't hold the ad shortcode. These boxes only show where the slots fall. */
+
+  function adBox(size) {
+    var wh = String(size || "970x90").split("x");
+    var box = h("div", "demo-ad", "Ad " + wh[0] + "\u00D7" + wh[1]);
+    box.style.setProperty("--ad-w", wh[0] + "px");
+    box.style.setProperty("--ad-h", wh[1] + "px");
+    box.setAttribute("aria-label", "Advertisement placeholder, " + wh[0] + " by " + wh[1]);
+    return box;
+  }
+  function adRow(b) {
+    var sec = h("section", "page-section demo-ad-row");
+    var c = h("div", "container");
+    c.appendChild(h("p", "demo-ad-label", "Advertisement"));
+    c.appendChild(adBox(b.size));
+    sec.appendChild(c);
+    return sec;
+  }
+  function withAside(codeSection, aside) {
+    var row = h("section", "page-section demo-row-2col");
+    var c = h("div", "container");
+    var grid = h("div", "demo-row-2col__grid");
+    var wide = h("div", "demo-row-2col__wide");
+    wide.appendChild(codeSection.querySelector(".page-code-block-html"));
+    var narrow = h("aside", "demo-row-2col__narrow");
+    narrow.appendChild(h("p", "demo-ad-label", "Advertisement"));
+    narrow.appendChild(adBox(aside.size || "300x600"));
+    grid.appendChild(wide); grid.appendChild(narrow);
+    c.appendChild(grid); row.appendChild(c);
+    return row;
+  }
+
   /* ---------- Code Blocks (real section files, filled) ---------- */
 
   function codeBlock(html, fullWidth) {
@@ -237,20 +271,26 @@
     },
     "06-lead-story.html": function (root, d) {
       var body = root.querySelector(".vpm-imp26-story__body");
+      var stats = body.querySelector(".vpm-imp26-story__stats");
       var tpl = {
         p: body.querySelector(".vpm-imp26-story__p").cloneNode(true),
-        callout: body.querySelector(".vpm-imp26-callout").cloneNode(true),
+        callout: stats.querySelector(".vpm-imp26-callout").cloneNode(true),
         figure: body.querySelector(".vpm-imp26-story__figure").cloneNode(true),
         quote: body.querySelector(".vpm-imp26-story__quote").cloneNode(true)
       };
       setText(body, ".vpm-imp26-story__title", d.title);
       setText(body, ".vpm-imp26-story__lede", d.lede);
-      var keep = [body.querySelector(".vpm-imp26-story__title"), body.querySelector(".vpm-imp26-story__lede")];
+      var keep = [body.querySelector(".vpm-imp26-story__title"), body.querySelector(".vpm-imp26-story__lede"), stats];
       Array.prototype.slice.call(body.children).forEach(function (c) { if (keep.indexOf(c) < 0) c.remove(); });
+      stats.textContent = "";
       (d.flow || []).forEach(function (it) {
         var n = tpl[it.type].cloneNode(true);
         if (it.type === "p") n.textContent = it.text;
-        if (it.type === "callout") { setText(n, ".vpm-imp26-callout__num", it.num); setText(n, ".vpm-imp26-callout__label", it.label); }
+        if (it.type === "callout") {
+          setText(n, ".vpm-imp26-callout__num", it.num); setText(n, ".vpm-imp26-callout__label", it.label);
+          stats.appendChild(n); // every number goes in the row under the lede
+          return;
+        }
         if (it.type === "quote") {
           setText(n, ".vpm-imp26-story__quote-text", it.text);
           var cite = n.querySelector(".vpm-imp26-story__quote-cite");
@@ -258,11 +298,11 @@
         }
         if (it.type === "figure") {
           setText(n, ".vpm-imp26-story__caption", it.caption);
-          var img = n.querySelector("img");
-          photo(img, it.image, it.caption || "story photo", it.alt);
+          photo(n.querySelector("img"), it.image, it.caption || "story photo", it.alt);
         }
         body.appendChild(n);
       });
+      if (!stats.children.length) stats.remove();
     },
     "07-when-then.html": function (root, d) {
       setText(root, ".vpm-imp26-whenthen__title", d.title);
@@ -342,9 +382,9 @@
       var sec = codeBlock(html, block.fullWidth);
       if (block.data && fillers[block.file]) fillers[block.file](sec, block.data);
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
-      main.appendChild(sec);
+      main.appendChild(block.aside ? withAside(sec, block.aside) : sec);
     }
-    var builders = { richtext: richText, cards: cards, stats: stats, letters: letters, quotes: quotes };
+    var builders = { richtext: richText, cards: cards, stats: stats, letters: letters, quotes: quotes, ad: adRow };
 
     if (content.hero) addCode({ file: "01-hero-nav.html", fullWidth: true, data: content.hero });
     resolveSections(content).forEach(function (s) {

@@ -12,7 +12,6 @@
     .vpm-tunein {
       --vpm-dark-blue: #003865;
       --vpm-blue-900: #002244;
-      --vpm-blue-800: #002E54;
       --vpm-blue-600: #0B4F85;
       --vpm-light-blue: #6CACE4;
       --vpm-yellow: #E0E721;
@@ -30,7 +29,6 @@
         var(--vpm-light-blue) 0%, var(--vpm-light-blue) 30%,
         var(--vpm-yellow) 30%, var(--vpm-yellow) 70%,
         var(--vpm-red) 70%, var(--vpm-red) 100%);
-
       box-sizing: border-box;
       background: var(--vpm-dark-blue);
       color: var(--vpm-white);
@@ -52,7 +50,6 @@
       grid-template-columns: minmax(200px, 260px) 1fr 1fr;
       align-items: stretch;
     }
-
     /* Intro panel: darker blue with the brand's 45-degree line texture, faded out behind the type */
     .vpm-tunein .vpm-tunein__intro {
       position: relative; margin: 0; padding: 28px 24px 24px 20px;
@@ -88,7 +85,6 @@
     /* Inline spans set their own font-size so a host `span { font-size }` rule can't resize them */
     .vpm-tunein .vpm-tunein__heading-em { font-size: inherit; color: var(--vpm-light-blue); }
     .vpm-tunein .vpm-tunein__arrow { font-size: inherit; }
-
     .vpm-tunein .vpm-tunein__group { margin: 0; padding: 24px 0 18px 12px; }
     .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding-left: 0; }
     .vpm-tunein .vpm-tunein__group-label {
@@ -108,7 +104,6 @@
     .vpm-tunein .vpm-tunein__group-icon svg { width: 16px; height: 16px; display: block; }
     .vpm-tunein .vpm-tunein__group--watch { --group-accent: var(--vpm-light-blue); }
     .vpm-tunein .vpm-tunein__group--listen { --group-accent: var(--vpm-yellow); }
-
     .vpm-tunein .vpm-tunein__list {
       list-style: none; margin: 0; padding: 0;
       display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px 8px; /* taller row gap clears the Live tags */
@@ -135,9 +130,12 @@
     /* "Live" tag: marks links that open a live stream, as opposed to on-demand.
        Sits on the button's top edge so it never shares a line with the label. */
     .vpm-tunein .vpm-tunein__live {
-      position: absolute; top: -8px; right: 8px; margin: 0; padding: 2px 5px;
+      position: absolute; top: -8px; right: 8px; margin: 0; padding: 1px 4px;
       background: var(--vpm-red-700); color: var(--vpm-white);
+      /* Transparent border keeps the tag boxed in Windows High Contrast, where background and shadow drop out */
+      border: 1px solid transparent;
       box-shadow: 0 0 0 2px var(--vpm-dark-blue);
+      font-weight: 700; text-transform: uppercase;
       border-radius: var(--radius-sm); font-size: 10px; line-height: 1.2; letter-spacing: 0.08em;
       white-space: nowrap;
     }
@@ -149,6 +147,8 @@
     .vpm-tunein .vpm-tunein__schedules:focus-visible {
       outline: 3px solid var(--vpm-yellow); outline-offset: 2px;
     }
+    /* Lift the focused button so its ring draws over the Live tag on the button below */
+    .vpm-tunein .vpm-tunein__btn:focus-visible { z-index: 2; }
     .vpm-tunein .vpm-tunein__footer {
       grid-column: 2 / -1;
       display: flex; justify-content: flex-end;

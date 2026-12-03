@@ -85,7 +85,9 @@
       font-size: 44px; line-height: 0.95; letter-spacing: -0.01em; color: var(--vpm-white);
     }
     /* Inline span + <br> (not display:block) so VoiceOver reads the heading as one phrase */
-    .vpm-tunein .vpm-tunein__heading-em { color: var(--vpm-light-blue); }
+    /* Inline spans set their own font-size so a host `span { font-size }` rule can't resize them */
+    .vpm-tunein .vpm-tunein__heading-em { font-size: inherit; color: var(--vpm-light-blue); }
+    .vpm-tunein .vpm-tunein__arrow { font-size: inherit; }
 
     .vpm-tunein .vpm-tunein__group { margin: 0; padding: 24px 0 18px 12px; }
     .vpm-tunein .vpm-tunein__group + .vpm-tunein__group { padding-left: 0; }
@@ -99,7 +101,7 @@
     }
     .vpm-tunein .vpm-tunein__group-icon {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; flex: none;
+      width: 30px; height: 30px; flex: none; font-size: inherit;
       background: var(--group-accent); color: var(--vpm-dark-blue);
       border-radius: var(--radius-md);
     }
@@ -231,7 +233,7 @@
     </nav>
 
     <div class="vpm-tunein__footer">
-      <a class="vpm-tunein__schedules" href="https://www.vpm.org/vpm-tv-schedule/">TV and radio schedules <span aria-hidden="true">&rarr;</span></a>
+      <a class="vpm-tunein__schedules" href="https://www.vpm.org/vpm-tv-schedule/">TV and radio schedules <span class="vpm-tunein__arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>

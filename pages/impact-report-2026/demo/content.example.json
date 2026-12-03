@@ -1,0 +1,104 @@
+{
+  "_note": "Placeholder content, committed. For real copy, copy this file to content.local.json (gitignored) and edit that. Block types: richtext, cards, stats, letters, quotes, code. Code blocks name a file in ../sections/ and pass it data.",
+  "hero": {
+    "eyebrow": "2026 Impact Report",
+    "title": "[Hero headline]",
+    "tagline": "[Report theme line]",
+    "dek": "[One- or two-sentence intro.]"
+  },
+  "sections": [
+    {
+      "id": "leadership", "title": "Letters from Our Leadership", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "letters", "items": [
+          { "headline": "[Letter headline]", "paragraphs": ["[Paragraph]", "[Paragraph]"], "name": "[Name]", "role": "[Title]", "image": "" },
+          { "headline": "[Letter headline]", "paragraphs": ["[Paragraph]", "[Paragraph]"], "name": "[Name]", "role": "[Title]", "image": "" }
+        ] }
+      ]
+    },
+    {
+      "id": "making-impact", "title": "Making an Impact in Our Communities", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "code", "file": "02-impact-timeline.html", "data": {
+          "intro": "[Section intro]",
+          "events": [
+            { "month": "[Month]", "title": "[Event]", "body": "[Two or three sentences.]", "link": "" },
+            { "month": "[Month]", "title": "[Event]", "body": "[Two or three sentences.]", "link": "" }
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "news", "title": "News", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "richtext", "html": "<p>[Section intro]</p>" },
+        { "type": "cards", "cols": 3, "items": [
+          { "eyebrow": "[Beat]", "title": "[Reporter]", "body": "[Quote]", "image": "", "link": "" },
+          { "eyebrow": "[Beat]", "title": "[Reporter]", "body": "[Quote]", "image": "", "link": "" },
+          { "eyebrow": "[Beat]", "title": "[Reporter]", "body": "[Quote]", "image": "", "link": "" }
+        ] },
+        { "type": "stats", "title": "2026 By the Numbers — VPM News", "items": [
+          { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }
+        ] }
+      ]
+    },
+    {
+      "id": "arts-culture", "title": "Arts & Culture", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "richtext", "html": "<p>[Feature story]</p>" },
+        { "type": "stats", "title": "2026 By the Numbers — Arts & Culture", "items": [
+          { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }
+        ] }
+      ]
+    },
+    {
+      "id": "education", "title": "Education", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "richtext", "html": "<p>[Feature story]</p>" },
+        { "type": "stats", "title": "2026 By the Numbers — Education", "items": [
+          { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }, { "num": "[0]", "label": "[what it counts]" }
+        ] }
+      ]
+    },
+    {
+      "id": "supporting-content", "title": "Supporting VPM Content", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "quotes", "intro": "<p>[Intro]</p>", "items": [
+          { "quote": "[Donor quote]", "name": "[Name]", "context": "[Program supported]" },
+          { "quote": "[Donor quote]", "name": "[Name]", "context": "[Program supported]" }
+        ] }
+      ]
+    },
+    {
+      "id": "thank-you", "title": "Thank You", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "cards", "cols": 2, "items": [
+          { "title": "[Card]", "body": "[Body]", "image": "", "link": "" },
+          { "title": "[Card]", "body": "[Body]", "image": "", "link": "" }
+        ] }
+      ]
+    },
+    {
+      "id": "financials", "title": "Financial Report", "subtitle": "[Fiscal year]",
+      "blocks": [
+        { "type": "code", "file": "03-financials.html", "data": {
+          "intro": "[Intro]",
+          "revenues": { "title": "Operating revenues", "total": "[$0]", "rows": [ { "label": "[Category]", "amount": "[$0]", "percent": 50 }, { "label": "[Category]", "amount": "[$0]", "percent": 30 } ] },
+          "expenses": { "title": "Operating expenses", "total": "[$0]", "rows": [ { "label": "[Category]", "amount": "[$0]", "percent": 60 } ] }
+        } }
+      ]
+    },
+    {
+      "id": "awards", "title": "Awards Received During 2026", "subtitle": "[Subtitle]",
+      "blocks": [
+        { "type": "code", "file": "04-awards.html", "data": {
+          "items": [ { "count": "[0]", "name": "[Award]" }, { "count": "[0]", "name": "[Award]" }, { "count": "[0]", "name": "[Award]" } ],
+          "total": "[0]"
+        } }
+      ]
+    }
+  ],
+  "after": [
+    { "type": "richtext", "bg": "gray", "align": "center", "html": "<h2>VPM Mission</h2><p>To use the power of media to educate, entertain and inspire.</p>" }
+  ]
+}

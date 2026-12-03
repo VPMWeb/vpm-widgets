@@ -1,20 +1,20 @@
 # 2026 Impact Report
 
 The 2026 Impact Report page on vpm.org: hero, pinned jump-links nav, a Making an Impact timeline,
-By the Numbers bands for each pillar, a financial report and an awards grid. Story cards, letters
+a financial report and an awards grid as Code Blocks. By the Numbers uses the theme's native Stats block. Story cards, letters
 and donor quotes are CMS blocks between these. Same assembly as `impact-report-2025/` (CMS section
 headers own the jump-link ids), rebuilt clean under one namespace.
 
 - **Live URL:** not decided. vpm.org/impact currently redirects to the 2025 page at
   `/understanding-impact-of-vpm/`. Decide whether 2026 replaces that page (with 2025 moved to a
   year-specific URL) or gets its own.
-- **Preview:** https://vpmweb.github.io/vpm-widgets/pages/impact-report-2026/preview.html
-  (needs a web server; it fetches `sections/`).
+- **Demo (whole page):** https://vpmweb.github.io/vpm-widgets/pages/impact-report-2026/demo/
+  (needs a web server; it fetches `sections/` and the content file).
 - **Shape:** sections. Paste order and section-header ids: `PASTE-ORDER.md`.
 - **Namespace:** `vpm-imp26-`, wrapper `.vpm-imp26`.
 - **Predecessor:** `impact-report-2025/`.
 
-## Status: scaffold, placeholder copy only
+## Status: in progress, committed copy is placeholders only
 
 Every `[bracketed]` string waits on the final report copy. **This repo is public**: don't commit
 report copy, figures or donor names until the report is released. Keep drafts outside the repo.
@@ -32,10 +32,36 @@ Open before build-out:
 |---|---|
 | `sections/01-hero-nav.html` | Hero + jump links. **Carries the whole stylesheet and the page script.** Full-width Code Block. |
 | `sections/02-impact-timeline.html` | Making an Impact timeline |
-| `sections/03-by-the-numbers.html` | By the Numbers band, pasted once per pillar (`--news`, `--arts`, `--education`) |
-| `sections/04-financials.html` | Revenue and expense bars, each row labeled in text |
-| `sections/05-awards.html` | Awards grid with static final numbers |
-| `preview.html` | Browser preview only, never pasted |
+| `sections/03-financials.html` | Revenue and expense bars, each row labeled in text |
+| `sections/04-awards.html` | Awards grid with static final numbers |
+| `demo/` | Full-page demo, never pasted. See below. |
+
+## Demo: preview the whole page before building it in WordPress
+
+`demo/index.html` assembles the complete page:
+
+- **CMS blocks use the theme's real markup and stylesheets**, loaded from vpm.org, plus the theme's
+  inline font and color variables (copied from the live `<head>`, 2026-12-03). Section headers, rich
+  text, card grids and stats blocks look as they will on the site. `demo-fallback.css` loads first
+  and only shows if vpm.org's CSS can't load.
+- **Code Blocks are the real `sections/` files**, filled from the content file by cloning their own
+  placeholder rows. What you see is the markup you will paste.
+- **Content and page order come from one JSON file.** `content.local.json` if it exists, otherwise
+  `content.example.json`. The badge in the corner says which one loaded (red means placeholders).
+  Rearrange sections or switch a block's type there.
+- **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
+  repo is public. Put photos in `local-images/` and reference them as `"local-images/name.jpg"`.
+  An empty `image` shows a striped "Photo:" slot.
+
+Run it from the repo root with a local server (fetch doesn't work from `file://`):
+
+```bash
+python3 -m http.server 8777 --bind 127.0.0.1
+```
+
+then open http://127.0.0.1:8777/pages/impact-report-2026/demo/. To share it for sign-off, publish the
+`demo/` folder **with** `content.local.json` through `/netlify-share` and take it down afterward:
+anyone with that link can read the unreleased report.
 
 ## Behavior
 
@@ -44,14 +70,15 @@ Open before build-out:
   It sets `scroll-padding-top` on `<html>` to the nav height + 16px so jump targets land below it.
 - **Dead links:** any nav link whose section-header id isn't on the page is hidden.
 - **Current section:** the link for the section at the top gets `aria-current="true"`. At the very
-  bottom of the page, the last section in view wins.
+  bottom of the page, the last section in view wins. It also re-checks after a nav click or hash
+  change, because some browsers skip scroll events on an instant anchor jump.
 - **PJAX-safe:** the script is an IIFE and marks the nav `data-imp26-ready`, so `pjax.js`
   re-running it doesn't double-bind.
 
 Fixed relative to 2025: one namespace, no dead scrollspy code, award counts readable by screen
 readers (not `aria-hidden`), no duplicate awards heading, no leaked scroll listener per visit.
 
-Verified 2026-12-03 in the preview at desktop and 375px: no console errors, no horizontal
+Verified 2026-12-03 in the demo (theme CSS loaded) at desktop and 375px: no console errors, no horizontal
 overflow, jump links land below the pinned nav, current-section highlighting correct including
 the bottom of the page. **Not checked on vpm.org staging yet**, and not through `/vpm-ship`.
 

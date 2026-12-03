@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPM 2026 Impact Report — full-page demo</title>
+<!--
+  Full-page demo. Not pasted anywhere.
+
+  - Loads the wpp-base theme's own stylesheets from vpm.org, so the CMS blocks (section
+    header, rich text, card grid, stats) are the theme's real markup and styles, not imitations.
+  - Loads the real Code Block files from ../sections/ and fills them from the content file.
+  - Content: content.local.json if present (real copy; gitignored, never committed), otherwise
+    content.example.json (placeholders; committed). Page order and block types come from the
+    content file, so the layout can be rearranged there.
+  - Photos: put them in local-images/ (gitignored) and reference them as "local-images/name.jpg".
+
+  Needs a web server (fetch doesn't work from file://). Theme CSS needs network access to vpm.org;
+  without it, demo-fallback.css (loaded first, so the theme wins when present) keep the page readable but not theme-accurate.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Sans+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="demo-fallback.css">
+<!-- The theme's CSS reads its fonts and colors from these variables, which vpm.org prints inline
+     in <head> (style#bsm-config-vars). Copied from the live page 2026-12-03; without them every
+     theme font falls back to Times. -->
+<style id="demo-theme-config-vars">
+:root {
+  --navy: #003865; --dark-navy: #101820; --blue: #6CACE4; --red: #c8102e; --yellow: #E0E721;
+  --yellow-gold: #f2a900; --white: #ffffff; --gray-bg: #EDEDED; --light-blue: #e8f0f8;
+  --gray-border: #e6e6e6; --gray-text-dark: #101820; --gray-text: #666666; --link-color: #1a7fc3;
+  --breaking: #ff6f00;
+  --font-primary: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-condensed: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+}
+</style>
+<link rel="stylesheet" href="https://www.vpm.org/wp-content/themes/wpp-base/assets/css/base.css">
+<link rel="stylesheet" href="https://www.vpm.org/wp-content/themes/wpp-base/assets/css/components.css">
+<link rel="stylesheet" href="https://www.vpm.org/wp-content/themes/wpp-base/assets/css/overrides.css">
+<link rel="stylesheet" href="https://www.vpm.org/wp-content/themes/wpp-base/assets/css/page-builder.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="page-template-section-builder demo-body">
+
+<div class="demo-badge" role="status">
+  <strong>Demo</strong> · content: <span id="demo-source">loading…</span>
+</div>
+
+<header class="demo-site-header">
+  <div class="demo-site-header__inner">
+    <span class="demo-site-header__logo">VPM</span>
+    <span class="demo-site-header__note">vpm.org header (stand-in)</span>
+  </div>
+</header>
+
+<main id="demo-main"></main>
+
+<footer class="demo-site-footer">
+  <div class="demo-site-header__inner">vpm.org footer (stand-in)</div>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>

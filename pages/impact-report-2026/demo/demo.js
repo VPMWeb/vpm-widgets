@@ -431,7 +431,7 @@
     return getJSON("content.local.json")
       .then(function (c) { badge.textContent = "content.local.json (real copy, local only)"; return c; })
       .catch(function () {
-        badge.textContent = "content.example.json (placeholders)";
+        badge.textContent = "sample content (no real report copy)";
         badge.parentElement.classList.add("is-example");
         return getJSON("content.example.json");
       });

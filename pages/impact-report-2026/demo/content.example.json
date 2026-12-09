@@ -1,38 +1,40 @@
 {
-  "_note": "Placeholder content, committed. For real copy, copy this file to content.local.json (gitignored) and edit that. Block types: richtext, cards, stats, letters, quotes, code. Code blocks name a file in ../sections/ and pass it data. A section can offer variants ({\"variants\": {...}, \"default\": \"...\"}); ?v=<name> or the badge switches between them.",
+  "_note": "Sample content, committed and safe to share publicly: readable stand-in copy at realistic lengths, no real report copy, no invented facts or quotes from real people. Numbers are shaped placeholders (00,000+). Real copy goes in content.local.json (gitignored). Sections can offer variants; ?v=<name> or the badge switches them.",
   "hero": {
     "eyebrow": "2026 Impact Report",
-    "title": "[Hero headline]",
-    "tagline": "[Report theme line]",
-    "dek": "[One- or two-sentence intro.]"
+    "title": "See the impact you made in 2026",
+    "tagline": "Report theme line goes here",
+    "dek": "One or two sentences introduce the report: what the year looked like for VPM and the communities it serves, and the part supporters played."
   },
   "sections": [
     {
       "id": "leadership",
       "title": "Letters from Our Leadership",
-      "subtitle": "[Subtitle]",
+      "subtitle": "A word from the people guiding VPM's mission and momentum.",
       "blocks": [
         {
           "type": "letters",
           "items": [
             {
-              "headline": "[Letter headline]",
+              "headline": "A one-line headline for the CEO's letter",
               "paragraphs": [
-                "[Paragraph]",
-                "[Paragraph]"
+                "The president's letter opens with the year in a sentence: what changed, what held steady, and what supporters made possible.",
+                "A middle paragraph names one or two moments that defined the year, in plain language and without jargon.",
+                "It closes with thanks, and with what comes next."
               ],
-              "name": "[Name]",
-              "role": "[Title]",
+              "name": "Name",
+              "role": "President and CEO",
               "image": ""
             },
             {
-              "headline": "[Letter headline]",
+              "headline": "A one-line headline for the board chair's letter",
               "paragraphs": [
-                "[Paragraph]",
-                "[Paragraph]"
+                "The board chair's letter takes the longer view: where VPM is headed and why the community's support matters to that direction.",
+                "A second paragraph can carry a story the chair heard from a viewer, listener or donor this year.",
+                "A short closing line of thanks."
               ],
-              "name": "[Name]",
-              "role": "[Title]",
+              "name": "Name",
+              "role": "Board Chair",
               "image": ""
             }
           ]
@@ -42,27 +44,61 @@
     {
       "id": "making-impact",
       "title": "Making an Impact in Our Communities",
-      "subtitle": "[Subtitle]",
+      "subtitle": "Across Central Virginia and the Shenandoah Valley, VPM was out in the community all year.",
       "blocks": [
         {
           "type": "code",
           "file": "02-impact-timeline.html",
           "data": {
-            "intro": "[Section intro]",
+            "intro": "An intro sentence or two sets up the year's community events: forums, screenings, festivals and more, listed below by month.",
             "events": [
               {
-                "month": "[Month]",
-                "title": "[Event]",
-                "body": "[Two or three sentences.]",
+                "month": "February",
+                "title": "Community forum",
+                "body": "A community forum brought neighbors together with experts to talk through a question that matters locally. Two or three sentences cover who came, what they talked about and what happened next.",
                 "link": "",
-                "image": ""
+                "image": "",
+                "alt": ""
               },
               {
-                "month": "[Month]",
-                "title": "[Event]",
-                "body": "[Two or three sentences.]",
+                "month": "March",
+                "title": "Documentary screening",
+                "body": "A screening and panel discussion with the filmmakers. This is where a short description of the film and the turnout goes.",
                 "link": "",
-                "image": ""
+                "image": "",
+                "alt": ""
+              },
+              {
+                "month": "April",
+                "title": "Neighborhood event",
+                "body": "VPM staff met families at a local event with activities for kids and resources for parents and caregivers.",
+                "link": "",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "month": "June",
+                "title": "Premiere night",
+                "body": "A premiere for a new VPM production, with a short line about the audience and the conversation afterward.",
+                "link": "",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "month": "August",
+                "title": "Open house",
+                "body": "Community members toured VPM's spaces and saw how public media gets made, from the newsroom to the studios.",
+                "link": "",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "month": "October",
+                "title": "Festival partnership",
+                "body": "VPM joined a regional festival with programming, a live broadcast or a listening lounge. One or two sentences describe it.",
+                "link": "",
+                "image": "",
+                "alt": ""
               }
             ]
           }
@@ -88,8 +124,8 @@
               "anchor": "news",
               "data": {
                 "eyebrow": "News",
-                "title": "[Chapter headline]",
-                "dek": "[One sentence that sets up the lead story.]",
+                "title": "Chapter headline for the News story",
+                "dek": "One sentence sets up the lead story and why readers should keep going.",
                 "image": "",
                 "alt": ""
               }
@@ -98,66 +134,100 @@
               "type": "code",
               "file": "06-lead-story.html",
               "pillar": "news",
+              "aside": {
+                "size": "300x600"
+              },
               "data": {
-                "title": "[Lead story headline]",
-                "lede": "[Lede]",
+                "title": "Lead story headline about the year's biggest News story",
+                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
                 "flow": [
                   {
-                    "type": "p",
-                    "text": "[Paragraph]"
+                    "type": "callout",
+                    "num": "00,000+",
+                    "label": "what the first figure counts"
                   },
                   {
                     "type": "callout",
-                    "num": "[0]",
-                    "label": "[what it counts]"
+                    "num": "000+",
+                    "label": "what the second figure counts"
+                  },
+                  {
+                    "type": "callout",
+                    "num": "0 million",
+                    "label": "what the third figure counts"
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+                  },
+                  {
+                    "type": "p",
+                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
+                  },
+                  {
+                    "type": "figure",
+                    "image": "",
+                    "caption": "Caption: who is in the photo, where, and when.",
+                    "alt": ""
+                  },
+                  {
+                    "type": "p",
+                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
                   },
                   {
                     "type": "quote",
-                    "text": "[Pull quote]",
-                    "name": "[Name]",
-                    "role": "[Title]"
+                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                    "name": "Speaker name",
+                    "role": "Title, organization"
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
                   }
                 ]
-              },
-              "aside": {
-                "size": "300x600"
               }
             },
             {
               "type": "code",
               "file": "09-beats.html",
               "data": {
-                "title": "[Heading]",
-                "dek": "[One line]",
+                "title": "Reporters by beat",
+                "dek": "Pick a beat to hear from the reporter who covers it.",
                 "reporters": [
                   {
-                    "beat": "[Beat]",
-                    "name": "[Reporter]",
-                    "role": "[Title]",
+                    "beat": "Beat 1",
+                    "name": "Reporter name",
+                    "role": "Title",
                     "image": "",
-                    "quote": "[Quote]"
+                    "quote": "A short quote from the reporter about what they cover and why it matters to the people who live there."
                   },
                   {
-                    "beat": "[Beat]",
-                    "name": "[Reporter]",
-                    "role": "[Title]",
+                    "beat": "Beat 2",
+                    "name": "Reporter name",
+                    "role": "Title",
                     "image": "",
-                    "quote": "[Quote]"
+                    "quote": "A second reporter's quote, in their own words, about a story or a moment from the year."
                   },
                   {
-                    "beat": "[Beat]",
-                    "name": "[Reporter]",
-                    "role": "[Title]",
+                    "beat": "Beat 3",
+                    "name": "Reporter name",
+                    "role": "Title",
                     "image": "",
-                    "quote": "[Quote]"
+                    "quote": "A third quote. Each reporter's photo, beat and quote switch in when a reader picks their beat."
+                  },
+                  {
+                    "beat": "Beat 4",
+                    "name": "Reporter name",
+                    "role": "Title",
+                    "image": "",
+                    "quote": "A fourth quote, kept to two or three sentences so it reads well large."
+                  },
+                  {
+                    "beat": "Beat 5",
+                    "name": "Reporter name",
+                    "role": "Title",
+                    "image": "",
+                    "quote": "A fifth quote. Five beats fit the list comfortably; more would scroll."
                   }
                 ]
               }
@@ -169,8 +239,16 @@
               "data": {
                 "items": [
                   {
-                    "title": "[Item]",
-                    "body": "[One or two sentences.]"
+                    "title": "Smaller story one",
+                    "body": "One or two sentences on a news project that mattered but isn't the lead."
+                  },
+                  {
+                    "title": "Smaller story two",
+                    "body": "A podcast, series or partnership, with a figure if there's a good one."
+                  },
+                  {
+                    "title": "Smaller story three",
+                    "body": "A third item keeps the row balanced. Two to four items work best."
                   }
                 ]
               }
@@ -180,34 +258,34 @@
         "current": {
           "id": "news",
           "title": "News",
-          "subtitle": "[Subtitle]",
+          "subtitle": "Section subtitle",
           "blocks": [
             {
               "type": "richtext",
-              "html": "<p>[Section intro]</p>"
+              "html": "<p><strong>The News intro states what the newsroom set out to do this year.</strong></p><p>A second paragraph adds the how: the beats, the reporters and the platforms.</p>"
             },
             {
               "type": "cards",
               "cols": 3,
               "items": [
                 {
-                  "eyebrow": "[Beat]",
-                  "title": "[Reporter]",
-                  "body": "[Quote]",
+                  "eyebrow": "Beat",
+                  "title": "Reporter name",
+                  "body": "A one- or two-sentence quote from the reporter about their beat.",
                   "image": "",
                   "link": ""
                 },
                 {
-                  "eyebrow": "[Beat]",
-                  "title": "[Reporter]",
-                  "body": "[Quote]",
+                  "eyebrow": "Beat",
+                  "title": "Reporter name",
+                  "body": "A one- or two-sentence quote from the reporter about their beat.",
                   "image": "",
                   "link": ""
                 },
                 {
-                  "eyebrow": "[Beat]",
-                  "title": "[Reporter]",
-                  "body": "[Quote]",
+                  "eyebrow": "Beat",
+                  "title": "Reporter name",
+                  "body": "A one- or two-sentence quote from the reporter about their beat.",
                   "image": "",
                   "link": ""
                 }
@@ -218,16 +296,20 @@
               "title": "2026 By the Numbers — VPM News",
               "items": [
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
+                },
+                {
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 }
               ]
             }
@@ -251,10 +333,10 @@
               "anchor": "arts-culture",
               "data": {
                 "eyebrow": "Arts & Culture",
-                "title": "[Chapter headline]",
-                "dek": "[One sentence that sets up the lead story.]",
+                "title": "Chapter headline for the Arts & Culture story",
+                "dek": "One sentence sets up the lead story: the production, the people behind it, the audience it reached.",
                 "image": "",
-                "alt": "[Describe the photo]"
+                "alt": ""
               }
             },
             {
@@ -263,32 +345,46 @@
               "pillar": "arts",
               "centered": true,
               "data": {
-                "title": "[Lead story headline]",
-                "lede": "[Lede]",
+                "title": "Lead story headline about the year's biggest arts and culture story",
+                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
                 "flow": [
                   {
                     "type": "callout",
-                    "num": "[0]",
-                    "label": "[what it counts]"
+                    "num": "00,000+",
+                    "label": "what the first figure counts"
                   },
                   {
                     "type": "callout",
-                    "num": "[0]",
-                    "label": "[what it counts]"
+                    "num": "000+",
+                    "label": "what the second figure counts"
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+                  },
+                  {
+                    "type": "p",
+                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
+                  },
+                  {
+                    "type": "figure",
+                    "image": "",
+                    "caption": "Caption: who is in the photo, where, and when.",
+                    "alt": ""
+                  },
+                  {
+                    "type": "p",
+                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
                   },
                   {
                     "type": "quote",
-                    "text": "[Pull quote]",
-                    "name": "[Name]",
-                    "role": "[Title]"
+                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                    "name": "Speaker name",
+                    "role": "Title, organization"
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
                   }
                 ]
               }
@@ -297,41 +393,41 @@
               "type": "code",
               "file": "10-film-feature.html",
               "data": {
-                "eyebrow": "[Film title]",
-                "title": "[Heading]",
+                "eyebrow": "Production title",
+                "title": "A heading that invites readers to watch",
                 "video": "",
-                "videoTitle": "Shenandoah trailer",
-                "stripTitle": "[Strip heading]",
+                "videoTitle": "Trailer",
+                "stripTitle": "From the production",
                 "photos": [
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 1: what the frame shows.",
+                    "alt": ""
                   },
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 2: what the frame shows.",
+                    "alt": ""
                   },
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 3: what the frame shows.",
+                    "alt": ""
                   },
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 4: what the frame shows.",
+                    "alt": ""
                   },
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 5: what the frame shows.",
+                    "alt": ""
                   },
                   {
                     "image": "",
-                    "caption": "[Caption]",
-                    "alt": "[Describe the photo]"
+                    "caption": "Caption for still 6: what the frame shows.",
+                    "alt": ""
                   }
                 ]
               }
@@ -343,8 +439,16 @@
               "data": {
                 "items": [
                   {
-                    "title": "[Item]",
-                    "body": "[One or two sentences.]"
+                    "title": "Smaller story one",
+                    "body": "A premiere, series or event that rounds out the chapter."
+                  },
+                  {
+                    "title": "Smaller story two",
+                    "body": "A partnership or community program, in a sentence or two."
+                  },
+                  {
+                    "title": "Smaller story three",
+                    "body": "A third item, with a figure if there's a good one."
                   }
                 ]
               }
@@ -354,27 +458,27 @@
         "current": {
           "id": "arts-culture",
           "title": "Arts & Culture",
-          "subtitle": "[Subtitle]",
+          "subtitle": "Section subtitle",
           "blocks": [
             {
               "type": "richtext",
-              "html": "<p>[Feature story]</p>"
+              "html": "<p><strong>The Arts & Culture intro names the year's standout production or program.</strong></p><p>Supporting paragraphs cover screenings, series and events.</p>"
             },
             {
               "type": "stats",
               "title": "2026 By the Numbers — Arts & Culture",
               "items": [
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 }
               ]
             }
@@ -398,8 +502,8 @@
               "anchor": "education",
               "data": {
                 "eyebrow": "Education",
-                "title": "[Chapter headline]",
-                "dek": "[One sentence that sets up the lead story.]",
+                "title": "Chapter headline for the Education story",
+                "dek": "One sentence sets up the lead story and the families, caregivers or educators it reached.",
                 "image": "",
                 "alt": ""
               }
@@ -408,62 +512,77 @@
               "type": "code",
               "file": "06-lead-story.html",
               "pillar": "education",
+              "aside": {
+                "size": "300x600"
+              },
               "data": {
-                "title": "[Lead story headline]",
-                "lede": "[Lede]",
+                "title": "Lead story headline about the year's biggest education story",
+                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
                 "flow": [
                   {
-                    "type": "p",
-                    "text": "[Paragraph]"
+                    "type": "callout",
+                    "num": "00,000+",
+                    "label": "what the first figure counts"
                   },
                   {
                     "type": "callout",
-                    "num": "[0]",
-                    "label": "[what it counts]"
+                    "num": "000+",
+                    "label": "what the second figure counts"
+                  },
+                  {
+                    "type": "callout",
+                    "num": "0 million",
+                    "label": "what the third figure counts"
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+                  },
+                  {
+                    "type": "p",
+                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
                   },
                   {
                     "type": "figure",
                     "image": "",
-                    "caption": "[Caption]"
-                  },
-                  {
-                    "type": "quote",
-                    "text": "[Pull quote]",
-                    "name": "[Name]",
-                    "role": "[Title]"
+                    "caption": "Caption: who is in the photo, where, and when.",
+                    "alt": ""
                   },
                   {
                     "type": "p",
-                    "text": "[Paragraph]"
+                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
+                  },
+                  {
+                    "type": "quote",
+                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                    "name": "Speaker name",
+                    "role": "Title, organization"
+                  },
+                  {
+                    "type": "p",
+                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
                   }
                 ]
-              },
-              "aside": {
-                "size": "300x600"
               }
             },
             {
               "type": "code",
               "file": "07-when-then.html",
               "data": {
-                "title": "[Heading]",
-                "dek": "[One line]",
+                "title": "An interactive moment for this chapter",
+                "dek": "Tap a card to reveal the second half. Each pair shows how an everyday moment turns into learning.",
                 "cards": [
                   {
-                    "when": "[When you…]",
-                    "then": "[…then they…]"
+                    "when": "When something everyday happens…",
+                    "then": "…then this is what a child learns from it."
                   },
                   {
-                    "when": "[When you…]",
-                    "then": "[…then they…]"
+                    "when": "When a parent or caregiver does this…",
+                    "then": "…then this skill starts to grow."
                   },
                   {
-                    "when": "[When you…]",
-                    "then": "[…then they…]"
+                    "when": "When a family tries this together…",
+                    "then": "…then this is the payoff."
                   }
                 ]
               }
@@ -475,12 +594,16 @@
               "data": {
                 "items": [
                   {
-                    "title": "[Item]",
-                    "body": "[One or two sentences.]"
+                    "title": "Smaller story one",
+                    "body": "Partners, resources delivered or a classroom program, in a sentence or two."
                   },
                   {
-                    "title": "[Item]",
-                    "body": "[One or two sentences.]"
+                    "title": "Smaller story two",
+                    "body": "Student visits or teacher resources."
+                  },
+                  {
+                    "title": "Smaller story three",
+                    "body": "A third item keeps the row balanced."
                   }
                 ]
               }
@@ -494,27 +617,27 @@
         "current": {
           "id": "education",
           "title": "Education",
-          "subtitle": "[Subtitle]",
+          "subtitle": "Section subtitle",
           "blocks": [
             {
               "type": "richtext",
-              "html": "<p>[Feature story]</p>"
+              "html": "<p><strong>The Education intro names the year's main early learning or classroom work.</strong></p><p>Supporting paragraphs cover partners, resources and events.</p>"
             },
             {
               "type": "stats",
               "title": "2026 By the Numbers — Education",
               "items": [
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 },
                 {
-                  "num": "[0]",
-                  "label": "[what it counts]"
+                  "num": "00,000+",
+                  "label": "what this figure counts"
                 }
               ]
             },
@@ -530,21 +653,30 @@
     {
       "id": "supporting-content",
       "title": "Supporting VPM Content",
-      "subtitle": "[Subtitle]",
+      "subtitle": "Supporters who made specific programs possible.",
       "blocks": [
         {
           "type": "quotes",
-          "intro": "<p>[Intro]</p>",
           "items": [
             {
-              "quote": "[Donor quote]",
-              "name": "[Name]",
-              "context": "[Program supported]"
+              "quote": "A donor's quote about why they chose to support a particular program, in a sentence or two.",
+              "name": "Donor name",
+              "context": "Program supported"
             },
             {
-              "quote": "[Donor quote]",
-              "name": "[Name]",
-              "context": "[Program supported]"
+              "quote": "A donor's quote about why they chose to support a particular program, in a sentence or two.",
+              "name": "Donor name",
+              "context": "Program supported"
+            },
+            {
+              "quote": "A donor's quote about why they chose to support a particular program, in a sentence or two.",
+              "name": "Donor name",
+              "context": "Program supported"
+            },
+            {
+              "quote": "A donor's quote about why they chose to support a particular program, in a sentence or two.",
+              "name": "Donor name",
+              "context": "Program supported"
             }
           ]
         }
@@ -553,21 +685,21 @@
     {
       "id": "thank-you",
       "title": "Thank You",
-      "subtitle": "[Subtitle]",
+      "subtitle": "A line of thanks to donors, partners and sponsors.",
       "blocks": [
         {
           "type": "cards",
           "cols": 2,
           "items": [
             {
-              "title": "[Card]",
-              "body": "[Body]",
+              "title": "Campaign or fundraising highlight",
+              "body": "Two or three sentences on a major fundraising milestone this year and what it made possible.",
               "image": "",
               "link": ""
             },
             {
-              "title": "[Card]",
-              "body": "[Body]",
+              "title": "Planned giving highlight",
+              "body": "Two or three sentences on a legacy gift and the work it will support for years to come.",
               "image": "",
               "link": ""
             }
@@ -578,37 +710,67 @@
     {
       "id": "financials",
       "title": "Financial Report",
-      "subtitle": "[Fiscal year]",
+      "subtitle": "Fiscal year dates",
       "blocks": [
         {
           "type": "code",
           "file": "03-financials.html",
           "data": {
-            "intro": "[Intro]",
+            "intro": "One or two sentences on how VPM manages its budget and where support comes from. Figures below are placeholders.",
             "revenues": {
               "title": "Operating revenues",
-              "total": "[$0]",
+              "total": "$00,000,000",
               "rows": [
                 {
-                  "label": "[Category]",
-                  "amount": "[$0]",
-                  "percent": 50
+                  "label": "Revenue category 1",
+                  "amount": "$0,000,000",
+                  "percent": 40
                 },
                 {
-                  "label": "[Category]",
-                  "amount": "[$0]",
-                  "percent": 30
+                  "label": "Revenue category 2",
+                  "amount": "$0,000,000",
+                  "percent": 28
+                },
+                {
+                  "label": "Revenue category 3",
+                  "amount": "$0,000,000",
+                  "percent": 12
+                },
+                {
+                  "label": "Revenue category 4",
+                  "amount": "$0,000,000",
+                  "percent": 8
+                },
+                {
+                  "label": "Revenue category 5",
+                  "amount": "$0,000,000",
+                  "percent": 7
+                },
+                {
+                  "label": "Revenue category 6",
+                  "amount": "$0,000,000",
+                  "percent": 5
                 }
               ]
             },
             "expenses": {
               "title": "Operating expenses",
-              "total": "[$0]",
+              "total": "$00,000,000",
               "rows": [
                 {
-                  "label": "[Category]",
-                  "amount": "[$0]",
+                  "label": "Expense category 1",
+                  "amount": "$0,000,000",
                   "percent": 60
+                },
+                {
+                  "label": "Expense category 2",
+                  "amount": "$0,000,000",
+                  "percent": 28
+                },
+                {
+                  "label": "Expense category 3",
+                  "amount": "$0,000,000",
+                  "percent": 12
                 }
               ]
             }
@@ -619,7 +781,7 @@
     {
       "id": "awards",
       "title": "Awards Received During 2026",
-      "subtitle": "[Subtitle]",
+      "subtitle": "Recognizing excellence across TV, radio, journalism and digital.",
       "blocks": [
         {
           "type": "code",
@@ -627,19 +789,31 @@
           "data": {
             "items": [
               {
-                "count": "[0]",
-                "name": "[Award]"
+                "count": "0",
+                "name": "Award organization 1"
               },
               {
-                "count": "[0]",
-                "name": "[Award]"
+                "count": "0",
+                "name": "Award organization 2"
               },
               {
-                "count": "[0]",
-                "name": "[Award]"
+                "count": "0",
+                "name": "Award organization 3"
+              },
+              {
+                "count": "0",
+                "name": "Award organization 4"
+              },
+              {
+                "count": "0",
+                "name": "Award organization 5"
+              },
+              {
+                "count": "0",
+                "name": "Award organization 6"
               }
             ],
-            "total": "[0]"
+            "total": "00"
           }
         }
       ]

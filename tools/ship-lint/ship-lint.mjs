@@ -250,6 +250,17 @@ run('core', 'reduced-motion');
   else if (transitions && !hasQuery) add('core', 'reduced-motion', 'warn', null, null, 'Has transitions but no prefers-reduced-motion query; fine for color/opacity, not for movement. Check which.');
 }
 
+// WebKit's default placeholder grey is ~2.3:1 on white (Chromium's is 4.6:1), so a build that
+// shows placeholder text sets its own ::placeholder color. First caught in shows-finder (2026-12-09).
+run('core', 'placeholder-color');
+if (!/::placeholder/.test(allCss)) {
+  for (const s of sources) {
+    for (const m of s.html.matchAll(/<(input|textarea)\b[^>]*\bplaceholder\s*=\s*["'][^"']+/gi)) {
+      add('core', 'placeholder-color', 'warn', s, m.index, `<${m[1]}> shows placeholder text but no ::placeholder rule sets its color; WebKit's default fails contrast.`);
+    }
+  }
+}
+
 // Host rules like `span,em{font-size:30px}` reach any inline element the build doesn't size itself.
 run('core', 'inline-font-size');
 {

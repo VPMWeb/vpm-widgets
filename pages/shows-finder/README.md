@@ -25,7 +25,9 @@ Shape: single-file. Paste `index.html` whole into **one Code Block** section in 
 Builder, placed **above the first Promo List** (after the Ad Space section). Leave Full width off.
 `preview.html` is for the gallery only; don't paste it.
 
-Uses widget: none <!-- no widget markup copied in -->
+## Uses widget
+
+None. This page has no widget dependencies.
 
 ## Notes
 

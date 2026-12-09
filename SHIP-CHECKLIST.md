@@ -38,6 +38,9 @@ stays canonical, and the lint's README says which items it covers.
       photo's natural height, should set the row's height (place the `img` absolutely inside its
       box). First caught in `news-tips-cta` (2026-11-20): Chromium was fine, Safari stretched the
       band to the photo's full height
+- [ ] Placeholder text sets its own `::placeholder` color: WebKit's default grey is ~2.3:1 on white,
+      while Chromium's passes, so a Chromium-only check misses it. First caught in `shows-finder`
+      (2026-12-09)
 - [ ] Semantics: images have real `alt` (or `alt=""` if decorative), iframes have `title`, headings
       don't skip levels. Don't require an `<h1>`: a block pasted into a CMS page sits under that
       page's own title

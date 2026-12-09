@@ -30,6 +30,7 @@ root, or one the README calls an **iframe embed**, can't style the host page, so
 | `img-alt` / `iframe-title` | Core | `<img>` without `alt`, `<iframe>` without `title` | |
 | `heading-order` | Core | a heading level that skips (h2 → h4) | |
 | `reduced-motion` | Core | keyframes, smooth scroll or WAAPI with no `prefers-reduced-motion` | transitions with no query |
+| `placeholder-color` | Core | | `placeholder` text with no `::placeholder` color rule (WebKit's default grey is ~2.3:1) |
 | `inline-font-size` | Core | | `em`/`span`/`strong`/… with no rule setting its font-size |
 | `dated-content` | Core | | a past date or "TBD" in visible text |
 | `external-stylesheet` | Core | `<link rel=stylesheet>` or `@import` | Google Fonts |

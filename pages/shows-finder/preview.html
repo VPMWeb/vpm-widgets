@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shows finder: preview</title>
+<style>
+  /* Preview-only stand-ins for the wpp-base theme's Promo List markup. Not pasted. */
+  body { margin: 0; font-family: Arial, sans-serif; }
+  .container { max-width: 1240px; padding: 0 20px; margin: 0 auto; }
+  .page-section { padding: 28px 0; }
+  .page-promo-list-inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .page-promo-card { padding: 12px; border: 1px solid #D1D3D4; min-height: 120px; }
+</style>
+</head>
+<body>
+  <section class="page-section page-code-block"><div class="container"><div class="page-code-block-html" id="slot"></div></div></section>
+
+  <section class="page-section page-promo-list"><div class="container"><h2>News &amp; Reporting</h2><div class="page-promo-list-inner">
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/vpm-daily-newscast/">VPM Daily Newscast</a></h3></article>
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/rvas-got-issues/">RVA’s Got Issues</a></h3></article>
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/the-virginia-press-room/">The Virginia Press Room</a></h3></article>
+  </div></div></section>
+  <section class="page-section page-promo-list"><div class="container"><h2>Science &amp; Nature</h2><div class="page-promo-list-inner">
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/untamed/">Untamed</a></h3></article>
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/virginia-home-grown/">Virginia Home Grown</a></h3></article>
+    <article class="page-promo-card"><h3 class="page-promo-title"><a href="/shows/bee-thoughtful/">Bee Thoughtful with Hollee Freeman</a></h3></article>
+  </div></div></section>
+
+<script>
+  // Loads the real paste file (index.html) into the Code Block slot and runs its script,
+  // so this preview never drifts from what gets pasted.
+  fetch('index.html').then(function (r) { return r.text(); }).then(function (html) {
+    var slot = document.getElementById('slot');
+    slot.innerHTML = html;
+    slot.querySelectorAll('script').forEach(function (old) {
+      var s = document.createElement('script');
+      s.textContent = old.textContent;
+      old.replaceWith(s);
+    });
+  });
+</script>
+</body>
+</html>

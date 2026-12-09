@@ -1,0 +1,299 @@
+<!--
+  VPM Shows page — "Find a show" box (page build: shows-finder)
+  Paste whole into ONE Code Block section placed ABOVE the Promo List sections on vpm.org/shows/.
+
+  How it stays current: on load, the script reads every show card the Promo Lists render
+  (.page-promo-card h3.page-promo-title a), gives each card an anchor id from its show URL
+  (/shows/rvas-got-issues/ → #rvas-got-issues), and builds the A–Z list from them.
+  Add a show to any Promo List and it appears here. Nothing to edit in this block.
+
+  Safe under the theme's pjax.js, which re-runs inline Code Block scripts on every in-site
+  visit: IIFE, no globals, no window/document listeners, rebuilds from scratch each run.
+  Without JS, or if no show cards are found, the block stays hidden.
+-->
+<style>
+  .vpm-shows {
+    --vpm-shows-navy: #003865;      /* --vpm-dark-blue */
+    --vpm-shows-black: #101820;     /* --vpm-black */
+    --vpm-shows-muted: #5A6470;     /* --vpm-gray-600 */
+    --vpm-shows-border: #D1D3D4;    /* --vpm-gray-300 */
+    --vpm-shows-tint: #EEF4FB;      /* --vpm-blue-050 */
+    --vpm-shows-surface: #F8F9FA;   /* --vpm-gray-050 */
+    --vpm-shows-white: #FFFFFF;     /* --vpm-white */
+    --vpm-shows-mark: #F2F5A2;      /* --vpm-yellow-200 */
+    --vpm-shows-light-blue: #6CACE4; /* --vpm-light-blue */
+    --vpm-shows-focus: 0 0 0 3px rgba(108, 172, 228, 0.55); /* --shadow-focus */
+    --vpm-shows-display: 'IBM Plex Sans Condensed', 'Oswald', 'GT America Condensed', 'Arial Narrow', sans-serif;
+    --vpm-shows-sans: 'Public Sans', 'GT America', 'Helvetica Neue', Arial, sans-serif;
+
+    font-family: var(--vpm-shows-sans);
+    color: var(--vpm-shows-black);
+    background: var(--vpm-shows-surface);
+    border-top: 4px solid var(--vpm-shows-navy);
+    padding: 24px;
+    margin: 8px 0;
+    container-type: inline-size;
+  }
+  .vpm-shows[hidden] { display: none; }
+  .vpm-shows *, .vpm-shows *::before, .vpm-shows *::after { box-sizing: border-box; }
+
+  .vpm-shows .vpm-shows__header { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; }
+  .vpm-shows .vpm-shows__square { width: 14px; height: 14px; background: var(--vpm-shows-navy); flex: none; }
+  .vpm-shows .vpm-shows__title {
+    margin: 0;
+    font-family: var(--vpm-shows-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--vpm-shows-black);
+  }
+
+  .vpm-shows .vpm-shows__label { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  .vpm-shows .vpm-shows__input {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px; /* 16px keeps iOS from zooming on focus */
+    line-height: 1.4;
+    color: var(--vpm-shows-black);
+    background: var(--vpm-shows-white);
+    border: 1px solid var(--vpm-shows-muted);
+    border-radius: 2px;
+  }
+  .vpm-shows .vpm-shows__input:focus { outline: 2px solid var(--vpm-shows-navy); outline-offset: 1px; box-shadow: var(--vpm-shows-focus); }
+
+  .vpm-shows .vpm-shows__status { margin: 8px 0 0; font-size: 14px; color: var(--vpm-shows-muted); }
+
+  .vpm-shows .vpm-shows__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 8px 14px;
+    font-family: var(--vpm-shows-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--vpm-shows-navy);
+    background: transparent;
+    border: 2px solid var(--vpm-shows-navy);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .vpm-shows .vpm-shows__toggle:hover { background: var(--vpm-shows-navy); color: var(--vpm-shows-white); }
+  .vpm-shows .vpm-shows__toggle:focus-visible { outline: 2px solid var(--vpm-shows-navy); outline-offset: 2px; box-shadow: var(--vpm-shows-focus); }
+  .vpm-shows .vpm-shows__chevron { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .vpm-shows .vpm-shows__toggle[aria-expanded="true"] .vpm-shows__chevron { transform: rotate(-135deg) translateY(-2px); }
+  .vpm-shows .vpm-shows__toggle[hidden] { display: none; }
+
+  .vpm-shows .vpm-shows__list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    columns: 1;
+    column-gap: 32px;
+  }
+  .vpm-shows .vpm-shows__list[hidden] { display: none; }
+  @container (min-width: 520px) { .vpm-shows .vpm-shows__list { columns: 2; } }
+  @container (min-width: 860px) { .vpm-shows .vpm-shows__list { columns: 3; } }
+
+  .vpm-shows .vpm-shows__item { break-inside: avoid; margin: 0; padding: 0; }
+  .vpm-shows .vpm-shows__letter {
+    break-inside: avoid;
+    break-after: avoid;
+    margin: 12px 0 2px;
+    padding: 0 0 2px;
+    font-family: var(--vpm-shows-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--vpm-shows-navy);
+    border-bottom: 1px solid var(--vpm-shows-border);
+  }
+  .vpm-shows .vpm-shows__item:first-child .vpm-shows__letter { margin-top: 0; }
+  .vpm-shows .vpm-shows__link {
+    display: block;
+    padding: 6px 0; /* ~30px tap target with 16px text */
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--vpm-shows-navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .vpm-shows .vpm-shows__link:hover { text-decoration-thickness: 2px; }
+  .vpm-shows .vpm-shows__link:focus-visible { outline: 2px solid var(--vpm-shows-navy); outline-offset: 2px; }
+  .vpm-shows .vpm-shows__link mark { background: var(--vpm-shows-mark); color: inherit; }
+
+  /* The card the visitor jumped to */
+  .page-promo-card.vpm-shows-target { scroll-margin-top: 24px; --vpm-shows-light-blue: #6CACE4; /* --vpm-light-blue */ outline: 3px solid var(--vpm-shows-light-blue); outline-offset: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vpm-shows * { transition: none !important; }
+  }
+</style>
+
+<section class="vpm-shows" aria-labelledby="vpm-shows-title" hidden>
+  <div class="vpm-shows__header">
+    <span class="vpm-shows__square" aria-hidden="true"></span>
+    <h2 class="vpm-shows__title" id="vpm-shows-title">Find a show</h2>
+  </div>
+  <label class="vpm-shows__label" for="vpm-shows-input">Search by show name</label>
+  <input class="vpm-shows__input" id="vpm-shows-input" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Virginia Home Grown">
+  <p class="vpm-shows__status" id="vpm-shows-status" role="status" aria-live="polite"></p>
+  <button class="vpm-shows__toggle" type="button" aria-expanded="false" aria-controls="vpm-shows-list">
+    <span class="vpm-shows__toggle-text">See all shows A–Z</span>
+    <span class="vpm-shows__chevron" aria-hidden="true"></span>
+  </button>
+  <ul class="vpm-shows__list" id="vpm-shows-list" hidden></ul>
+</section>
+
+<script>
+(function () {
+  function init() {
+    var root = document.querySelector('.vpm-shows');
+    if (!root) return;
+    var input = root.querySelector('.vpm-shows__input');
+    var status = root.querySelector('.vpm-shows__status');
+    var toggle = root.querySelector('.vpm-shows__toggle');
+    var toggleText = root.querySelector('.vpm-shows__toggle-text');
+    var list = root.querySelector('.vpm-shows__list');
+
+    // Collect show cards from the Promo Lists, one entry per show (first card wins).
+    var links = document.querySelectorAll('.page-promo-card .page-promo-title a');
+    var shows = [];
+    var seen = {};
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var card = a.closest('.page-promo-card');
+      var name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!card || !name) continue;
+      var slug = slugFromHref(a.getAttribute('href')) || slugify(name);
+      if (!slug || seen[slug]) continue;
+      seen[slug] = true;
+      var id = card.id || slug;
+      var clash = document.getElementById(id);
+      if (clash && clash !== card) id = 'show-' + slug;
+      card.id = id;
+      shows.push({ name: name, id: id, key: fold(name), sortKey: fold(name.replace(/^the\s+/i, '')) });
+    }
+
+    if (!shows.length) { root.hidden = true; return; } // nothing to index: stay out of the way
+
+    shows.sort(function (x, y) { return x.sortKey.localeCompare(y.sortKey); });
+    var total = shows.length;
+    toggleText.textContent = 'See all ' + total + ' shows A–Z';
+    var open = false;
+
+    function render(query) {
+      var q = fold(query).trim();
+      var matches = q ? shows.filter(function (s) { return s.key.indexOf(q) !== -1; }) : shows;
+      list.textContent = '';
+      var lastLetter = '';
+      matches.forEach(function (s) {
+        var li = document.createElement('li');
+        li.className = 'vpm-shows__item';
+        var letter = s.sortKey.charAt(0).toUpperCase();
+        if (!/[A-Z]/.test(letter)) letter = '#';
+        if (!q && letter !== lastLetter) {
+          var h = document.createElement('p');
+          h.className = 'vpm-shows__letter';
+          h.setAttribute('aria-hidden', 'true');
+          h.textContent = letter;
+          li.appendChild(h);
+          lastLetter = letter;
+        }
+        var link = document.createElement('a');
+        link.className = 'vpm-shows__link';
+        link.href = '#' + s.id;
+        appendHighlighted(link, s.name, q);
+        li.appendChild(link);
+        list.appendChild(li);
+      });
+
+      if (q) {
+        list.hidden = matches.length === 0;
+        toggle.hidden = true;
+        status.textContent = matches.length
+          ? matches.length + (matches.length === 1 ? ' show matches.' : ' shows match.')
+          : 'No show matches “' + query.trim() + '”. Try part of the name, or browse all ' + total + ' shows.';
+        if (!matches.length) { toggle.hidden = false; }
+      } else {
+        list.hidden = !open;
+        toggle.hidden = false;
+        status.textContent = '';
+      }
+      return matches;
+    }
+
+    toggle.onclick = function () {
+      if (input.value.trim()) { input.value = ''; open = true; }
+      else { open = !open; }
+      toggle.setAttribute('aria-expanded', String(open));
+      render('');
+    };
+
+    input.oninput = function () { render(input.value); };
+    input.onkeydown = function (e) {
+      if (e.key === 'Enter') {
+        var first = list.querySelector('.vpm-shows__link');
+        if (first && !list.hidden) { e.preventDefault(); first.click(); }
+      } else if (e.key === 'Escape' && input.value) {
+        input.value = ''; render('');
+      }
+    };
+
+    list.onclick = function (e) {
+      var link = e.target.closest && e.target.closest('.vpm-shows__link');
+      if (!link) return;
+      var card = document.getElementById(link.getAttribute('href').slice(1));
+      if (!card) return;
+      var prev = document.querySelector('.page-promo-card.vpm-shows-target');
+      if (prev) prev.classList.remove('vpm-shows-target');
+      card.classList.add('vpm-shows-target');
+      // Let the native # jump happen, then move focus to the show's title link for keyboard users.
+      setTimeout(function () {
+        var t = card.querySelector('.page-promo-title a');
+        if (t) t.focus({ preventScroll: true });
+      }, 0);
+    };
+
+    render('');
+    root.hidden = false;
+  }
+
+  function slugFromHref(href) {
+    var m = /\/shows\/([^\/?#]+)/.exec(href || '');
+    return m ? m[1].toLowerCase() : '';
+  }
+  function fold(s) {
+    return String(s).toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[‘’ʼ]/g, "'")
+      .replace(/[“”]/g, '"');
+  }
+  function slugify(s) {
+    return fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function appendHighlighted(el, name, q) {
+    var i = q ? fold(name).indexOf(q) : -1;
+    if (i === -1) { el.textContent = name; return; }
+    el.appendChild(document.createTextNode(name.slice(0, i)));
+    var m = document.createElement('mark');
+    m.textContent = name.slice(i, i + q.length);
+    el.appendChild(m);
+    el.appendChild(document.createTextNode(name.slice(i + q.length)));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>

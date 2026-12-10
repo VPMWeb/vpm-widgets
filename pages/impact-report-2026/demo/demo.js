@@ -388,6 +388,47 @@
     badge.parentElement.appendChild(wrap);
   }
 
+  /* ---------- Review banner ----------
+     Optional "review" object in the content file, for sharing the demo with people who
+     won't know what a mockup is: {"title", "body", "contact", "variantPrompt",
+     "variantLabels": {"chapter": "...", "current": "..."}}. When present, it replaces the
+     corner badge with a plain-language banner above the page and a clearly labeled layout
+     switch. Keep the review text in content.local.json, not the example file. */
+
+  function reviewBanner(content) {
+    var r = content.review;
+    if (!r) return;
+    document.body.classList.add("demo-review");
+    var bar = h("section", "demo-review-banner");
+    bar.setAttribute("aria-label", "About this draft");
+    var inner = h("div", "demo-review-banner__inner");
+    inner.appendChild(h("p", "demo-review-banner__title", r.title || "Draft for review"));
+    if (r.body) inner.appendChild(h("p", "demo-review-banner__body", r.body));
+    if (r.contact) inner.appendChild(h("p", "demo-review-banner__contact", r.contact));
+    resolveSections(content);
+    if (variantNames.length > 1) {
+      var current = params.get("v") || (content.sections.filter(function (s) { return s.variants; })[0] || {})["default"];
+      var group = h("div", "demo-review-banner__layouts");
+      group.setAttribute("role", "group");
+      var prompt = h("p", "demo-review-banner__prompt", r.variantPrompt || "Compare the layouts:");
+      prompt.id = "demo-review-prompt";
+      group.setAttribute("aria-labelledby", prompt.id);
+      group.appendChild(prompt);
+      var opts = h("div", "demo-review-banner__options");
+      variantNames.forEach(function (name) {
+        var label = (r.variantLabels && r.variantLabels[name]) || name;
+        var a = h("a", "demo-review-banner__option", label);
+        a.href = "?v=" + encodeURIComponent(name);
+        if (name === current) a.setAttribute("aria-current", "true");
+        opts.appendChild(a);
+      });
+      group.appendChild(opts);
+      inner.appendChild(group);
+    }
+    bar.appendChild(inner);
+    main.parentNode.insertBefore(bar, main);
+  }
+
   /* ---------- Build ---------- */
 
   function render(content, files) {
@@ -446,6 +487,7 @@
       });
     });
     variantSwitch(content);
+    reviewBanner(content);
     return Promise.all(names.map(function (n) { return getText("../sections/" + n); })).then(function (texts) {
       var files = {};
       names.forEach(function (n, i) { files[n] = texts[i]; });

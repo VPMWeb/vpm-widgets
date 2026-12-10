@@ -70,3 +70,27 @@ body.demo-body { margin: 0; background: #fff; }
 }
 .vpm-imp26-film__video.demo-photo-missing { color: #003865; }
 .vpm-imp26-film__img.demo-photo-missing { font-size: 12px; }
+
+/* Review banner (only when the content file has a "review" object). Replaces the badge. */
+body.demo-review .demo-badge { display: none; }
+.demo-review-banner { background: #E0E721; color: #101820; border-bottom: 1px solid #c9cf1d; }
+.demo-review-banner__inner {
+  max-width: 1240px; margin: 0 auto; padding: 16px 20px;
+  font: 16px/1.5 'Public Sans', Arial, sans-serif;
+}
+.demo-review-banner p { margin: 0; }
+.demo-review-banner__title { font: 700 20px/1.2 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+.demo-review-banner__body { margin-top: 6px !important; max-width: 75ch; }
+.demo-review-banner__contact { margin-top: 6px !important; font-weight: 700; }
+.demo-review-banner__layouts { margin-top: 12px; }
+.demo-review-banner__prompt { font-weight: 700; }
+.demo-review-banner__options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.demo-review-banner__option {
+  display: inline-block; padding: 10px 14px; min-height: 44px; box-sizing: border-box;
+  background: #fff; color: #003865; border: 2px solid #003865; border-radius: 4px;
+  font-weight: 700; text-decoration: none;
+}
+.demo-review-banner__option:hover { background: #E8F0F8; }
+.demo-review-banner__option:focus-visible { outline: 3px solid #003865; outline-offset: 2px; }
+.demo-review-banner__option[aria-current="true"] { background: #003865; color: #fff; }
+.demo-review-banner__option[aria-current="true"]::before { content: "\2713\00a0"; }

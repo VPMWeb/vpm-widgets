@@ -60,7 +60,10 @@
 .vpm-imp26 *, .vpm-imp26 *::before, .vpm-imp26 *::after { box-sizing: border-box; }
 .vpm-imp26 h1, .vpm-imp26 h2, .vpm-imp26 h3 { margin: 0; font-family: var(--font-display); }
 .vpm-imp26 p { margin: 0; }
-.vpm-imp26 a:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.vpm-imp26 a:focus-visible {
+  /* Solid dark-blue ring with a white halo: >=3:1 on white and on the dark hero. */
+  outline: 3px solid var(--vpm-dark-blue); outline-offset: 2px; box-shadow: 0 0 0 2px var(--vpm-white);
+}
 
 .vpm-imp26 .vpm-imp26-wrap { max-width: var(--imp26-max); margin: 0 auto; padding: 0 20px; }
 .vpm-imp26 .vpm-imp26-eyebrow {
@@ -95,22 +98,28 @@
 .vpm-imp26 .vpm-imp26-nav-spacer { height: 0; }
 .vpm-imp26 .vpm-imp26-nav {
   background: var(--vpm-white); border-bottom: 1px solid var(--vpm-gray-200);
-  min-height: var(--imp26-nav-h); z-index: 50;
+  min-height: var(--imp26-nav-h); z-index: 50; position: relative;
+}
+/* Below ~1100px the links scroll sideways; a fade on the right says there are more. */
+.vpm-imp26 .vpm-imp26-nav.has-more::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 1px; width: 56px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,255,255,0), var(--vpm-white) 75%);
 }
 .vpm-imp26 .vpm-imp26-nav.is-pinned {
   position: fixed; top: 0; left: 0; right: 0; box-shadow: var(--shadow-sm);
 }
 .vpm-imp26 .vpm-imp26-nav__list {
   list-style: none; margin: 0 auto; padding: 0 20px; max-width: var(--imp26-max);
-  display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: thin;
+  display: flex; gap: 0; overflow-x: auto; scrollbar-width: thin;
 }
 .vpm-imp26 .vpm-imp26-nav__link {
-  display: block; padding: 18px var(--space-3) 16px; white-space: nowrap;
-  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
-  letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+  display: block; padding: 18px 10px 16px; white-space: nowrap;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none;
   color: var(--vpm-dark-blue); border-bottom: 3px solid transparent;
   transition: border-color var(--dur-base) var(--ease-standard);
 }
+.vpm-imp26 .vpm-imp26-nav__link:focus-visible { outline-offset: -3px; box-shadow: none; }
 .vpm-imp26 .vpm-imp26-nav__link:hover,
 .vpm-imp26 .vpm-imp26-nav__link[aria-current="true"] { border-bottom-color: var(--vpm-red); }
 
@@ -458,6 +467,16 @@
         else a.removeAttribute("aria-current");
       });
     }
+    // Fade cue while more links sit off the right edge of the scrolling list.
+    var list = nav.querySelector(".vpm-imp26-nav__list");
+    function moreCue() {
+      if (!list) return;
+      nav.classList.toggle("has-more", list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
+    }
+    if (list) list.addEventListener("scroll", moreCue, { passive: true });
+    window.addEventListener("resize", moreCue);
+    moreCue();
+
     // Jump targets land below the pinned nav.
     document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 16) + "px";
 

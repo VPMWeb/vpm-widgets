@@ -418,7 +418,7 @@
       variantNames.forEach(function (name) {
         var label = (r.variantLabels && r.variantLabels[name]) || name;
         var a = h("a", "demo-review-banner__option", label);
-        a.href = "?v=" + encodeURIComponent(name);
+        a.href = "?v=" + encodeURIComponent(name) + "#news";
         if (name === current) a.setAttribute("aria-current", "true");
         opts.appendChild(a);
       });
@@ -492,6 +492,9 @@
       var files = {};
       names.forEach(function (n, i) { files[n] = texts[i]; });
       render(content, files);
+      // Sections load after the browser's own #hash jump, so redo it once they exist.
+      var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
     });
   }).catch(function (err) {
     var p = h("p", "demo-error", "The demo couldn't load (" + err.message + "). Serve the repo over HTTP; file:// won't work.");

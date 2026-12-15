@@ -1,5 +1,5 @@
 {
-  "_note": "Sample content, committed and safe to share publicly: readable stand-in copy at realistic lengths, no real report copy, no invented facts or quotes from real people. Numbers are shaped placeholders (00,000+). Real copy goes in content.local.json (gitignored). Sections can offer variants; ?v=<name> or the badge switches them.",
+  "_note": "Sample content, committed and safe to share publicly: readable stand-in copy at realistic lengths, no real report copy, no invented facts or quotes from real people. Numbers are shaped placeholders (00,000+). Real copy goes in content.local.json (gitignored).",
   "hero": {
     "eyebrow": "2026 Impact Report",
     "title": "See the impact you made in 2026",
@@ -110,689 +110,480 @@
       ]
     },
     {
-      "variants": {
-        "chapter": {
-          "id": "news",
-          "title": "News",
-          "header": false,
-          "blocks": [
-            {
-              "type": "code",
-              "file": "05-chapter-opener.html",
-              "fullWidth": true,
-              "pillar": "news",
-              "anchor": "news",
-              "data": {
-                "eyebrow": "News",
-                "title": "Chapter headline for the News story",
-                "dek": "One sentence sets up the lead story and why readers should keep going.",
-                "image": "",
-                "alt": ""
-              }
-            },
-            {
-              "type": "code",
-              "file": "06-lead-story.html",
-              "pillar": "news",
-              "aside": {
-                "size": "300x600"
-              },
-              "data": {
-                "title": "Lead story headline about the year's biggest News story",
-                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
-                "flow": [
-                  {
-                    "type": "callout",
-                    "num": "00,000+",
-                    "label": "what the first figure counts"
-                  },
-                  {
-                    "type": "callout",
-                    "num": "000+",
-                    "label": "what the second figure counts"
-                  },
-                  {
-                    "type": "callout",
-                    "num": "0 million",
-                    "label": "what the third figure counts"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
-                  },
-                  {
-                    "type": "p",
-                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
-                  },
-                  {
-                    "type": "figure",
-                    "image": "",
-                    "caption": "Caption: who is in the photo, where, and when.",
-                    "alt": ""
-                  },
-                  {
-                    "type": "p",
-                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
-                  },
-                  {
-                    "type": "quote",
-                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
-                    "name": "Speaker name",
-                    "role": "Title, organization"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "09-beats.html",
-              "data": {
-                "title": "Reporters by beat",
-                "dek": "Pick a beat to hear from the reporter who covers it.",
-                "reporters": [
-                  {
-                    "beat": "Beat 1",
-                    "name": "Reporter name",
-                    "role": "Title",
-                    "image": "",
-                    "quote": "A short quote from the reporter about what they cover and why it matters to the people who live there."
-                  },
-                  {
-                    "beat": "Beat 2",
-                    "name": "Reporter name",
-                    "role": "Title",
-                    "image": "",
-                    "quote": "A second reporter's quote, in their own words, about a story or a moment from the year."
-                  },
-                  {
-                    "beat": "Beat 3",
-                    "name": "Reporter name",
-                    "role": "Title",
-                    "image": "",
-                    "quote": "A third quote. Each reporter's photo, beat and quote switch in when a reader picks their beat."
-                  },
-                  {
-                    "beat": "Beat 4",
-                    "name": "Reporter name",
-                    "role": "Title",
-                    "image": "",
-                    "quote": "A fourth quote, kept to two or three sentences so it reads well large."
-                  },
-                  {
-                    "beat": "Beat 5",
-                    "name": "Reporter name",
-                    "role": "Title",
-                    "image": "",
-                    "quote": "A fifth quote. Five beats fit the list comfortably; more would scroll."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "08-also-this-year.html",
-              "pillar": "news",
-              "data": {
-                "items": [
-                  {
-                    "title": "Smaller story one",
-                    "body": "One or two sentences on a news project that mattered but isn't the lead."
-                  },
-                  {
-                    "title": "Smaller story two",
-                    "body": "A podcast, series or partnership, with a figure if there's a good one."
-                  },
-                  {
-                    "title": "Smaller story three",
-                    "body": "A third item keeps the row balanced. Two to four items work best."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "news",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
-              }
-            }
-          ]
+      "id": "news",
+      "title": "News",
+      "header": false,
+      "blocks": [
+        {
+          "type": "code",
+          "file": "05-chapter-opener.html",
+          "fullWidth": true,
+          "pillar": "news",
+          "anchor": "news",
+          "data": {
+            "eyebrow": "News",
+            "title": "Chapter headline for the News story",
+            "dek": "One sentence sets up the lead story and why readers should keep going.",
+            "image": "",
+            "alt": ""
+          }
         },
-        "current": {
-          "id": "news",
-          "title": "News",
-          "subtitle": "Section subtitle",
-          "blocks": [
-            {
-              "type": "richtext",
-              "html": "<p><strong>The News intro states what the newsroom set out to do this year.</strong></p><p>A second paragraph adds the how: the beats, the reporters and the platforms.</p>"
-            },
-            {
-              "type": "cards",
-              "cols": 3,
-              "items": [
-                {
-                  "eyebrow": "Beat",
-                  "title": "Reporter name",
-                  "body": "A one- or two-sentence quote from the reporter about their beat.",
-                  "image": "",
-                  "link": ""
-                },
-                {
-                  "eyebrow": "Beat",
-                  "title": "Reporter name",
-                  "body": "A one- or two-sentence quote from the reporter about their beat.",
-                  "image": "",
-                  "link": ""
-                },
-                {
-                  "eyebrow": "Beat",
-                  "title": "Reporter name",
-                  "body": "A one- or two-sentence quote from the reporter about their beat.",
-                  "image": "",
-                  "link": ""
-                }
-              ]
-            },
-            {
-              "type": "stats",
-              "title": "2026 By the Numbers — VPM News",
-              "items": [
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                }
-              ]
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "news",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
+        {
+          "type": "code",
+          "file": "06-lead-story.html",
+          "pillar": "news",
+          "aside": {
+            "size": "300x600"
+          },
+          "data": {
+            "title": "Lead story headline about the year's biggest News story",
+            "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
+            "flow": [
+              {
+                "type": "callout",
+                "num": "00,000+",
+                "label": "what the first figure counts"
+              },
+              {
+                "type": "callout",
+                "num": "000+",
+                "label": "what the second figure counts"
+              },
+              {
+                "type": "callout",
+                "num": "0 million",
+                "label": "what the third figure counts"
+              },
+              {
+                "type": "p",
+                "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+              },
+              {
+                "type": "p",
+                "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
+              },
+              {
+                "type": "figure",
+                "image": "",
+                "caption": "Caption: who is in the photo, where, and when.",
+                "alt": ""
+              },
+              {
+                "type": "p",
+                "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
+              },
+              {
+                "type": "quote",
+                "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                "name": "Speaker name",
+                "role": "Title, organization"
+              },
+              {
+                "type": "p",
+                "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
               }
-            }
-          ]
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "09-beats.html",
+          "data": {
+            "title": "Reporters by beat",
+            "dek": "Pick a beat to hear from the reporter who covers it.",
+            "reporters": [
+              {
+                "beat": "Beat 1",
+                "name": "Reporter name",
+                "role": "Title",
+                "image": "",
+                "quote": "A short quote from the reporter about what they cover and why it matters to the people who live there."
+              },
+              {
+                "beat": "Beat 2",
+                "name": "Reporter name",
+                "role": "Title",
+                "image": "",
+                "quote": "A second reporter's quote, in their own words, about a story or a moment from the year."
+              },
+              {
+                "beat": "Beat 3",
+                "name": "Reporter name",
+                "role": "Title",
+                "image": "",
+                "quote": "A third quote. Each reporter's photo, beat and quote switch in when a reader picks their beat."
+              },
+              {
+                "beat": "Beat 4",
+                "name": "Reporter name",
+                "role": "Title",
+                "image": "",
+                "quote": "A fourth quote, kept to two or three sentences so it reads well large."
+              },
+              {
+                "beat": "Beat 5",
+                "name": "Reporter name",
+                "role": "Title",
+                "image": "",
+                "quote": "A fifth quote. Five beats fit the list comfortably; more would scroll."
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "08-also-this-year.html",
+          "pillar": "news",
+          "data": {
+            "items": [
+              {
+                "title": "Smaller story one",
+                "body": "One or two sentences on a news project that mattered but isn't the lead."
+              },
+              {
+                "title": "Smaller story two",
+                "body": "A podcast, series or partnership, with a figure if there's a good one."
+              },
+              {
+                "title": "Smaller story three",
+                "body": "A third item keeps the row balanced. Two to four items work best."
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "11-read-more.html",
+          "pillar": "news",
+          "data": {
+            "links": [
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              }
+            ]
+          }
         }
-      },
-      "default": "chapter"
+      ]
     },
     {
-      "variants": {
-        "chapter": {
-          "id": "arts-culture",
-          "title": "Arts & Culture",
-          "header": false,
-          "blocks": [
-            {
-              "type": "code",
-              "file": "05-chapter-opener.html",
-              "fullWidth": true,
-              "pillar": "arts",
-              "anchor": "arts-culture",
-              "data": {
-                "eyebrow": "Arts & Culture",
-                "title": "Chapter headline for the Arts & Culture story",
-                "dek": "One sentence sets up the lead story: the production, the people behind it, the audience it reached.",
+      "id": "arts-culture",
+      "title": "Arts & Culture",
+      "header": false,
+      "blocks": [
+        {
+          "type": "code",
+          "file": "05-chapter-opener.html",
+          "fullWidth": true,
+          "pillar": "arts",
+          "anchor": "arts-culture",
+          "data": {
+            "eyebrow": "Arts & Culture",
+            "title": "Chapter headline for the Arts & Culture story",
+            "dek": "One sentence sets up the lead story: the production, the people behind it, the audience it reached.",
+            "image": "",
+            "alt": ""
+          }
+        },
+        {
+          "type": "code",
+          "file": "06-lead-story.html",
+          "pillar": "arts",
+          "centered": true,
+          "data": {
+            "title": "Lead story headline about the year's biggest arts and culture story",
+            "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
+            "flow": [
+              {
+                "type": "callout",
+                "num": "00,000+",
+                "label": "what the first figure counts"
+              },
+              {
+                "type": "callout",
+                "num": "000+",
+                "label": "what the second figure counts"
+              },
+              {
+                "type": "p",
+                "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+              },
+              {
+                "type": "p",
+                "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
+              },
+              {
+                "type": "figure",
                 "image": "",
+                "caption": "Caption: who is in the photo, where, and when.",
+                "alt": ""
+              },
+              {
+                "type": "p",
+                "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
+              },
+              {
+                "type": "quote",
+                "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                "name": "Speaker name",
+                "role": "Title, organization"
+              },
+              {
+                "type": "p",
+                "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "10-film-feature.html",
+          "data": {
+            "eyebrow": "Production title",
+            "title": "A heading that invites readers to watch",
+            "video": "",
+            "videoTitle": "Trailer",
+            "stripTitle": "From the production",
+            "photos": [
+              {
+                "image": "",
+                "caption": "Caption for still 1: what the frame shows.",
+                "alt": ""
+              },
+              {
+                "image": "",
+                "caption": "Caption for still 2: what the frame shows.",
+                "alt": ""
+              },
+              {
+                "image": "",
+                "caption": "Caption for still 3: what the frame shows.",
+                "alt": ""
+              },
+              {
+                "image": "",
+                "caption": "Caption for still 4: what the frame shows.",
+                "alt": ""
+              },
+              {
+                "image": "",
+                "caption": "Caption for still 5: what the frame shows.",
+                "alt": ""
+              },
+              {
+                "image": "",
+                "caption": "Caption for still 6: what the frame shows.",
                 "alt": ""
               }
-            },
-            {
-              "type": "code",
-              "file": "06-lead-story.html",
-              "pillar": "arts",
-              "centered": true,
-              "data": {
-                "title": "Lead story headline about the year's biggest arts and culture story",
-                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
-                "flow": [
-                  {
-                    "type": "callout",
-                    "num": "00,000+",
-                    "label": "what the first figure counts"
-                  },
-                  {
-                    "type": "callout",
-                    "num": "000+",
-                    "label": "what the second figure counts"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
-                  },
-                  {
-                    "type": "p",
-                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
-                  },
-                  {
-                    "type": "figure",
-                    "image": "",
-                    "caption": "Caption: who is in the photo, where, and when.",
-                    "alt": ""
-                  },
-                  {
-                    "type": "p",
-                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
-                  },
-                  {
-                    "type": "quote",
-                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
-                    "name": "Speaker name",
-                    "role": "Title, organization"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "10-film-feature.html",
-              "data": {
-                "eyebrow": "Production title",
-                "title": "A heading that invites readers to watch",
-                "video": "",
-                "videoTitle": "Trailer",
-                "stripTitle": "From the production",
-                "photos": [
-                  {
-                    "image": "",
-                    "caption": "Caption for still 1: what the frame shows.",
-                    "alt": ""
-                  },
-                  {
-                    "image": "",
-                    "caption": "Caption for still 2: what the frame shows.",
-                    "alt": ""
-                  },
-                  {
-                    "image": "",
-                    "caption": "Caption for still 3: what the frame shows.",
-                    "alt": ""
-                  },
-                  {
-                    "image": "",
-                    "caption": "Caption for still 4: what the frame shows.",
-                    "alt": ""
-                  },
-                  {
-                    "image": "",
-                    "caption": "Caption for still 5: what the frame shows.",
-                    "alt": ""
-                  },
-                  {
-                    "image": "",
-                    "caption": "Caption for still 6: what the frame shows.",
-                    "alt": ""
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "08-also-this-year.html",
-              "pillar": "arts",
-              "data": {
-                "items": [
-                  {
-                    "title": "Smaller story one",
-                    "body": "A premiere, series or event that rounds out the chapter."
-                  },
-                  {
-                    "title": "Smaller story two",
-                    "body": "A partnership or community program, in a sentence or two."
-                  },
-                  {
-                    "title": "Smaller story three",
-                    "body": "A third item, with a figure if there's a good one."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "arts",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
-              }
-            }
-          ]
+            ]
+          }
         },
-        "current": {
-          "id": "arts-culture",
-          "title": "Arts & Culture",
-          "subtitle": "Section subtitle",
-          "blocks": [
-            {
-              "type": "richtext",
-              "html": "<p><strong>The Arts & Culture intro names the year's standout production or program.</strong></p><p>Supporting paragraphs cover screenings, series and events.</p>"
-            },
-            {
-              "type": "stats",
-              "title": "2026 By the Numbers — Arts & Culture",
-              "items": [
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                }
-              ]
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "arts",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
+        {
+          "type": "code",
+          "file": "08-also-this-year.html",
+          "pillar": "arts",
+          "data": {
+            "items": [
+              {
+                "title": "Smaller story one",
+                "body": "A premiere, series or event that rounds out the chapter."
+              },
+              {
+                "title": "Smaller story two",
+                "body": "A partnership or community program, in a sentence or two."
+              },
+              {
+                "title": "Smaller story three",
+                "body": "A third item, with a figure if there's a good one."
               }
-            }
-          ]
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "11-read-more.html",
+          "pillar": "arts",
+          "data": {
+            "links": [
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              }
+            ]
+          }
         }
-      },
-      "default": "chapter"
+      ]
     },
     {
-      "variants": {
-        "chapter": {
-          "id": "education",
-          "title": "Education",
-          "header": false,
-          "blocks": [
-            {
-              "type": "code",
-              "file": "05-chapter-opener.html",
-              "fullWidth": true,
-              "pillar": "education",
-              "anchor": "education",
-              "data": {
-                "eyebrow": "Education",
-                "title": "Chapter headline for the Education story",
-                "dek": "One sentence sets up the lead story and the families, caregivers or educators it reached.",
-                "image": "",
-                "alt": ""
-              }
-            },
-            {
-              "type": "code",
-              "file": "06-lead-story.html",
-              "pillar": "education",
-              "aside": {
-                "size": "300x600"
-              },
-              "data": {
-                "title": "Lead story headline about the year's biggest education story",
-                "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
-                "flow": [
-                  {
-                    "type": "callout",
-                    "num": "00,000+",
-                    "label": "what the first figure counts"
-                  },
-                  {
-                    "type": "callout",
-                    "num": "000+",
-                    "label": "what the second figure counts"
-                  },
-                  {
-                    "type": "callout",
-                    "num": "0 million",
-                    "label": "what the third figure counts"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
-                  },
-                  {
-                    "type": "p",
-                    "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
-                  },
-                  {
-                    "type": "figure",
-                    "image": "",
-                    "caption": "Caption: who is in the photo, where, and when.",
-                    "alt": ""
-                  },
-                  {
-                    "type": "p",
-                    "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
-                  },
-                  {
-                    "type": "quote",
-                    "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
-                    "name": "Speaker name",
-                    "role": "Title, organization"
-                  },
-                  {
-                    "type": "p",
-                    "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "07-when-then.html",
-              "data": {
-                "title": "An interactive moment for this chapter",
-                "dek": "Tap a card to reveal the second half. Each pair shows how an everyday moment turns into learning.",
-                "cards": [
-                  {
-                    "when": "When something everyday happens…",
-                    "then": "…then this is what a child learns from it."
-                  },
-                  {
-                    "when": "When a parent or caregiver does this…",
-                    "then": "…then this skill starts to grow."
-                  },
-                  {
-                    "when": "When a family tries this together…",
-                    "then": "…then this is the payoff."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "08-also-this-year.html",
-              "pillar": "education",
-              "data": {
-                "items": [
-                  {
-                    "title": "Smaller story one",
-                    "body": "Partners, resources delivered or a classroom program, in a sentence or two."
-                  },
-                  {
-                    "title": "Smaller story two",
-                    "body": "Student visits or teacher resources."
-                  },
-                  {
-                    "title": "Smaller story three",
-                    "body": "A third item keeps the row balanced."
-                  }
-                ]
-              }
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "education",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "ad",
-              "size": "970x90"
-            }
-          ]
+      "id": "education",
+      "title": "Education",
+      "header": false,
+      "blocks": [
+        {
+          "type": "code",
+          "file": "05-chapter-opener.html",
+          "fullWidth": true,
+          "pillar": "education",
+          "anchor": "education",
+          "data": {
+            "eyebrow": "Education",
+            "title": "Chapter headline for the Education story",
+            "dek": "One sentence sets up the lead story and the families, caregivers or educators it reached.",
+            "image": "",
+            "alt": ""
+          }
         },
-        "current": {
-          "id": "education",
-          "title": "Education",
-          "subtitle": "Section subtitle",
-          "blocks": [
-            {
-              "type": "richtext",
-              "html": "<p><strong>The Education intro names the year's main early learning or classroom work.</strong></p><p>Supporting paragraphs cover partners, resources and events.</p>"
-            },
-            {
-              "type": "stats",
-              "title": "2026 By the Numbers — Education",
-              "items": [
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                },
-                {
-                  "num": "00,000+",
-                  "label": "what this figure counts"
-                }
-              ]
-            },
-            {
-              "type": "code",
-              "file": "11-read-more.html",
-              "pillar": "education",
-              "data": {
-                "links": [
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  },
-                  {
-                    "kind": "Article",
-                    "text": "Link text naming the story",
-                    "url": "https://www.vpm.org/"
-                  }
-                ]
+        {
+          "type": "code",
+          "file": "06-lead-story.html",
+          "pillar": "education",
+          "aside": {
+            "size": "300x600"
+          },
+          "data": {
+            "title": "Lead story headline about the year's biggest education story",
+            "lede": "The lede is the one sentence a skimmer needs: what happened, for whom, and why it matters. It sits large under the headline, above the numbers.",
+            "flow": [
+              {
+                "type": "callout",
+                "num": "00,000+",
+                "label": "what the first figure counts"
+              },
+              {
+                "type": "callout",
+                "num": "000+",
+                "label": "what the second figure counts"
+              },
+              {
+                "type": "callout",
+                "num": "0 million",
+                "label": "what the third figure counts"
+              },
+              {
+                "type": "p",
+                "text": "A lead story runs three to five short paragraphs. Open on a moment a reader can picture: a room, a person, a decision that changed something. Then widen out to what it meant for the community, and close on what comes next."
+              },
+              {
+                "type": "p",
+                "text": "This paragraph stands in for the middle of the story: how the work happened, who VPM worked with, and why it mattered this year in particular. Plain, direct sentences read best on a phone."
+              },
+              {
+                "type": "figure",
+                "image": "",
+                "caption": "Caption: who is in the photo, where, and when.",
+                "alt": ""
+              },
+              {
+                "type": "p",
+                "text": "Quotes from the people involved carry the warmth. Keep each one to a sentence or two, attributed by name and title, and let the numbers above do the bragging so the story can stay human."
+              },
+              {
+                "type": "quote",
+                "text": "A pull quote goes here: the single line from the story that a reader would repeat to a friend.",
+                "name": "Speaker name",
+                "role": "Title, organization"
+              },
+              {
+                "type": "p",
+                "text": "A closing paragraph looks ahead: what VPM will build on next year, and how readers can be part of it."
               }
-            },
-            {
-              "type": "ad",
-              "size": "970x90"
-            }
-          ]
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "07-when-then.html",
+          "data": {
+            "title": "An interactive moment for this chapter",
+            "dek": "Tap a card to reveal the second half. Each pair shows how an everyday moment turns into learning.",
+            "cards": [
+              {
+                "when": "When something everyday happens…",
+                "then": "…then this is what a child learns from it."
+              },
+              {
+                "when": "When a parent or caregiver does this…",
+                "then": "…then this skill starts to grow."
+              },
+              {
+                "when": "When a family tries this together…",
+                "then": "…then this is the payoff."
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "08-also-this-year.html",
+          "pillar": "education",
+          "data": {
+            "items": [
+              {
+                "title": "Smaller story one",
+                "body": "Partners, resources delivered or a classroom program, in a sentence or two."
+              },
+              {
+                "title": "Smaller story two",
+                "body": "Student visits or teacher resources."
+              },
+              {
+                "title": "Smaller story three",
+                "body": "A third item keeps the row balanced."
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "file": "11-read-more.html",
+          "pillar": "education",
+          "data": {
+            "links": [
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              },
+              {
+                "kind": "Article",
+                "text": "Link text naming the story",
+                "url": "https://www.vpm.org/"
+              }
+            ]
+          }
+        },
+        {
+          "type": "ad",
+          "size": "970x90"
         }
-      },
-      "default": "chapter"
+      ]
     },
     {
       "id": "supporting-content",

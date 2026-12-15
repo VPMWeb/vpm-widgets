@@ -41,8 +41,6 @@ body.demo-body { margin: 0; background: #fff; }
 .demo-quote footer { font-style: normal; font-weight: 700; }
 .demo-quote footer span { display: block; font-weight: 400; color: #5A6470; font-size: 14px; }
 
-.demo-variants a { color: #fff; margin-left: 6px; text-decoration: underline; text-underline-offset: 2px; }
-.demo-variants a[aria-current="true"] { color: #E0E721; text-decoration: none; font-weight: 700; }
 .vpm-imp26-opener__img.demo-photo-missing { position: absolute; inset: 0; }
 .vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }
 .demo-photo-missing__file { font: 400 12px ui-monospace, Menlo, monospace; color: #0B4F85; }
@@ -82,23 +80,10 @@ body.demo-review .demo-badge { display: none; }
 .demo-review-banner__title { font: 700 20px/1.2 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
 .demo-review-banner__body { margin-top: 6px !important; max-width: 75ch; }
 .demo-review-banner__contact { margin-top: 6px !important; font-weight: 700; }
-.demo-review-banner__layouts { margin-top: 12px; }
-.demo-review-banner__prompt { font-weight: 700; }
-.demo-review-banner__options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.demo-review-banner__option {
-  display: inline-block; padding: 10px 14px; min-height: 44px; box-sizing: border-box;
-  background: #fff; color: #003865; border: 2px solid #003865; border-radius: 4px;
-  font-weight: 700; text-decoration: none;
-}
-.demo-review-banner__option:hover { background: #E8F0F8; }
-.demo-review-banner__option:focus-visible { outline: 3px solid #003865; outline-offset: 2px; }
-.demo-review-banner__option[aria-current="true"] { background: #003865; color: #fff; }
-.demo-review-banner__option[aria-current="true"]::before { content: "\2713\00a0"; }
 /* Review mode: reviewers don't need file names, just "Photo: ..." */
 body.demo-review .demo-photo-missing__file { display: none; }
 /* Keep the banner from filling a phone screen */
 @media (max-width: 600px) {
   .demo-review-banner__inner { padding: 12px 16px; font-size: 15px; line-height: 1.4; }
   .demo-review-banner__title { font-size: 17px; }
-  .demo-review-banner__option { padding: 8px 12px; font-size: 14px; }
-}
+  }

@@ -104,22 +104,6 @@
     return sec;
   }
 
-  function stats(b) {
-    var n = Math.min((b.items || []).length, 4) || 3;
-    var sec = h("section", "page-section page-stats cols-" + n + " bg-navy");
-    var c = h("div", "container");
-    c.appendChild(h("h3", "page-stats-title", b.title));
-    var grid = h("div", "page-stats-grid");
-    (b.items || []).forEach(function (it) {
-      var item = h("div", "page-stats-item");
-      item.appendChild(h("span", "page-stats-number", it.num));
-      item.appendChild(h("span", "page-stats-label", it.label));
-      grid.appendChild(item);
-    });
-    c.appendChild(grid); sec.appendChild(c);
-    return sec;
-  }
-
   function letters(b) {
     var wrap = h("div", "demo-letters");
     (b.items || []).forEach(function (it) {
@@ -367,41 +351,10 @@
     }
   };
 
-  /* ---------- Variants ----------
-     A section may offer {"variants": {"current": {...}, "chapter": {...}}, "default": "..."}.
-     ?v=<name> picks one for every section that has it; the badge offers a switch. */
-
-  var params = new URLSearchParams(location.search);
-  var variantNames = [];
-  function resolveSections(content) {
-    return (content.sections || []).map(function (s) {
-      if (!s.variants) return s;
-      Object.keys(s.variants).forEach(function (k) { if (variantNames.indexOf(k) < 0) variantNames.push(k); });
-      var pick = params.get("v");
-      return s.variants[pick] || s.variants[s["default"]] || s.variants[Object.keys(s.variants)[0]];
-    });
-  }
-  function variantSwitch(content) {
-    resolveSections(content);
-    if (variantNames.length < 2) return;
-    var current = params.get("v") || (content.sections.filter(function (s) { return s.variants; })[0] || {})["default"];
-    var wrap = h("span", "demo-variants");
-    wrap.appendChild(document.createTextNode(" · version: "));
-    variantNames.forEach(function (name) {
-      var a = h("a", null, name);
-      a.href = "?v=" + encodeURIComponent(name) + location.hash;
-      if (name === current) a.setAttribute("aria-current", "true");
-      wrap.appendChild(a);
-    });
-    badge.parentElement.appendChild(wrap);
-  }
-
   /* ---------- Review banner ----------
      Optional "review" object in the content file, for sharing the demo with people who
-     won't know what a mockup is: {"title", "body", "contact", "variantPrompt",
-     "variantLabels": {"chapter": "...", "current": "..."}}. When present, it replaces the
-     corner badge with a plain-language banner above the page and a clearly labeled layout
-     switch. Keep the review text in content.local.json, not the example file. */
+     won't know what a mockup is: {"title", "body", "contact"}. When present, it replaces the
+     corner badge with a plain-language banner above the page. Keep the review text in content.local.json, not the example file. */
 
   function reviewBanner(content) {
     var r = content.review;
@@ -413,26 +366,6 @@
     inner.appendChild(h("p", "demo-review-banner__title", r.title || "Draft for review"));
     if (r.body) inner.appendChild(h("p", "demo-review-banner__body", r.body));
     if (r.contact) inner.appendChild(h("p", "demo-review-banner__contact", r.contact));
-    resolveSections(content);
-    if (variantNames.length > 1) {
-      var current = params.get("v") || (content.sections.filter(function (s) { return s.variants; })[0] || {})["default"];
-      var group = h("div", "demo-review-banner__layouts");
-      group.setAttribute("role", "group");
-      var prompt = h("p", "demo-review-banner__prompt", r.variantPrompt || "Compare the layouts:");
-      prompt.id = "demo-review-prompt";
-      group.setAttribute("aria-labelledby", prompt.id);
-      group.appendChild(prompt);
-      var opts = h("div", "demo-review-banner__options");
-      variantNames.forEach(function (name) {
-        var label = (r.variantLabels && r.variantLabels[name]) || name;
-        var a = h("a", "demo-review-banner__option", label);
-        a.href = "?v=" + encodeURIComponent(name) + "#news";
-        if (name === current) a.setAttribute("aria-current", "true");
-        opts.appendChild(a);
-      });
-      group.appendChild(opts);
-      inner.appendChild(group);
-    }
     bar.appendChild(inner);
     main.parentNode.insertBefore(bar, main);
   }
@@ -457,10 +390,10 @@
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
       main.appendChild(block.aside ? withAside(sec, block.aside) : sec);
     }
-    var builders = { richtext: richText, cards: cards, stats: stats, letters: letters, quotes: quotes, ad: adRow };
+    var builders = { richtext: richText, cards: cards, letters: letters, quotes: quotes, ad: adRow };
 
     if (content.hero) addCode({ file: "01-hero-nav.html", fullWidth: true, data: content.hero });
-    resolveSections(content).forEach(function (s) {
+    (content.sections || []).forEach(function (s) {
       if (s.header !== false) main.appendChild(sectionHeader(s));
       (s.blocks || []).forEach(function (b) {
         if (b.type === "code") addCode(b);
@@ -489,12 +422,8 @@
   load().then(function (content) {
     var names = ["01-hero-nav.html"];
     (content.sections || []).forEach(function (s) {
-      var all = s.variants ? Object.keys(s.variants).map(function (k) { return s.variants[k]; }) : [s];
-      all.forEach(function (v) {
-        (v.blocks || []).forEach(function (b) { if (b.type === "code" && names.indexOf(b.file) < 0) names.push(b.file); });
-      });
+      (s.blocks || []).forEach(function (b) { if (b.type === "code" && names.indexOf(b.file) < 0) names.push(b.file); });
     });
-    variantSwitch(content);
     reviewBanner(content);
     return Promise.all(names.map(function (n) { return getText("../sections/" + n); })).then(function (texts) {
       var files = {};

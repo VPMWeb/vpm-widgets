@@ -1,7 +1,8 @@
 # 2026 Impact Report
 
 The 2026 Impact Report page on vpm.org: hero, pinned jump-links nav, a Making an Impact timeline,
-a financial report and an awards grid as Code Blocks. By the Numbers uses the theme's native Stats block. Story cards, letters
+a feature chapter each for News, Arts & Culture and Education (opener, lead story, signature piece,
+"Also this year", Read more links), a financial report and an awards grid as Code Blocks. Letters
 and donor quotes are CMS blocks between these. Same assembly as `impact-report-2025/` (CMS section
 headers own the jump-link ids), rebuilt clean under one namespace.
 
@@ -49,14 +50,13 @@ Open before build-out:
 
 - **CMS blocks use the theme's real markup and stylesheets**, loaded from vpm.org, plus the theme's
   inline font and color variables (copied from the live `<head>`, 2026-12-03). Section headers, rich
-  text, card grids and stats blocks look as they will on the site. `demo-fallback.css` loads first
+  text and card grids look as they will on the site. `demo-fallback.css` loads first
   and only shows if vpm.org's CSS can't load.
 - **Code Blocks are the real `sections/` files**, filled from the content file by cloning their own
   placeholder rows. What you see is the markup you will paste.
 - **Content and page order come from one JSON file.** `content.local.json` if it exists, otherwise
   `content.example.json`. The badge in the corner says which one loaded (red means placeholders).
-  Rearrange sections or switch a block's type there. A section can offer **variants**: Education, News and Arts & Culture have
-  `chapter` (default) and `current`, switched with `?v=` or the links in the badge.
+  Rearrange sections or switch a block's type there.
 - **Real copy stays local.** `content.local.json` and `local-images/` are gitignored, because this
   repo is public.
 - **Photos load only from `local-images/`.** Every `image` in the content file is a path like

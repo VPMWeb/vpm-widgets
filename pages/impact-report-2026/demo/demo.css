@@ -1,0 +1,89 @@
+/* Demo-only styles: site chrome stand-ins, the content-source badge, and fallbacks
+   measured from the live 2025 page (2026-12-03) in case the theme CSS can't load.
+   None of this is pasted into the CMS. */
+
+body.demo-body { margin: 0; background: #fff; }
+
+.demo-badge {
+  position: fixed; right: 12px; bottom: 12px; z-index: 1000;
+  background: #101820; color: #fff; font: 13px/1.3 'Public Sans', Arial, sans-serif;
+  padding: 8px 12px; border-radius: 4px; box-shadow: 0 8px 24px rgba(16, 24, 32, 0.2);
+}
+.demo-badge.is-example { background: #B81E2A; }
+
+.demo-site-header { background: #fff; border-bottom: 1px solid #E5E7E9; }
+.demo-site-header__inner {
+  max-width: 1240px; margin: 0 auto; padding: 16px 20px;
+  display: flex; align-items: center; gap: 16px;
+  font: 14px 'Public Sans', Arial, sans-serif; color: #5A6470;
+}
+.demo-site-header__logo { font: 700 32px/1 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; color: #003865; }
+.demo-site-footer { background: #003865; color: #B9C8D8; margin-top: 48px; }
+.demo-site-footer .demo-site-header__inner { color: #B9C8D8; padding: 32px 20px; }
+
+/* Empty photo slot (no image file given). */
+.demo-photo-missing {
+  background: repeating-linear-gradient(45deg, #EEF4FB 0 12px, #D6E8F6 12px 24px) !important;
+  display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  text-align: center; padding: 12px;
+  color: #003865; font: 600 13px 'Public Sans', Arial, sans-serif;
+}
+
+/* Leadership letters and donor quotes: rich-text content laid out the way the editor would. */
+.demo-letters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.demo-letter__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.demo-letter__photo.demo-photo-missing { height: auto; display: flex; }
+.demo-letter__sig { margin-top: 12px; font-weight: 700; }
+.demo-letter__role { font-size: 14px; color: #5A6470; }
+.demo-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.demo-quote { margin: 0; padding: 24px; background: #fff; border-left: 4px solid #E0E721; }
+.demo-quote p { font-style: italic; margin: 0 0 12px; }
+.demo-quote footer { font-style: normal; font-weight: 700; }
+.demo-quote footer span { display: block; font-weight: 400; color: #5A6470; font-size: 14px; }
+
+.vpm-imp26-opener__img.demo-photo-missing { position: absolute; inset: 0; }
+.vpm-imp26-story__img.demo-photo-missing { aspect-ratio: 3 / 2; }
+.demo-photo-missing__file { font: 400 12px ui-monospace, Menlo, monospace; color: #0B4F85; }
+.vpm-imp26-timeline__img.demo-photo-missing, .vpm-imp26-beats__photo.demo-photo-missing { font-size: 12px; }
+
+/* Ad placeholders: where the theme's ad rows would sit. */
+.demo-ad-row { padding: 24px 0; background: #F2F3F4; }
+.demo-ad-row .container { display: flex; flex-direction: column; align-items: center; }
+.demo-ad-label { margin: 0 0 6px; font: 600 11px 'Public Sans', Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #7B8591; }
+.demo-ad {
+  width: var(--ad-w); max-width: 100%; height: var(--ad-h);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px dashed #B2B4B2; background: #fff; color: #5A6470;
+  font: 600 14px 'Public Sans', Arial, sans-serif;
+}
+.demo-row-2col__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.demo-row-2col__narrow { padding-top: 64px; }
+@media (max-width: 899px) {
+  .demo-row-2col__grid { grid-template-columns: 1fr; gap: 0; }
+  .demo-row-2col__narrow { padding: 0 0 32px; display: flex; flex-direction: column; align-items: center; }
+  .demo-row-2col__narrow .demo-ad { height: 250px; } /* phones get a 300x250 */
+}
+@media (max-width: 767px) {
+  .demo-ad-row .demo-ad { width: 320px; height: 50px; } /* leaderboard swaps to a mobile banner */
+}
+.vpm-imp26-film__video.demo-photo-missing { color: #003865; }
+.vpm-imp26-film__img.demo-photo-missing { font-size: 12px; }
+
+/* Review banner (only when the content file has a "review" object). Replaces the badge. */
+body.demo-review .demo-badge { display: none; }
+.demo-review-banner { background: #E0E721; color: #101820; border-bottom: 1px solid #c9cf1d; }
+.demo-review-banner__inner {
+  max-width: 1240px; margin: 0 auto; padding: 16px 20px;
+  font: 16px/1.5 'Public Sans', Arial, sans-serif;
+}
+.demo-review-banner p { margin: 0; }
+.demo-review-banner__title { font: 700 20px/1.2 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+.demo-review-banner__body { margin-top: 6px !important; max-width: 75ch; }
+.demo-review-banner__contact { margin-top: 6px !important; font-weight: 700; }
+/* Review mode: reviewers don't need file names, just "Photo: ..." */
+body.demo-review .demo-photo-missing__file { display: none; }
+/* Keep the banner from filling a phone screen */
+@media (max-width: 600px) {
+  .demo-review-banner__inner { padding: 12px 16px; font-size: 15px; line-height: 1.4; }
+  .demo-review-banner__title { font-size: 17px; }
+  }

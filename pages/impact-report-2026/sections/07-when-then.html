@@ -1,0 +1,25 @@
+<!--
+  VPM 2026 Impact Report — Block 7: "When, Then" cards (Education chapter)
+  Code Block, below the Education lead story. Requires block 1 for styles and script.
+  Each card is a button: "When you…" shows first, tapping reveals "…then they…".
+  Without JavaScript every "then" is simply visible. Up to 6 cards.
+-->
+<div class="vpm-imp26">
+  <section class="vpm-imp26-chapter vpm-imp26-chapter--education vpm-imp26-whenthen" aria-labelledby="vpm-imp26-whenthen-title">
+    <h3 class="vpm-imp26-whenthen__title" id="vpm-imp26-whenthen-title">[Heading]</h3>
+    <p class="vpm-imp26-whenthen__dek">[One line on what the cards are.]</p>
+    <ul class="vpm-imp26-whenthen__grid">
+      <li class="vpm-imp26-whenthen__card">
+        <button type="button" class="vpm-imp26-whenthen__btn" aria-expanded="true">
+          <span class="vpm-imp26-eyebrow vpm-imp26-whenthen__label">When</span>
+          <span class="vpm-imp26-whenthen__when">[you do this…]</span>
+          <span class="vpm-imp26-whenthen__hint" aria-hidden="true">See the then</span>
+        </button>
+        <div class="vpm-imp26-whenthen__then">
+          <span class="vpm-imp26-eyebrow vpm-imp26-whenthen__label">Then</span>
+          <p class="vpm-imp26-whenthen__then-text">[…they learn this.]</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>

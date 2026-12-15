@@ -92,6 +92,7 @@ Related page builds: `pages/elections-2026-primary/`, `pages/voter-guide-2026/`.
 | `pages/homepage-election-banner/` | page, CSS override | one URL | vpm.org homepage election promo (theme `.ga-banner`): Additional CSS that turns the boxed tags into a plain eyebrow line and fixes primary-button contrast. Not pasted; waiting on WPP's OK. See HANDOFF.md |
 | `pages/how-federal-funding-works/` | page, single-file | one URL | Federal funding explainer section for the impact page |
 | `pages/impact-report-2025/` | page, split-file | one URL | 2025 Impact Report page as deployed — hero, sticky jump links, awards counters; consolidated page stylesheet + deferred behavior script (namespaces `vpm-impact25-`, `vpm-awards2025`). Two HTML fields, see its README for paste order |
+| `pages/impact-report-2026/` | page, sections | one URL (not yet decided) | 2026 Impact Report page — hero + pinned jump links, impact timeline, financials, awards; full-page `demo/` with the theme's real CMS blocks. Namespace `vpm-imp26-`. In progress; read PASTE-ORDER.md |
 | `pages/mending-walls/` | page, split-file | one URL | Mending Walls documentary companion page (Mending Walls RVA public art project) — consolidated from 12 stacked WordPress sections into one Code Block (namespace `vpm-mw-`). Kinsta dev copy was missing a 5-image carousel present on the live `vpm.org` page; added from a live screenshot + supplied image URLs. Podcast kept as a simplified castbox iframe rather than the live page's native playlist widget; see README |
 | `pages/neighborhood-history/` | page, split-file | one URL | Neighborhood History — the story of the site of VPM's 15 E. Broad St. headquarters as a captioned photo timeline (1886–2026), full-bleed navy map band, and closing lockup + Weekly Update signup, in one Code Block under the native hero (namespace `vpm-nh-`). **Read the README's "Do not paste until" gate first.** Carries `BRIEF.md` and `DEV-REQUEST.md` |
 | `pages/raised-razed/` | page, split-file | one URL | Raised/Razed documentary page (Vinegar Hill, Charlottesville) — consolidated from 32 stacked WordPress sections into one Code Block (namespace `vpm-rr-`). Built against the live `vpm.org` page after discovering the Kinsta staging port was missing content (a headshot, a 6th press card, all article links); see README |
@@ -101,7 +102,7 @@ Related page builds: `pages/elections-2026-primary/`, `pages/voter-guide-2026/`.
 
 ## Moved from widgets to pages
 
-`annual-report-2025`, `basics-virginia`, `ecp-partners-team`, `elections-2026-primary`, `how-federal-funding-works`, `impact-report-2025`, `unwined-episode`.
+`annual-report-2025`, `basics-virginia`, `ecp-partners-team`, `elections-2026-primary`, `how-federal-funding-works`, `impact-report-2025`, `impact-report-2026`, `unwined-episode`.
 
 ## Merged and moved widgets
 

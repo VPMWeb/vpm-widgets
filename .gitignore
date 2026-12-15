@@ -8,3 +8,7 @@
 
 # Browser-automation scratch output (screenshots, console logs)
 .playwright-mcp/
+
+# impact-report-2026 demo: real report copy and photos stay local until release (public repo)
+pages/impact-report-2026/demo/content.local.json
+pages/impact-report-2026/demo/local-images/

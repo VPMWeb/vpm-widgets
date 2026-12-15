@@ -1,0 +1,30 @@
+/* Loaded BEFORE the theme CSS so the theme wins wherever it loads.
+   Values measured on the live 2025 page, 2026-12-03. Demo only. */
+
+/* ---- Fallbacks if the theme CSS doesn't load (values measured on vpm.org) ---- */
+.page-section .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+.page-section-header { padding: 30px 0 10px; }
+.page-section-header .page-header-inner { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #E6E6E6; padding-bottom: 12px; }
+.page-section-header .square { width: 14px; height: 14px; background: #E0E721; flex: none; }
+.page-section-header h2 { margin: 0; font: 700 22px/1.6 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.5px; color: #101820; }
+.page-section-header .page-header-subtitle { margin-top: 6px; font: 14px/1.6 'Public Sans', Arial, sans-serif; color: #666; }
+.page-card-grid { padding: 30px 0 40px; }
+.page-card-grid-inner { display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+.page-card-grid.cols-2 .page-card-grid-inner { grid-template-columns: repeat(2, 1fr); }
+.page-card { position: relative; }
+.page-card-link { position: absolute; inset: 0; z-index: 1; }
+.page-card-media { aspect-ratio: 16 / 10; background-size: cover; background-position: center; }
+.page-card-title { font: 700 20px/1.25 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; margin: 14px 0 8px; }
+.page-card-desc { font: 14px/1.55 'Public Sans', Arial, sans-serif; }
+.page-card-cta { display: inline-block; margin-top: 10px; font: 700 13px 'Public Sans', Arial, sans-serif; text-transform: uppercase; color: #003865; }
+.page-stats.bg-navy { background: #003865; color: #fff; padding: 40px 0; }
+.page-stats-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
+.page-stats-number { display: block; font: 700 40px/1.1 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif; color: #E0E721; }
+.page-stats-label { display: block; font: 15px/1.45 'Public Sans', Arial, sans-serif; }
+.page-rich-text { padding: 30px 0; }
+.page-rich-text.bg-gray { background: #F2F3F4; }
+.page-rich-text-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px; font: 17px/1.65 'Public Sans', Arial, sans-serif; }
+
+@media (max-width: 767px) {
+  .page-card-grid-inner, .page-card-grid.cols-2 .page-card-grid-inner { grid-template-columns: 1fr; }
+}

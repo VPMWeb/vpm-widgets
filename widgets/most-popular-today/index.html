@@ -35,8 +35,11 @@
       padding: var(--space-4) 0 0;
     }
 
-    .vpm-mpt__eyebrow {
+    /* Two classes so a host's `.article-body p` (19px, line-height 1.9)
+       can't outrank it. */
+    .vpm-mpt .vpm-mpt__eyebrow {
       font-size: var(--fs-eyebrow);
+      line-height: var(--lh-normal);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;

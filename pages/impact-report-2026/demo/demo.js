@@ -319,6 +319,14 @@
         setText(li, ".vpm-imp26-also__item-body", it.body);
       });
     },
+    "11-read-more.html": function (root, d) {
+      if (d.title) setText(root, ".vpm-imp26-more__title", d.title);
+      fillList(root.querySelector(".vpm-imp26-more__list"), d.links, function (li, it) {
+        li.querySelector(".vpm-imp26-more__link").href = it.url;
+        setText(li, ".vpm-imp26-more__kind", it.kind);
+        setText(li, ".vpm-imp26-more__text", it.text);
+      });
+    },
     "09-beats.html": function (root, d) {
       setText(root, ".vpm-imp26-beats__title", d.title);
       setText(root, ".vpm-imp26-beats__dek", d.dek);

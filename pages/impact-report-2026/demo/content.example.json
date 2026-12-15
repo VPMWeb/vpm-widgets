@@ -252,6 +252,30 @@
                   }
                 ]
               }
+            },
+            {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "news",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -312,6 +336,30 @@
                   "label": "what this figure counts"
                 }
               ]
+            },
+            {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "news",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -452,6 +500,30 @@
                   }
                 ]
               }
+            },
+            {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "arts",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
             }
           ]
         },
@@ -481,6 +553,30 @@
                   "label": "what this figure counts"
                 }
               ]
+            },
+            {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "arts",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -609,6 +705,30 @@
               }
             },
             {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "education",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
+            },
+            {
               "type": "ad",
               "size": "970x90"
             }
@@ -640,6 +760,30 @@
                   "label": "what this figure counts"
                 }
               ]
+            },
+            {
+              "type": "code",
+              "file": "11-read-more.html",
+              "pillar": "education",
+              "data": {
+                "links": [
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  },
+                  {
+                    "kind": "Article",
+                    "text": "Link text naming the story",
+                    "url": "https://www.vpm.org/"
+                  }
+                ]
+              }
             },
             {
               "type": "ad",

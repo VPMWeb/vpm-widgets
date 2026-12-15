@@ -40,6 +40,7 @@ Open before build-out:
 | `sections/08-also-this-year.html` | Quieter list of the chapter's smaller stories (template) |
 | `sections/09-beats.html` | News: pick a beat, see that reporter's photo and quote (tabs; all panels show without JS) |
 | `sections/10-film-feature.html` | Arts & Culture: trailer embed and a sideways photo strip with previous/next buttons |
+| `sections/11-read-more.html` | Read more links, last block of each pillar in either layout (template) |
 | `demo/` | Full-page demo, never pasted. See below. |
 
 ## Demo: preview the whole page before building it in WordPress

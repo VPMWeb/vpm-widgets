@@ -176,25 +176,56 @@
 
 <script>
 (function () {
-  // Public endpoint on the chartbeat-weekly Worker — see apiMostPopular() in
-  // that repo's src/index.js. Calls Chartbeat's synchronous toppages API
-  // server-side so the API key never reaches the browser.
+  // Public endpoint on the chartbeat-weekly Worker, see apiMostPopular() in
+  // that repo's src/index.js. With ?category= it returns that category's top
+  // stories from GA4, topped up from Chartbeat's live site-wide list; without
+  // one (or for a category the Worker doesn't list) it's the site-wide list.
+  // API keys stay in the Worker.
   var ENDPOINT = 'https://chartbeat-weekly.vpm-e01.workers.dev/api/most-popular';
-  var CACHE_KEY = 'vpm-mpt-cache';
-  // Matches the Worker's own 5-min in-isolate cache — no benefit to caching
-  // longer client-side since the server won't return fresher data anyway.
+  var CACHE_PREFIX = 'vpm-mpt-cache:';
+  // The Worker caches 5 min (site-wide) / 15 min (category); 5 min here
+  // keeps the client from ever holding a list much older than the server's.
   var CACHE_MS = 5 * 60 * 1000;
+  var SHOW = 5;
 
   var root = document.currentScript.previousElementSibling;
   if (!root || !root.classList.contains('vpm-mpt')) return;
   var listEl = root.querySelector('[data-vpm-mpt-list]');
+  var eyebrowEl = root.querySelector('.vpm-mpt__eyebrow');
 
-  function render(stories) {
-    if (!stories || !stories.length) {
+  // The theme's JSON data layer carries the post's primary category
+  // ("VPM News", "Virginia Elections", ...). Missing on the homepage and
+  // other non-post pages, which then get the site-wide list.
+  function pageCategory() {
+    try {
+      var el = document.getElementById('bsm-data-layer');
+      var data = el ? JSON.parse(el.textContent) : null;
+      return data && typeof data.category === 'string' ? data.category.trim() : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function samePage(url) {
+    try {
+      return new URL(url, location.href).pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, '');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function render(data) {
+    var stories = (data && data.stories ? data.stories : []).filter(function (s) {
+      return !samePage(s.url);
+    });
+    // Category heading only when GA4 actually supplied the list.
+    var fromCategory = data && data.category && /^ga4/.test(data.source || '');
+    eyebrowEl.textContent = fromCategory ? 'Most Popular in ' + data.category : 'Most Popular Today';
+    if (!stories.length) {
       listEl.innerHTML = '<li class="vpm-mpt__status">No trending stories right now.</li>';
       return;
     }
-    listEl.innerHTML = stories.slice(0, 5).map(function (story, i) {
+    listEl.innerHTML = stories.slice(0, SHOW).map(function (story, i) {
       var rank = i + 1;
       var url = String(story.url || '#');
       var title = String(story.title || '');
@@ -208,21 +239,24 @@
     }).join('');
   }
 
+  var category = pageCategory();
+  var cacheKey = CACHE_PREFIX + category;
+
   function fromCache() {
     try {
-      var raw = sessionStorage.getItem(CACHE_KEY);
+      var raw = sessionStorage.getItem(cacheKey);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (Date.now() - parsed.ts > CACHE_MS) return null;
-      return parsed.stories;
+      return parsed.data;
     } catch (e) {
       return null;
     }
   }
 
-  function toCache(stories) {
+  function toCache(data) {
     try {
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), stories: stories }));
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data }));
     } catch (e) { /* storage unavailable, skip caching */ }
   }
 
@@ -232,15 +266,14 @@
     return;
   }
 
-  fetch(ENDPOINT)
+  fetch(ENDPOINT + (category ? '?category=' + encodeURIComponent(category) : ''))
     .then(function (res) {
       if (!res.ok) throw new Error('bad response');
       return res.json();
     })
     .then(function (data) {
-      var stories = data && data.stories ? data.stories : [];
-      toCache(stories);
-      render(stories);
+      toCache(data);
+      render(data);
     })
     .catch(function () {
       listEl.innerHTML = '<li class="vpm-mpt__status">Unable to load trending stories.</li>';

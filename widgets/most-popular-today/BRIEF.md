@@ -44,6 +44,19 @@ Also placed in the **homepage hero sidebar** (Shared Module slot). There it has 
 theme's hero presets (election navy, breaking red, pledge gold). Same content and behavior; only
 colors change. Colors are mirrored from the theme, see README.
 
+## Scope addendum v2 (2026-12-15): category lists from GA4
+Supersedes the v1 "no topic-matching" exclusion. On a page with a known category, the widget
+shows that category's most popular stories; everywhere else it stays the site-wide list.
+
+- **Category source:** the page's own dataLayer `category` (the post's primary category, e.g.
+  "VPM News", "Virginia Elections"). No editor action per page.
+- **Ranking:** GA4 page views for that category over yesterday + today, via the Worker. GA4
+  standard reports lag a few hours, so this is "popular lately", not live.
+- **Fallback:** Chartbeat's live site-wide list fills any slots GA4 can't, and is the whole
+  list if GA4 fails or the category isn't on the Worker's allowlist.
+- **Current story** is left out of its own list.
+- Still out of scope: per-visitor personalization, editorial pinning, thumbnails.
+
 ## Open questions
 - **Can the Chartbeat API key be safely exposed client-side**, or does it need a proxy
   (e.g. a small Cloudflare Worker, similar to how `chartbeat-weekly` already calls the

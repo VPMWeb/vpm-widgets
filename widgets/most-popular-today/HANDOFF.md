@@ -77,3 +77,25 @@
       theme's red are copied from wpp-base `homepage-extras.css`. Mark's call:
       recorded as a theme-owned exception in README, not added to tokens.css.
 - [ ] Not yet pasted into wp-admin → Widgets sidebar area
+
+## v2: category lists from GA4 (2026-12-15)
+
+- [x] Worker (`chartbeat-weekly`, branch `most-popular-today-category`): `src/ga4.js` +
+      `?category=` on `/api/most-popular`. Reuses the `GSC_SA_KEY` service account, which
+      already has GA4 access. Category lists cache 15 min per colo, site-wide stays 5 min.
+      `MP_CATEGORIES` allowlist in `wrangler.jsonc`; unknown categories get the site-wide list.
+      Diagnostic headers: `x-mp-cache: hit|miss`, `x-mp-fallback: ga4-<status|timeout>`.
+- [x] Widget reads the page category from `#bsm-data-layer`, sends it, drops the current
+      story, and heads the list "Most Popular in <category>" when GA4 supplied it.
+- [x] Tested on a non-live Worker version (preview URL), and by injecting the widget into the
+      live Elections article in the browser: Elections list, current story excluded.
+      Homepage data layer has no category (site-wide list); `/news/` landing is "VPM News".
+- [ ] **Not deployed.** Worker needs `wrangler deploy` (or `versions deploy`) before the widget
+      paste, or `?category=` is ignored and the widget shows the site-wide list (still works).
+- [ ] Re-paste into staging and wp-admin; run `/vpm-ship most-popular-today`.
+- [ ] Early in testing a few category calls fell back to Chartbeat for no visible reason; not
+      reproduced in 40+ later calls. If it recurs, `x-mp-fallback` says why.
+- [ ] Pre-existing, not changed: the **site-wide** Chartbeat allowlist (`VPM_PATH` in
+      `chartbeat.js`) only takes `/news/` and `/announcements/`, so `/elections/` stories never
+      reach the homepage list. Category lists aren't affected.
+- Education currently returns no GA4 rows (very low traffic), so it shows the site-wide list.

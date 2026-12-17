@@ -7,7 +7,7 @@ Create a widget in this repo following its conventions (read `CLAUDE.md` in the 
 
 **First, confirm it's actually a widget.** A widget is used on more than one page; a page build is used on exactly one. If this will only ever appear on one URL, it's a page build: use `/new-page` (it goes under `pages/`). The test is reuse, not size.
 
-**This command is the single owner of widget naming, folder creation, and index registration.** Nothing else should re-derive that logic — `/save-component` is an alias that lands here.
+**This command is the single owner of widget naming, folder creation, and index registration.** Nothing else should re-derive that logic.
 
 The Widget Lab (this repo) is the only home for VPM components. The old `vpm-component-library` is deprecated and archived — never save there.
 

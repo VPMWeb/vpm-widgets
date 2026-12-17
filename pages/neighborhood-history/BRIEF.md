@@ -26,7 +26,7 @@ the Weekly Update for events in the new space.
 - Intro copy refreshed so it no longer reads as dated ("This summer…", "coming weeks and
   months") and works as the page's closing beat
 - Consistent section spacing and aligned edges across the page
-- `/ship-page` passes
+- `/vpm-ship` passes
 
 ## Out of scope (v1)
 - New archival research — the existing four archival images and captions only; the one new

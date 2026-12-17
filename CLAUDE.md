@@ -92,7 +92,7 @@ see `CONTRIBUTING.md`.
 ## Workflow
 1. Write a brief first (`/brief`) — done criteria, out-of-scope, deploy target
 2. Scaffold with `/new-widget`, then build in a Claude Code conversation
-3. When satisfied, add it under `/widgets/[name]/` following the structure above (`/new-widget --from file.html` does this; `/save-component` is an alias)
+3. When satisfied, add it under `/widgets/[name]/` following the structure above (`/new-widget --from file.html` does this)
 4. Write a one-paragraph `README.md` describing purpose, source, and usage
 5. **Pre-ship check** (`/vpm-ship`) — required before pasting into any CMS, see `SHIP-CHECKLIST.md`
 6. Add a row to `INDEX.md`, then open a PR — this repo is shared and public, don't push to `main`

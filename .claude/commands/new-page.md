@@ -82,6 +82,6 @@ git add pages/SLUG INDEX.md index.html && git commit -m "Scaffold SLUG page"
 
 Report:
 > Scaffolded `pages/SLUG/` (SHAPE). Namespace: `PREFIX`.
-> Build away — then run `/ship-page SLUG` before pasting into the CMS.
+> Build away — then run `/vpm-ship SLUG` before pasting into the CMS.
 
 Don't push unless the user asks. This repo is public: before committing, check what you're adding against the public-repo rules in `CLAUDE.md`.

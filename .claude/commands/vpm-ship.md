@@ -7,7 +7,7 @@ Verify a build is ready to paste into a real CMS. **This is the only pre-CMS gat
 
 **Arguments:** $ARGUMENTS
 
-`/ship-widget` and `/ship-page` are aliases: they run this command and fail if the slug is the other kind.
+`/ship-widget` is an alias: it runs this command and fails if the slug is a page build.
 
 Renamed from `/ship` on 2026-12-03: Claude Code's built-in `ship-local` skill now owns `/ship` (commit, open a PR, review, watch it). Typing bare `/ship` runs that flow, not this checklist.
 

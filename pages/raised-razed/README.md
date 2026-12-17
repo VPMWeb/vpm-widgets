@@ -113,7 +113,7 @@ stale/broken migration source (Kinsta), not real defects on the canonical live p
   this page's styles, but that's expected and explicitly called out in `CLAUDE.md` as the wrong
   check: `!important` beats any selector specificity by definition, the live theme itself declares
   none on bare elements, and no page in this repo is written to survive a hypothetical one. Don't
-  re-flag this as a scoping failure on a future ship-page run.
+  re-flag this as a scoping failure on a future /vpm-ship run.
 
 ## Uses widget
 

@@ -31,7 +31,7 @@ those links until the paste steps below are done. See `BRIEF.md`.
 Technical items — these can't be judged by looking at the page, so they're settled first:
 
 - [ ] `grep -n TODO html.html` returns nothing
-- [ ] `/ship-page neighborhood-history` passes
+- [ ] `/vpm-ship neighborhood-history` passes
 
 ## 👀 Before publishing — review on the WordPress draft
 

@@ -1,7 +1,7 @@
 # Pre-Ship Checklist
 
-**This is the one canonical checklist** — `/vpm-ship` enforces it (`/ship-widget` and `/ship-page` are
-aliases for the same command). Don't restate it elsewhere; link here instead.
+**This is the one canonical checklist** — `/vpm-ship` enforces it (`/ship-widget` is an
+alias for the same command). Don't restate it elsewhere; link here instead.
 
 `/vpm-ship <slug>` looks the slug up (`widgets/` or `pages/`), runs **Core** for everything, then
 **Widget** or **Page** depending on what it is. The two extra lists are separate on purpose: the

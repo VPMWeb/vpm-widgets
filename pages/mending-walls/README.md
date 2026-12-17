@@ -66,7 +66,7 @@ entries point to a URL slug that doesn't match their visible link text:
 These mismatches are present on both Kinsta and the live page — confirmed pre-existing on the
 original Brightspot-era page, not something the WordPress migration introduced. Per Mark's
 direction, reproduced exactly as they appear live rather than guessed at. If the correct
-label/URL pairing is known, fix it here and the fix carries through to the next `/ship-page` pass.
+label/URL pairing is known, fix it here and the fix carries through to the next `/vpm-ship` pass.
 
 ## Provenance table
 
@@ -99,7 +99,7 @@ shipping and adjust if it's off.
 ## Known issues — scoping
 
 **Adversarial `!important` host CSS can still override this page's scoped rules.** The
-`/ship-page` scoping test injects `a { color: red !important }`, `h2 { font-size: 48px
+`/vpm-ship` scoping test injects `a { color: red !important }`, `h2 { font-size: 48px
 !important }`, `img { max-width: none !important }`, `p { font-size: 24px !important }` and
 confirms the page is unmoved. On this build, all four overrides won — none of this page's
 selectors carry `!important`, so a real host page with bare-element `!important` rules would

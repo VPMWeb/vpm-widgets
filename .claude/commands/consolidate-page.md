@@ -16,9 +16,9 @@ in this repo.
 |---|---|
 | Live page built from many stacked sections, want one paste | **this one** |
 | New page from scratch | `/new-page` |
-| Finished build, checking before CMS | `/ship-page` |
+| Finished build, checking before CMS | `/vpm-ship` |
 
-This command **ends by handing off to `/ship-page`**. It does not duplicate that checklist — don't
+This command **ends by handing off to `/vpm-ship`**. It does not duplicate that checklist — don't
 inline the checks here, and don't declare the page shippable yourself.
 
 Read `CLAUDE.md` in the repo root first, then `HOST-THEME.md`, which carries the measured
@@ -122,5 +122,5 @@ A consolidation almost always surfaces problems that are live right now. Sort th
   mapping every source section to where it landed, what changed and why, and the blocking items.
 - Add the row to `INDEX.md`.
 - Check what you're committing against the public-repo rules in `CLAUDE.md`.
-- Then tell the user to run `/ship-page <slug>`. Don't run it silently as part of this command — it
+- Then tell the user to run `/vpm-ship <slug>`. Don't run it silently as part of this command — it
   is a separate gate and should read as one.

@@ -93,6 +93,18 @@
   font-size: 18px; line-height: 1.65; color: var(--fg-on-dark-muted);
   max-width: 640px; margin-top: var(--space-5);
 }
+/* Optional media beside the headline: the print cover composite for now, the video later.
+   Delete .vpm-imp26-hero__media and the hero goes back to text only. */
+.vpm-imp26 .vpm-imp26-hero__media { margin-top: var(--space-6); }
+.vpm-imp26 .vpm-imp26-hero__img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+@media (min-width: 900px) {
+  .vpm-imp26 .vpm-imp26-hero__inner:has(.vpm-imp26-hero__media) {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-7); align-items: center;
+  }
+  .vpm-imp26 .vpm-imp26-hero__media { margin-top: 0; }
+  .vpm-imp26 .vpm-imp26-hero__img { max-height: 460px; }
+}
 
 /* ---- Jump-links nav ---- */
 .vpm-imp26 .vpm-imp26-nav-spacer { height: 0; }
@@ -229,6 +241,8 @@
   clip-path: polygon(10% 0, 14% 0, 0 50%, 14% 100%, 10% 100%, -4% 50%);
   transform: translateX(-3%);
 }
+/* Cut-out composites (transparent PNG): show the whole image on a light panel, no crop. */
+.vpm-imp26 .vpm-imp26-opener__img--cutout { object-fit: contain; object-position: center bottom; background: var(--vpm-white); }
 .vpm-imp26 .vpm-imp26-opener::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--imp26-pillar);
 }
@@ -422,11 +436,17 @@
 
 <div class="vpm-imp26">
   <header class="vpm-imp26-hero">
-    <div class="vpm-imp26-wrap">
-      <p class="vpm-imp26-eyebrow vpm-imp26-hero__eyebrow">2026 Impact Report</p>
-      <h1 class="vpm-imp26-hero__title">[Hero headline]</h1>
-      <p class="vpm-imp26-hero__tagline">[Report theme line]</p>
-      <p class="vpm-imp26-hero__dek">[One- or two-sentence intro from the final copy.]</p>
+    <div class="vpm-imp26-wrap vpm-imp26-hero__inner">
+      <div class="vpm-imp26-hero__text">
+        <p class="vpm-imp26-eyebrow vpm-imp26-hero__eyebrow">2026 Impact Report</p>
+        <h1 class="vpm-imp26-hero__title">[Hero headline]</h1>
+        <p class="vpm-imp26-hero__tagline">[Report theme line]</p>
+        <p class="vpm-imp26-hero__dek">[One- or two-sentence intro from the final copy.]</p>
+      </div>
+      <!-- Temporary: the print cover composite (transparent PNG) until the video is ready. -->
+      <div class="vpm-imp26-hero__media">
+        <img class="vpm-imp26-hero__img" src="[photo-url]" alt="[Describe the image]">
+      </div>
     </div>
   </header>
 

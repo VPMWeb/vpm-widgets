@@ -122,6 +122,18 @@
     return sec;
   }
 
+  /* A stand-in for a CMS image block: one photo in the content column. */
+  function figureBlock(b) {
+    var sec = richText({ bg: b.bg || "gray", html: "" });
+    var fig = h("figure", "demo-figure");
+    var img = h("img", "demo-figure__img");
+    fig.appendChild(img);
+    if (b.caption) fig.appendChild(h("figcaption", null, b.caption));
+    sec.firstChild.appendChild(fig);
+    photo(img, b.image, "section photo", b.alt);
+    return sec;
+  }
+
   function quotes(b) {
     var wrap = h("div", "demo-quotes");
     (b.items || []).forEach(function (it) {
@@ -204,6 +216,11 @@
       setText(root, ".vpm-imp26-hero__title", d.title);
       setText(root, ".vpm-imp26-hero__tagline", d.tagline);
       setText(root, ".vpm-imp26-hero__dek", d.dek);
+      var heroImg = root.querySelector(".vpm-imp26-hero__img");
+      if (heroImg) {
+        if (d.image) { heroImg.loading = "eager"; photo(heroImg, d.image, "hero (video to come)", d.alt); }
+        else heroImg.closest(".vpm-imp26-hero__media").remove();
+      }
     },
     "02-impact-timeline.html": function (root, d) {
       setText(root, ".vpm-imp26-section__dek", d.intro);
@@ -251,6 +268,7 @@
       setText(root, ".vpm-imp26-opener__dek", d.dek);
       var img = root.querySelector(".vpm-imp26-opener__img");
       img.loading = "eager";
+      if (d.fit === "cutout") img.classList.add("vpm-imp26-opener__img--cutout");
       photo(img, d.image, "chapter opener", d.alt);
     },
     "06-lead-story.html": function (root, d) {
@@ -390,7 +408,7 @@
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
       main.appendChild(block.aside ? withAside(sec, block.aside) : sec);
     }
-    var builders = { richtext: richText, cards: cards, letters: letters, quotes: quotes, ad: adRow };
+    var builders = { richtext: richText, cards: cards, letters: letters, quotes: quotes, ad: adRow, figure: figureBlock };
 
     if (content.hero) addCode({ file: "01-hero-nav.html", fullWidth: true, data: content.hero });
     (content.sections || []).forEach(function (s) {

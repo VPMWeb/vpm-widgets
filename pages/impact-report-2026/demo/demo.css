@@ -87,3 +87,8 @@ body.demo-review .demo-photo-missing__file { display: none; }
   .demo-review-banner__inner { padding: 12px 16px; font-size: 15px; line-height: 1.4; }
   .demo-review-banner__title { font-size: 17px; }
   }
+
+/* Stand-in CMS image block (figure builder) */
+.demo-figure { margin: 0; }
+.demo-figure__img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.demo-figure__img.demo-photo-missing { aspect-ratio: 16 / 9; }

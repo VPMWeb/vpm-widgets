@@ -65,24 +65,26 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 
 | Token | Value | Usage |
 |---|---|---|
-| `--fs-h1` | `clamp(28px, 3.2vw, 44px)` | Page headlines (display 700, uppercase) |
+| `--fs-display-xl` / `--fs-display-lg` | `clamp(40px, 5.5vw, 72px)` / `clamp(32px, 4vw, 56px)` | Display moments (`.vpm-display-xl`, `.vpm-display-lg`): display face 700, uppercase |
+| `--fs-h1` | `clamp(28px, 3.2vw, 44px)` | Page headlines: Public Sans 800, sentence case |
 | `--fs-body` | `16px` | Body copy (Public Sans 400) |
-| `--fs-sm` | `14px` | Supporting text, card descriptions |
+| `--fs-body-sm` | `14px` | Supporting text, card descriptions |
 | `--fs-eyebrow` | `13px` | Eyebrow labels (Public Sans 700, uppercase, tracked) |
-| `--fs-xs` | `12px` | Captions, metadata, fine print |
+| `--fs-caption` | `12px` | Captions, metadata, fine print |
 | `--tracking-eyebrow` | `0.12em` | Letter-spacing for eyebrow labels |
 
 ### Type Hierarchy
 
 | Level | Font | Size | Weight | Treatment |
 |---|---|---|---|---|
-| Display / H1 | IBM Plex Sans Condensed | `--fs-h1` | 700 | Uppercase |
+| Display | IBM Plex Sans Condensed | `--fs-display-*` | 700 | Uppercase (`.vpm-display-xl`, `.vpm-display-lg`) |
+| H1 | Public Sans | `--fs-h1` | 800 | Sentence case, `letter-spacing: -0.01em` |
 | Section Title | IBM Plex Sans Condensed | 20px | 700 | Uppercase, `letter-spacing: 0.06em` |
 | Card Title | IBM Plex Sans Condensed | 17px | 700 | Uppercase, `letter-spacing: 0.04em` |
-| Body | Public Sans | 16px | 400 | `line-height: 1.45` |
+| Body | Public Sans | 16px | 400 | `line-height: 1.65` (`--lh-loose`) for paragraphs |
 | Small / Desc | Public Sans | 14px | 400 | `color: --vpm-gray-600` |
 | Eyebrow | Public Sans | 13px | 700 | Uppercase, `letter-spacing: 0.12em`, yellow on dark |
-| Caption / XS | Public Sans | 12px | 400 | `color: --vpm-gray-500` |
+| Caption | Public Sans | 12px | 400 | `color: --fg-muted` (gray 600) |
 | Button Label | Public Sans | 10px | 700 | Uppercase, `letter-spacing: 0.08em` |
 
 ---
@@ -101,7 +103,7 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 
 ## Accent Bar
 
-A 5px horizontal stripe placed at the very top of pages and components. Light Blue → Yellow → Red in equal thirds.
+A 5px horizontal stripe placed at the very top of pages and components. Light Blue → Yellow → Red at 30% / 40% / 30% (the `--accent-bar` gradient).
 
 ```css
 .accent-bar {
@@ -151,7 +153,7 @@ Never scale to taller heights — it reads as decoration, not a banner.
 |---|---|---|
 | `--radius-md` | `4px` | Cards, buttons, code blocks |
 | `--shadow-sm` | `0 2px 6px rgba(16,24,32,0.08)` | Default card state |
-| `--shadow-md` | `0 8px 24px rgba(16,24,32,0.12)` | Hover / elevated state |
+| `--shadow-md` | `0 8px 24px rgba(16,24,32,0.10)` | Hover / elevated state |
 | `--dur-fast` | `120ms` | Color, opacity transitions |
 | `--dur-base` | `200ms` | Position, transform transitions |
 
@@ -204,8 +206,8 @@ Paste into the `<style>` block of any new widget:
 
   --fs-h1:      clamp(28px, 3.2vw, 44px);
   --fs-body:    16px;
-  --fs-sm:      14px;
-  --fs-xs:      12px;
+  --fs-body-sm: 14px;
+  --fs-caption: 12px;
   --fs-eyebrow: 13px;
   --tracking-eyebrow: 0.12em;
 
@@ -216,7 +218,7 @@ Paste into the `<style>` block of any new widget:
 
   --radius-md: 4px;
   --shadow-sm: 0 2px 6px rgba(16,24,32,0.08);
-  --shadow-md: 0 8px 24px rgba(16,24,32,0.12);
+  --shadow-md: 0 8px 24px rgba(16,24,32,0.10);
   --dur-fast: 120ms;
   --dur-base: 200ms;
 

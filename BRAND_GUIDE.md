@@ -103,11 +103,11 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 
 ## Accent Bar
 
-A 5px horizontal stripe placed at the very top of pages and components. Light Blue → Yellow → Red at 30% / 40% / 30% (the `--accent-bar` gradient).
+A 4px horizontal stripe placed at the very top of pages and components. Light Blue → Yellow → Red at 30% / 40% / 30% (the `--accent-bar` gradient).
 
 ```css
 .accent-bar {
-  height: 5px;
+  height: 4px;
   background: var(--accent-bar);
 }
 

@@ -42,7 +42,7 @@ These are composition rules, not values — they can't be read out of the CSS:
 - **CTA buttons** — UPPERCASE, bold, sharp corners (`--radius-md`; VPM is sharp, not rounded)
 - **Hover** — `translateY(-2px)` maximum lift, plus `--shadow-md`
 - **Transitions** — `--dur-fast` for color, `--dur-base` for position and opacity
-- **Accent bar** — 3 stripes (blue / yellow / red) via `--accent-bar`, 4px tall, full width
+- **Accent bar** — 3 stripes (blue / yellow / red) via `--accent-bar`, `--accent-bar-height` (4px) tall, full width
 - **Pillar accents** — news = red, arts = yellow, education = light blue
 
 ## What to avoid

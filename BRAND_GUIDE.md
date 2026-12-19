@@ -107,10 +107,11 @@ A 4px horizontal stripe placed at the very top of pages and components. Light Bl
 
 ```css
 .accent-bar {
-  height: 4px;
+  height: var(--accent-bar-height);
   background: var(--accent-bar);
 }
 
+--accent-bar-height: 4px;
 --accent-bar: linear-gradient(90deg,
   var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
   var(--vpm-yellow)     30%,  var(--vpm-yellow)     70%,
@@ -226,6 +227,7 @@ Paste into the `<style>` block of any new widget:
     var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
     var(--vpm-yellow)     30%,  var(--vpm-yellow)     70%,
     var(--vpm-red)        70%,  var(--vpm-red)        100%);
+  --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
 }

@@ -57,6 +57,7 @@
     var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
     var(--vpm-yellow)     30%,  var(--vpm-yellow)     70%,
     var(--vpm-red)        70%,  var(--vpm-red)        100%);
+  --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
 }
@@ -73,7 +74,7 @@ body {
 }
 
 /* ── Accent bar ── */
-.accent-bar { height: 4px; background: var(--accent-bar); }
+.accent-bar { height: var(--accent-bar-height); background: var(--accent-bar); }
 
 /* ── Header ── */
 .wl-header {
@@ -793,11 +794,12 @@ body {
       <p style="font-size:var(--fs-body-sm);color:var(--vpm-gray-600);margin-bottom:var(--space-4);">A 4px horizontal stripe placed at the very top of pages and components. Runs left-to-right: Light Blue → Yellow → Red at 30% / 40% / 30%. Never scale to taller heights — it reads as decoration, not a banner.</p>
       <pre class="bg-code">/* Accent bar — top of every page/component */
 .accent-bar {
-  height: 5px;
+  height: var(--accent-bar-height);
   background: var(--accent-bar);
 }
 
-/* Token definition */
+/* Token definitions */
+--accent-bar-height: 4px;
 --accent-bar: linear-gradient(90deg,
   var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
   var(--vpm-yellow)     30%,  var(--vpm-yellow)     70%,
@@ -1048,6 +1050,7 @@ body {
     var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
     var(--vpm-yellow)     30%,  var(--vpm-yellow)     70%,
     var(--vpm-red)        70%,  var(--vpm-red)        100%);
+  --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
 }</pre>

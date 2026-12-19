@@ -158,6 +158,9 @@
       var(--vpm-yellow)     70%,
       var(--vpm-red)        70%,
       var(--vpm-red)        100%);
+  /* Height settled at 4px per Mark, 2026-12-19: guide said 5px, the vpm-design
+     skill 4px, builds used 4–6px. Thin on purpose: decoration, not a banner. */
+  --accent-bar-height: 4px;
 }
 
 /* ============================================

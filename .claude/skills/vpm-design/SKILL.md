@@ -38,11 +38,11 @@ material rendered for humans — use it for visual review, not as a source to pa
 
 These are composition rules, not values — they can't be read out of the CSS:
 
-- **Eyebrows** — UPPERCASE, yellow, `0.12em` tracking, weight 700
-- **CTA buttons** — UPPERCASE, bold, sharp corners (`--radius-md`; VPM is sharp, not rounded)
+- **Eyebrows** — UPPERCASE, `0.12em` tracking, weight 700; dark blue by default, yellow only on dark backgrounds (`.vpm-eyebrow--on-dark`)
+- **CTA buttons** — UPPERCASE, bold, sharp corners (`--radius-md`; VPM is sharp, not rounded), `--fs-button` label, at least `--target-min` tall. One `--action-primary-*` button per section; the rest use `--action-secondary-*`
 - **Hover** — `translateY(-2px)` maximum lift, plus `--shadow-md`
 - **Transitions** — `--dur-fast` for color, `--dur-base` for position and opacity
-- **Accent bar** — 3 stripes (blue / yellow / red) via `--accent-bar`, 4px tall, full width
+- **Accent bar** — 3 stripes (blue / yellow / red) via `--accent-bar`, `--accent-bar-height` (4px) tall, full width
 - **Pillar accents** — news = red, arts = yellow, education = light blue
 
 ## What to avoid

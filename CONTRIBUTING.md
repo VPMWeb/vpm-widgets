@@ -40,6 +40,7 @@ find-and-replace, not an archaeology project.
    full pre-ship checklist in `SHIP-CHECKLIST.md`.
 7. Add a row to `INDEX.md` and to the table in `README.md`.
 8. Open a PR. Pages preview: `https://vpmweb.github.io/vpm-widgets/widgets/[slug]/`
+   CI runs `ship-lint` on the builds you changed and fails on problems the PR adds. It doesn't replace `/vpm-ship`.
 
 ## Changing a token or the brand guide
 

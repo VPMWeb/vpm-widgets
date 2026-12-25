@@ -1,6 +1,10 @@
 /* ============================================
    VPM Design System — Colors & Type
    Living tokens for the VPM brand
+
+   UX-laws revision adopted per Mark, 2026-12-25 (draft dated 2026-12-19).
+   Every change it made is tagged "UX:" with the law or rule behind it.
+   Brand colors and type families were not changed.
    Source of truth: https://claude.ai/design/p/548f9e49-14a7-437d-9bef-9c5aa193f4f8
    ============================================ */
 
@@ -60,18 +64,41 @@
 
   --fg-default:    var(--vpm-black);
   --fg-muted:      var(--vpm-gray-600);
-  --fg-subtle:     var(--vpm-gray-500);
+  /* UX: gray-500 is 3.75:1 on white, below AA for text. Subtle text was the
+     only text token that failed. Keep gray-500 for icons/borders (≥3:1). */
+  --fg-subtle:     var(--vpm-gray-600);
   --fg-inverse:    var(--vpm-white);
   --fg-on-dark:    var(--vpm-white);
   --fg-on-dark-muted: #B9C8D8;
   --fg-link:       var(--vpm-blue-700);
   --fg-link-hover: var(--vpm-blue-900);
-  --fg-accent:     var(--vpm-yellow);
-  --fg-alert:      var(--vpm-red);
+  --fg-accent:     var(--vpm-yellow);     /* on dark only: 1.34:1 on white */
+  /* UX (Von Restorff): red meant both "News" and "alert", so neither stood out.
+     Alert text moves to red-700 (6.45:1); core red (4.22:1 on white) fails AA
+     for small text and stays a fill/stripe color. */
+  --fg-alert:      var(--vpm-red-700);
 
   --border-default: var(--vpm-gray-200);
   --border-strong:  var(--vpm-gray-300);
   --border-on-dark: rgba(255,255,255,0.18);
+  /* UX: borders that identify a control (input, checkbox, toggle) need 3:1.
+     gray-200/300 are 1.24 and 1.50, fine for dividers, not for controls. */
+  --border-control: var(--vpm-gray-500);
+
+  /* ---- Actions (UX: Von Restorff + Hick's Law) ----
+     One primary action per section. Having exactly one "primary" token pair is
+     what makes the rule checkable: two primary-styled buttons in a section is a
+     fail. Secondary actions are visibly quieter, not a second loud color. */
+  --action-primary-bg:        var(--vpm-dark-blue);
+  --action-primary-bg-hover:  var(--vpm-blue-900);
+  --action-primary-fg:        var(--vpm-white);
+  --action-primary-on-dark-bg: var(--vpm-yellow);   /* 8.91:1 on dark blue */
+  --action-primary-on-dark-fg: var(--vpm-black);    /* 13.3:1 on yellow   */
+  --action-secondary-bg:      transparent;
+  --action-secondary-fg:      var(--vpm-dark-blue);
+  --action-secondary-border:  var(--vpm-dark-blue);
+  --action-disabled-fg:       var(--vpm-gray-600);  /* still readable: 6.0:1 */
+  --action-disabled-bg:       var(--vpm-gray-100);
 
   /* ---- Pillar accents (News / Arts & Culture / Education) ---- */
   --pillar-news:      var(--vpm-red);       /* urgency, breaking */
@@ -101,6 +128,11 @@
   --fs-body-sm:     14px;
   --fs-caption:     12px;
   --fs-eyebrow:     13px;
+  /* UX (Fitts + legibility): button labels were 10px in BRAND_GUIDE.md, and
+     10–11px appears ~460 times across widgets/ and pages/. Floor is 12px for
+     any text, 14px for anything you click. */
+  --fs-button:      14px;
+  --fs-min:         12px;
 
   --lh-tight:   1.05;
   --lh-snug:    1.2;
@@ -123,6 +155,20 @@
   --space-9:  96px;
   --space-10: 128px;
 
+  /* ---- Grouping (UX: Law of Proximity, Common Region) ----
+     Related items sit closer than unrelated ones, by a clear margin. Rule: the
+     gap between groups is at least 2x the gap inside a group. Name the intent
+     so a build picks "inside" or "between", not a raw step. */
+  --space-inside:   var(--space-2);  /* 8px: label↔field, title↔dek, list items  */
+  --space-between:  var(--space-6);  /* 32px: card↔card, group↔group             */
+  --space-section:  var(--space-8);  /* 64px: section↔section                    */
+
+  /* ---- Targets (UX: Fitts's Law, WCAG 2.5.5) ----
+     Already a ship-checklist item at 320px; as a token it's built in, not
+     remembered. Apply as min-height/min-width on the hit area, not the label. */
+  --target-min:     44px;
+  --target-gap:     8px;   /* between adjacent targets, so a near miss doesn't hit the neighbor */
+
   /* ---- Radii — VPM is sharp: 0–4px max, 8px exception ---- */
   --radius-none: 0;
   --radius-sm:   2px;
@@ -135,7 +181,10 @@
   --shadow-sm: 0 2px 6px rgba(16, 24, 32, 0.08);
   --shadow-md: 0 8px 24px rgba(16, 24, 32, 0.10);
   --shadow-lg: 0 18px 48px rgba(16, 24, 32, 0.14);
-  --shadow-focus: 0 0 0 3px rgba(108, 172, 228, 0.55);
+  /* UX: the old ring (light blue at 55%) is under 2.43:1 on white, so it failed
+     the checklist's own 3:1 focus rule. Two rings: white inner + blue-500 outer
+     works on white (5.72:1) and on dark blue (white ring 11.98:1). */
+  --shadow-focus: 0 0 0 2px var(--vpm-white), 0 0 0 4px var(--vpm-blue-500);
 
   /* ---- Motion ---- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -144,11 +193,18 @@
   --dur-fast:   120ms;
   --dur-base:   200ms;
   --dur-slow:   320ms;
+  /* UX (Doherty Threshold): the existing durations already sit under 400ms, so
+     they stay. These name the limits so new motion doesn't creep past them. */
+  --dur-feedback-max: 400ms;  /* any response to a click/tap must start by now */
+  --dur-loading-delay: 400ms; /* show a spinner/skeleton only if work runs longer */
 
   /* ---- Layout ---- */
   --container-max:  1200px;
   --container-wide: 1440px;
   --gutter:         24px;
+  /* UX (Miller's Law / readability): 45–75 characters per line. 680px is about
+     70 characters of Public Sans at 16px. px, not ch, per the CMS rem/ch rule. */
+  --measure:        680px;
 
   /* ---- Accent bar (blue / yellow / red 3-stripe) ---- */
   --accent-bar: linear-gradient(90deg,
@@ -246,11 +302,14 @@ p, .vpm-body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
-  color: var(--vpm-yellow);
+  /* UX: default flipped. Yellow is 1.34:1 on white, so the default eyebrow was
+     invisible on light backgrounds. Dark is the safe default; yellow is opt-in. */
+  color: var(--vpm-dark-blue);
 }
 
-.vpm-eyebrow--dark { color: var(--vpm-dark-blue); }
-.vpm-eyebrow--red  { color: var(--vpm-red); }
+.vpm-eyebrow--on-dark { color: var(--vpm-yellow); }
+.vpm-eyebrow--dark { color: var(--vpm-dark-blue); } /* kept for existing markup */
+.vpm-eyebrow--red  { color: var(--vpm-red-700); } /* UX: 6.45:1, core red fails at 13px */
 
 a, .vpm-link {
   color: var(--fg-link);

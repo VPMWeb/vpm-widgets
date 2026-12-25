@@ -70,6 +70,8 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 | `--fs-body` | `16px` | Body copy (Public Sans 400) |
 | `--fs-body-sm` | `14px` | Supporting text, card descriptions |
 | `--fs-eyebrow` | `13px` | Eyebrow labels (Public Sans 700, uppercase, tracked) |
+| `--fs-button` | `14px` | Button and other clickable labels (Fitts's Law, legibility) |
+| `--fs-min` | `12px` | Floor for any text. Nothing smaller |
 | `--fs-caption` | `12px` | Captions, metadata, fine print |
 | `--tracking-eyebrow` | `0.12em` | Letter-spacing for eyebrow labels |
 
@@ -83,9 +85,9 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 | Card Title | IBM Plex Sans Condensed | 17px | 700 | Uppercase, `letter-spacing: 0.04em` |
 | Body | Public Sans | 16px | 400 | `line-height: 1.65` (`--lh-loose`) for paragraphs |
 | Small / Desc | Public Sans | 14px | 400 | `color: --vpm-gray-600` |
-| Eyebrow | Public Sans | 13px | 700 | Uppercase, `letter-spacing: 0.12em`, yellow on dark |
+| Eyebrow | Public Sans | 13px | 700 | Uppercase, `letter-spacing: 0.12em`. Dark blue by default; yellow only on dark (`.vpm-eyebrow--on-dark`): yellow is 1.34:1 on white |
 | Caption | Public Sans | 12px | 400 | `color: --fg-muted` (gray 600) |
-| Button Label | Public Sans | 10px | 700 | Uppercase, `letter-spacing: 0.08em` |
+| Button Label | Public Sans | 14px (`--fs-button`) | 700 | Uppercase, `letter-spacing: 0.08em`; hit area at least `--target-min` |
 
 ---
 
@@ -95,7 +97,7 @@ Plex. Copies of `--font-display` already pasted into widget and page files are
 
 - Always three words, each ending with a period. Never truncate.
 - All caps when set in display type.
-- Eyebrow labels: "VPM News" — yellow, uppercase, `letter-spacing: 0.12em`.
+- Eyebrow labels: "VPM News" — uppercase, `letter-spacing: 0.12em`; dark blue on light backgrounds, yellow on dark.
 - Brand voice: direct, local, public service. Avoid corporate jargon.
 - CTAs: strong imperatives — *Keep Me Informed*, *Watch Live*, *Read More*.
 
@@ -148,6 +150,34 @@ Never scale to taller heights — it reads as decoration, not a banner.
 | `--space-7` | 48px |
 | `--space-8` | 64px |
 
+### Grouping and targets (Laws of UX)
+
+Name the intent, not a raw step. Related items sit closer than unrelated ones: the gap between
+groups is at least 2× the gap inside a group (Law of Proximity).
+
+| Token | Value | Usage |
+|---|---|---|
+| `--space-inside` | 8px | Inside a group: label↔field, title↔dek, list items |
+| `--space-between` | 32px | Between groups: card↔card, group↔group |
+| `--space-section` | 64px | Section↔section |
+| `--target-min` | 44px | Minimum hit area for anything clickable, as `min-height`/`min-width` (Fitts's Law, WCAG 2.5.5) |
+| `--target-gap` | 8px | Minimum gap between adjacent targets |
+| `--measure` | 680px | Maximum line length for body copy, about 70 characters at 16px |
+
+## Text, Borders and Actions
+
+| Token | Value | Usage |
+|---|---|---|
+| `--fg-subtle` | gray 600 | Bylines, timestamps. Was gray 500 (3.75:1 on white, fails AA) |
+| `--fg-alert` | red 700 | Alert text (6.45:1). Core red (4.22:1) is for fills and stripes, not small text |
+| `--border-control` | gray 500 | Borders that identify a control (inputs, checkboxes): needs 3:1. `--border-default` is for dividers |
+| `--action-primary-bg` / `-fg` / `-bg-hover` | dark blue / white / blue 900 | The one primary action per section (Hick's Law, Von Restorff) |
+| `--action-primary-on-dark-bg` / `-fg` | yellow / black | Primary action on a dark band |
+| `--action-secondary-bg` / `-fg` / `-border` | transparent / dark blue / dark blue | Every other action: visibly quieter, not a second loud color |
+| `--action-disabled-bg` / `-fg` | gray 100 / gray 600 | Disabled, still readable (6.0:1) |
+
+**One primary action per section.** Two `--action-primary` buttons in one section is a fail.
+
 ## Border Radius & Shadows
 
 | Token | Value | Usage |
@@ -157,6 +187,9 @@ Never scale to taller heights — it reads as decoration, not a banner.
 | `--shadow-md` | `0 8px 24px rgba(16,24,32,0.10)` | Hover / elevated state |
 | `--dur-fast` | `120ms` | Color, opacity transitions |
 | `--dur-base` | `200ms` | Position, transform transitions |
+| `--shadow-focus` | `0 0 0 2px white, 0 0 0 4px blue 500` | Focus ring. Works on white (5.72:1) and dark blue (white ring 11.98:1) |
+| `--dur-feedback-max` | `400ms` | Any response to a click or tap starts by now (Doherty Threshold) |
+| `--dur-loading-delay` | `400ms` | Show a spinner or skeleton only when work runs longer than this |
 
 ---
 
@@ -194,6 +227,8 @@ Paste into the `<style>` block of any new widget:
   --vpm-blue-800: #002E54;
   --vpm-blue-050: #EEF4FB;
   --vpm-blue-100: #D6E8F6;
+  --vpm-blue-500: #1A6AA8;
+  --vpm-red-700:  #B81E2A;
 
   --vpm-gray-050: #F8F9FA;
   --vpm-gray-100: #F2F3F4;
@@ -222,6 +257,7 @@ Paste into the `<style>` block of any new widget:
   --shadow-md: 0 8px 24px rgba(16,24,32,0.10);
   --dur-fast: 120ms;
   --dur-base: 200ms;
+  --shadow-focus: 0 0 0 2px var(--vpm-white), 0 0 0 4px var(--vpm-blue-500);
 
   --accent-bar: linear-gradient(90deg,
     var(--vpm-light-blue) 0%,   var(--vpm-light-blue) 30%,
@@ -230,5 +266,22 @@ Paste into the `<style>` block of any new widget:
   --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
+  --border-control: var(--vpm-gray-500);
+
+  --fg-subtle: var(--vpm-gray-600);
+  --fg-alert:  var(--vpm-red-700);
+
+  --fs-button: 14px;
+  --space-inside:  var(--space-2);
+  --space-between: var(--space-6);
+  --target-min: 44px;
+  --target-gap: 8px;
+  --measure:    680px;
+
+  --action-primary-bg:       var(--vpm-dark-blue);
+  --action-primary-bg-hover: var(--vpm-blue-900);
+  --action-primary-fg:       var(--vpm-white);
+  --action-secondary-fg:     var(--vpm-dark-blue);
+  --action-secondary-border: var(--vpm-dark-blue);
 }
 ```

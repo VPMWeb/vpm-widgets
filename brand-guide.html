@@ -20,6 +20,8 @@
   --vpm-blue-800: #002E54;
   --vpm-blue-050: #EEF4FB;
   --vpm-blue-100: #D6E8F6;
+  --vpm-blue-500: #1A6AA8;
+  --vpm-red-700:  #B81E2A;
 
   --vpm-gray-050: #F8F9FA;
   --vpm-gray-100: #F2F3F4;
@@ -60,6 +62,24 @@
   --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
+  --border-control: var(--vpm-gray-500);
+
+  --fg-subtle: var(--vpm-gray-600);
+  --fg-alert:  var(--vpm-red-700);
+
+  --fs-button: 14px;
+  --space-inside:  var(--space-2);
+  --space-between: var(--space-6);
+  --target-min: 44px;
+  --target-gap: 8px;
+  --measure:    680px;
+
+  --action-primary-bg:       var(--vpm-dark-blue);
+  --action-primary-bg-hover: var(--vpm-blue-900);
+  --action-primary-fg:       var(--vpm-white);
+  --action-secondary-fg:     var(--vpm-dark-blue);
+  --action-secondary-border: var(--vpm-dark-blue);
+  --shadow-focus: 0 0 0 2px var(--vpm-white), 0 0 0 4px var(--vpm-blue-500);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -737,8 +757,8 @@ body {
         </div>
         <div class="bg-type-row">
           <span class="bg-type-label">Eyebrow</span>
-          <span class="bg-type-sample" style="font-size:var(--fs-eyebrow);font-weight:700;text-transform:uppercase;letter-spacing:var(--tracking-eyebrow);color:var(--vpm-yellow);">VPM News</span>
-          <span class="bg-type-meta">Public Sans 700 · 13px · uppercase · tracked</span>
+          <span class="bg-type-sample"><span style="font-size:var(--fs-eyebrow);font-weight:700;text-transform:uppercase;letter-spacing:var(--tracking-eyebrow);color:var(--vpm-dark-blue);">VPM News</span> <span style="font-size:var(--fs-eyebrow);font-weight:700;text-transform:uppercase;letter-spacing:var(--tracking-eyebrow);color:var(--vpm-yellow);background:var(--vpm-dark-blue);padding:2px 8px;margin-left:var(--space-3);">VPM News</span></span>
+          <span class="bg-type-meta">Public Sans 700 · 13px · uppercase · tracked · dark by default, yellow on dark only</span>
         </div>
         <div class="bg-type-row">
           <span class="bg-type-label">Caption</span>
@@ -747,8 +767,8 @@ body {
         </div>
         <div class="bg-type-row">
           <span class="bg-type-label">Button Label</span>
-          <span class="bg-type-sample" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;">Copy HTML</span>
-          <span class="bg-type-meta">Public Sans 700 · 10px · uppercase · tight tracking</span>
+          <span class="bg-type-sample" style="font-size:var(--fs-button);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">Watch live</span>
+          <span class="bg-type-meta">Public Sans 700 · 14px (--fs-button) · uppercase · tracked</span>
         </div>
       </div>
     </div>
@@ -950,6 +970,16 @@ body {
           </div>
         </div>
       </div>
+      <div class="bg-panel">
+        <h3 style="font-size:var(--fs-eyebrow);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--vpm-gray-500);margin-bottom:var(--space-4);">Actions, Targets &amp; Focus</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--target-gap);align-items:center;margin-bottom:var(--space-3);">
+          <span style="display:inline-flex;align-items:center;min-height:var(--target-min);padding:0 20px;background:var(--action-primary-bg);color:var(--action-primary-fg);font-size:var(--fs-button);font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:var(--radius-md);">Donate</span>
+          <span style="display:inline-flex;align-items:center;min-height:var(--target-min);padding:0 20px;border:2px solid var(--action-secondary-border);color:var(--action-secondary-fg);font-size:var(--fs-button);font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:var(--radius-md);">Sign up</span>
+          <span style="display:inline-flex;align-items:center;min-height:var(--target-min);padding:0 20px;background:var(--action-primary-bg);color:var(--action-primary-fg);font-size:var(--fs-button);font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:var(--radius-md);box-shadow:var(--shadow-focus);margin-left:var(--space-3);">Focused</span>
+        </div>
+        <code style="font-size:12px;font-family:'Courier New',monospace;color:var(--vpm-dark-blue);"><span style="white-space:nowrap;">--action-primary-*</span> · <span style="white-space:nowrap;">--action-secondary-*</span> · <span style="white-space:nowrap;">--target-min: 44px</span> · <span style="white-space:nowrap;">--target-gap: 8px</span> · <span style="white-space:nowrap;">--shadow-focus</span></code>
+        <p style="font-size:var(--fs-caption);color:var(--vpm-gray-600);margin-top:var(--space-2);">One primary action per section (Hick's Law, Von Restorff); everything else is secondary or a link. Every clickable thing is at least 44px on its hit area (Fitts's Law). Grouping: <code style="white-space:nowrap;">--space-inside</code> 8px within a group, <code style="white-space:nowrap;">--space-between</code> 32px across groups (Law of Proximity). Feedback starts within 400ms (<code style="white-space:nowrap;">--dur-feedback-max</code>, Doherty Threshold).</p>
+      </div>
     </div>
   </section>
 
@@ -1017,6 +1047,8 @@ body {
   --vpm-blue-800: #002E54;
   --vpm-blue-050: #EEF4FB;
   --vpm-blue-100: #D6E8F6;
+  --vpm-blue-500: #1A6AA8;
+  --vpm-red-700:  #B81E2A;
 
   --vpm-gray-050: #F8F9FA;
   --vpm-gray-100: #F2F3F4;
@@ -1053,6 +1085,24 @@ body {
   --accent-bar-height: 4px;
 
   --border-default: var(--vpm-gray-200);
+  --border-control: var(--vpm-gray-500);
+
+  --fg-subtle: var(--vpm-gray-600);
+  --fg-alert:  var(--vpm-red-700);
+
+  --fs-button: 14px;
+  --space-inside:  var(--space-2);
+  --space-between: var(--space-6);
+  --target-min: 44px;
+  --target-gap: 8px;
+  --measure:    680px;
+
+  --action-primary-bg:       var(--vpm-dark-blue);
+  --action-primary-bg-hover: var(--vpm-blue-900);
+  --action-primary-fg:       var(--vpm-white);
+  --action-secondary-fg:     var(--vpm-dark-blue);
+  --action-secondary-border: var(--vpm-dark-blue);
+  --shadow-focus: 0 0 0 2px var(--vpm-white), 0 0 0 4px var(--vpm-blue-500);
 }</pre>
       <button class="bg-copy-btn" onclick="copyElementText('token-block', this)" style="margin-top:var(--space-3);">Copy Token Block</button>
     </div>

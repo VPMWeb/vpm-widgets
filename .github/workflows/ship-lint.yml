@@ -1,0 +1,22 @@
+# Runs ship-lint on the widget and page folders a pull request changes, and fails only on
+# problems the PR adds. How it works: tools/ship-lint/README.md, "On pull requests".
+# No paths filter on purpose: a required check that never runs leaves the PR stuck.
+name: ship-lint
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  ship-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Checks out the PR merged into its base branch. Depth 2 also fetches that merge's
+      # first parent (HEAD^1), the base branch without the PR.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: node tools/ship-lint/ship-lint-pr.mjs --base 'HEAD^1'

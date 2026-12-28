@@ -19,18 +19,15 @@ link whose id isn't on the page.
 | 6 | Code Block, **Full width ON**: chapter opener, `--news`, `id="news"` | `sections/05-chapter-opener.html` | (on the block) |
 | 7 | **2-column builder row**: wide column = Code Block lead story, `--news`; narrow column = **300×600 ad** | `sections/06-lead-story.html` | — |
 | 7a | Code Block: reporters by beat | `sections/09-beats.html` | — |
-| 7b | Code Block: Also this year, `--news` | `sections/08-also-this-year.html` | — |
-| 7c | Code Block: Read more links, `--news` | `sections/11-read-more.html` | — |
+| 7b | Code Block: "More from [pillar]" linked stories, `--news` | `sections/08-more-from.html` | — |
 | 9 | Code Block, **Full width ON**: chapter opener, `--arts`, `id="arts-culture"` | `sections/05-chapter-opener.html` | (on the block) |
 | 10 | Code Block: lead story, `--arts`, with `vpm-imp26-story--centered` added (no ad beside it) | `sections/06-lead-story.html` | — |
 | 10a | Code Block: film feature (trailer + photo strip) | `sections/10-film-feature.html` | — |
-| 10b | Code Block: Also this year, `--arts` | `sections/08-also-this-year.html` | — |
-| 10c | Code Block: Read more links, `--arts` | `sections/11-read-more.html` | — |
+| 10b | Code Block: "More from [pillar]" linked stories, `--arts` | `sections/08-more-from.html` | — |
 | 12 | Code Block, **Full width ON**: chapter opener, `--education`. Replaces the section header and carries `id="education"` | `sections/05-chapter-opener.html` | (on the block) |
 | 13 | **2-column builder row**: wide column = Code Block lead story; narrow column = **300×600 ad** | `sections/06-lead-story.html` | — |
 | 13a | Code Block: When/Then cards | `sections/07-when-then.html` | — |
-| 13b | Code Block: Also this year | `sections/08-also-this-year.html` | — |
-| 13b2 | Code Block: Read more links (Education is the template's default pillar) | `sections/11-read-more.html` | — |
+| 13b | Code Block: "More from [pillar]" linked stories | `sections/08-more-from.html` | — |
 | 13c | **Ad row: 970×90 leaderboard**, full width | builder ad row | — |
 | 15 | CMS section header "Supporting VPM Content" | editor | `supporting-content` |
 | 16 | Donor quotes (Rich Text, as the 2025 page did, or a copy of the `impact-testimonial` widget) | editor | — |
@@ -42,14 +39,14 @@ link whose id isn't on the page.
 | 22 | Code Block: awards grid | `sections/04-awards.html` | — |
 | 23 | Channels and coverage map, flip-through PDF embed, mission, Stories of Impact (CMS, as on the 2025 page) | editor | — |
 
-**Read more links (block 11) end every pillar**, after "Also this year" (in Education, before the 970×90 ad row). Retarget it like the other templates: `--education` → `--news`/`--arts` and `-education-` → `-news-`/`-arts-`. Each link names its story; the small label says Article or Page.
+**"More from [pillar]" (block 8) ends every pillar** (in Education, before the 970×90 ad row). Each blurb's title links to its vpm.org story, which replaced the separate Read more block (2026-12-28).
 
 Content that changes from year to year (stories, quotes, stats wording) stays in CMS blocks
 where the editor can update it without touching code.
 
 The full-page `demo/` lays out every CMS block with the theme's real markup and stylesheets, so it is the reference for what each CMS block should look like.
 
-**Chapter pattern (all three pillars mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News, trailer and photo strip for Arts & Culture), and a quieter "Also this year" list. Opener, lead story and Also are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`.
+**Chapter pattern (all three pillars mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News, trailer and photo strip for Arts & Culture), and a quieter "More from [pillar]" list. The opener's headline is the chapter's only one; the lead story has none and is labelled by the opener's title id. Opener, lead story and More from are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`.
 
 A lead story with no ad beside it gets `vpm-imp26-story--centered` on its `<article>`, so it doesn't sit left with empty space to its right.
 

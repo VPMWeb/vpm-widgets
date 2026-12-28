@@ -280,14 +280,23 @@
         figure: body.querySelector(".vpm-imp26-story__figure").cloneNode(true),
         quote: body.querySelector(".vpm-imp26-story__quote").cloneNode(true)
       };
-      setText(body, ".vpm-imp26-story__title", d.title);
       setText(body, ".vpm-imp26-story__lede", d.lede);
-      var keep = [body.querySelector(".vpm-imp26-story__title"), body.querySelector(".vpm-imp26-story__lede"), stats];
+      var keep = [body.querySelector(".vpm-imp26-story__lede"), stats];
       Array.prototype.slice.call(body.children).forEach(function (c) { if (keep.indexOf(c) < 0) c.remove(); });
       stats.textContent = "";
       (d.flow || []).forEach(function (it) {
         var n = tpl[it.type].cloneNode(true);
-        if (it.type === "p") n.textContent = it.text;
+        if (it.type === "p") {
+          n.textContent = it.text;
+          // Optional inline link: { "link": { "text": "words already in the paragraph", "url": "…" } }
+          var at = it.link ? it.text.indexOf(it.link.text) : -1;
+          if (at > -1) {
+            var a = h("a", null, it.link.text); a.href = it.link.url;
+            n.textContent = it.text.slice(0, at);
+            n.appendChild(a);
+            n.appendChild(document.createTextNode(it.text.slice(at + it.link.text.length)));
+          }
+        }
         if (it.type === "callout") {
           setText(n, ".vpm-imp26-callout__num", it.num); setText(n, ".vpm-imp26-callout__label", it.label);
           stats.appendChild(n); // every number goes in the row under the lede
@@ -314,19 +323,13 @@
         setText(li, ".vpm-imp26-whenthen__then-text", c.then);
       });
     },
-    "08-also-this-year.html": function (root, d) {
+    "08-more-from.html": function (root, d) {
       if (d.title) setText(root, ".vpm-imp26-also__title", d.title);
       fillList(root.querySelector(".vpm-imp26-also__list"), d.items, function (li, it) {
-        setText(li, ".vpm-imp26-also__item-title", it.title);
+        var link = li.querySelector(".vpm-imp26-also__link");
+        if (it.url) { link.href = it.url; link.textContent = it.title; }
+        else setText(li, ".vpm-imp26-also__item-title", it.title); // no story to link to: plain title
         setText(li, ".vpm-imp26-also__item-body", it.body);
-      });
-    },
-    "11-read-more.html": function (root, d) {
-      if (d.title) setText(root, ".vpm-imp26-more__title", d.title);
-      fillList(root.querySelector(".vpm-imp26-more__list"), d.links, function (li, it) {
-        li.querySelector(".vpm-imp26-more__link").href = it.url;
-        setText(li, ".vpm-imp26-more__kind", it.kind);
-        setText(li, ".vpm-imp26-more__text", it.text);
       });
     },
     "09-beats.html": function (root, d) {

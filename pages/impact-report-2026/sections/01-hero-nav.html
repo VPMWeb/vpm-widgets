@@ -253,10 +253,7 @@
 .vpm-imp26 .vpm-imp26-story__body { max-width: 720px; }
 /* No ad beside it: center the story so the right side isn't left empty. */
 .vpm-imp26 .vpm-imp26-story--centered .vpm-imp26-story__body { margin: 0 auto; }
-.vpm-imp26 .vpm-imp26-story__title {
-  font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; color: var(--vpm-dark-blue); text-wrap: balance;
-}
-.vpm-imp26 .vpm-imp26-story__lede { font-size: 21px; line-height: 1.5; font-weight: 600; color: var(--vpm-dark-blue); margin-top: var(--space-5); }
+.vpm-imp26 .vpm-imp26-story__lede { font-size: 21px; line-height: 1.5; font-weight: 600; color: var(--vpm-dark-blue); }
 .vpm-imp26 .vpm-imp26-story__p { font-size: 18px; line-height: 1.7; margin-top: var(--space-5); }
 .vpm-imp26 .vpm-imp26-story__figure { margin: var(--space-6) 0; }
 .vpm-imp26 .vpm-imp26-story__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -309,40 +306,15 @@
 .vpm-imp26 .vpm-imp26-whenthen__then-text { font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--vpm-black); margin-top: var(--space-2); }
 @keyframes vpm-imp26-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Compact "also this year" list under a chapter */
+/* Block 8: compact "More from [pillar]" list under a chapter; titles link to their stories */
 .vpm-imp26 .vpm-imp26-also { padding: var(--space-5) 0 var(--space-7); }
 .vpm-imp26 .vpm-imp26-also__title { font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--vpm-dark-blue); letter-spacing: 0.02em; }
 .vpm-imp26 .vpm-imp26-also__list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); }
 .vpm-imp26 .vpm-imp26-also__item { border-left: 3px solid var(--imp26-pillar); padding-left: var(--space-4); }
 .vpm-imp26 .vpm-imp26-also__item-title { font-size: 18px; font-weight: 700; color: var(--vpm-dark-blue); }
+.vpm-imp26 .vpm-imp26-also__link, .vpm-imp26 .vpm-imp26-story__p a { color: var(--vpm-dark-blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.vpm-imp26 .vpm-imp26-also__link:hover, .vpm-imp26 .vpm-imp26-story__p a:hover { text-decoration-thickness: 3px; }
 .vpm-imp26 .vpm-imp26-also__item-body { font-size: 15px; line-height: 1.55; margin-top: var(--space-2); }
-
-/* Block 11: "Read more" links, last in each pillar. Pillar color is the rule only;
-   link text stays dark blue so the yellow Arts pillar never carries text. */
-.vpm-imp26 .vpm-imp26-more { display: block; padding: var(--space-5) 0 var(--space-7); }
-.vpm-imp26 .vpm-imp26-more__title { font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--vpm-dark-blue); letter-spacing: 0.02em; }
-.vpm-imp26 .vpm-imp26-more__list { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-top: 3px solid var(--imp26-pillar); }
-.vpm-imp26 .vpm-imp26-more__item { border-bottom: 1px solid var(--vpm-gray-200); }
-.vpm-imp26 .vpm-imp26-more__link {
-  display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0;
-  color: var(--vpm-dark-blue); text-decoration: none;
-}
-.vpm-imp26 .vpm-imp26-more__kind {
-  flex: 0 0 72px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--vpm-gray-600);
-}
-.vpm-imp26 .vpm-imp26-more__text { flex: 1 1 auto; font-size: 18px; font-weight: 700; line-height: 1.35; }
-.vpm-imp26 .vpm-imp26-more__arrow { flex: 0 0 auto; font-weight: 700; transition: transform var(--dur-base) var(--ease-standard); }
-.vpm-imp26 .vpm-imp26-more__link:hover .vpm-imp26-more__text { text-decoration: underline; text-underline-offset: 3px; }
-.vpm-imp26 .vpm-imp26-more__link:hover .vpm-imp26-more__arrow { transform: translateX(4px); }
-@media (max-width: 600px) {
-  .vpm-imp26 .vpm-imp26-more__link { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
-  .vpm-imp26 .vpm-imp26-more__kind { flex-basis: 100%; }
-  .vpm-imp26 .vpm-imp26-more__text { flex: 1 1 0; font-size: 17px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vpm-imp26 .vpm-imp26-more__arrow { transition: none; }
-}
 
 @media (max-width: 767px) {
   .vpm-imp26 .vpm-imp26-opener { grid-template-columns: 1fr; min-height: 0; }

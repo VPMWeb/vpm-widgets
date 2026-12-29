@@ -120,6 +120,14 @@
       transition: color var(--dur-base) var(--ease-standard);
     }
 
+    /* Themes that track every element (`.article-body *`) reach each child, so reset them all */
+    .vpm-banner .vpm-banner__text,
+    .vpm-banner .vpm-banner__text *,
+    .vpm-banner a.vpm-banner__button,
+    .vpm-banner .vpm-banner__close {
+      letter-spacing: normal;
+    }
+
     .vpm-banner .vpm-banner__close:hover {
       color: var(--vpm-yellow-200);
     }

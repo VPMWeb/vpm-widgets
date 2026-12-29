@@ -23,11 +23,10 @@ default WCVE lineup was missing Plus, Kids and World. Listings matched WVPT's on
 
 ## Status
 
-Tested on a local copy of the page: direct load, menu arrival, repeat visit, Back, phone width, WebKit.
-Not tested: search, date picker, print. Not run through `/vpm-ship`. Not confirmed on the live page.
+Live since 2026-12-29. See `HANDOFF.md` for what was checked and what's open.
 
 ## Going back to Myers
 
 ```html
-<div><iframe style="border: 0" src="https://proweb.myersinfosys.com/wcve/day" width="100%" height="700"></iframe></div>
+<div><iframe style="border: 0" src="https://proweb.myersinfosys.com/wcve/day" width="100%" height="700" title="VPM TV schedule"></iframe></div>
 ```

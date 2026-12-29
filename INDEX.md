@@ -51,7 +51,7 @@ Related page builds: `pages/elections-2026-primary/`, `pages/voter-guide-2026/`.
 |---|---|---|---|
 | `widgets/vpm-spotlight-homepage/` | widget | multiple | Homepage spotlight with admin UI and JSON content queue |
 | `widgets/vpm-spotlight-leadontop/` | widget | multiple | Homepage spotlight variant — full-width lead story over a two-card row (static) |
-| `widgets/vpm-banner/` | widget | multiple | General-purpose promotional banner component |
+| `widgets/vpm-banner/` | widget | retired | **Retired 2026-12-29, do not reuse.** General-purpose promotional banner component. Kept as the split-file example `/new-widget` follows |
 | `widgets/video-promo-section/` | widget | multiple | Two-column video promo — poster with optional LIVE bug, click-to-load Vimeo player, title + CTA links (namespace `vpm-ls`) |
 
 ## YouTube

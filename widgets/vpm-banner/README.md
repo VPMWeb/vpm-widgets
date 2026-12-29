@@ -2,6 +2,8 @@
 
 Dismissible sitewide alert banner. Dark-blue strip with a message and a yellow CTA button. Closing it hides the banner for 3 days via `localStorage`. Safe to place more than once on a page: it has no ids and each copy initializes on its own.
 
+**Retired 2026-12-29.** VPM does not plan to use this banner again, so don't paste it anywhere new. The folder stays as the split-file example that `/new-widget` and `CLAUDE.md` point to.
+
 ## Files
 
 | File | Purpose |

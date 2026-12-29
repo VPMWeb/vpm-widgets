@@ -16,6 +16,8 @@ available, so its procedure was followed with Playwright against
    reaches the main copy (computed 0.16px; the sidebar copy, outside `.article-body`, reads `normal`).
    Invisible at this value, but the banner doesn't reset `letter-spacing`, so heavier host tracking
    would show.
+   **Fixed 2026-12-29:** the text, button and close now reset it. Re-checked in the harness, also with
+   0.1em host tracking loaded after the banner's CSS.
 
 ## Passed
 

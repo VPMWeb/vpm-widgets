@@ -59,6 +59,26 @@ section.page-article-grid { … }
 /* ship-lint: end */
 ```
 
+## On pull requests
+
+`.github/workflows/ship-lint.yml` runs `ship-lint-pr.mjs` on every PR. It lints the `widgets/` and
+`pages/` folders the PR changes, sub-builds included, and **fails only on fails the PR adds**.
+Existing fails and all warns are listed in the job summary but don't block. It supplements
+`/vpm-ship`, which is still required before pasting anything into a CMS.
+
+Run the same check locally; uncommitted changes count:
+
+```bash
+node tools/ship-lint/ship-lint-pr.mjs [--base <commit>]    # default base: origin/main
+```
+
+- Both sides are linted with the branch's own ship-lint, so a new rule isn't blamed on the build.
+- Fails match on check, file and message, not line number. Editing a failing declaration
+  (`1px solid #ccc` to `2px solid #ccc`) changes the message, so it counts as new.
+- A new build has no baseline, so all its fails count. A renamed folder is compared with its old one.
+- A build with nothing to lint is skipped. If ship-lint crashes, the check fails.
+- Exit `0` = no new fails, `1` = new fails, `2` = the lint or git broke.
+
 ## Adding a check
 
 When `/vpm-ship` catches something a file scan could have caught, add it here rather than only to

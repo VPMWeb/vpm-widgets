@@ -2,15 +2,16 @@
   VPM 2026 Impact Report — Block 6: lead story (template, one per chapter)
   Code Block, directly below its chapter opener. Requires block 1 for styles.
   Set the same pillar modifier as the opener (vpm-imp26-chapter--education etc.).
+  No headline of its own: the opener's h2 is the chapter's one headline, and labels this
+  article (aria-labelledby points at the opener's title id, so keep the two in step).
 
   The story's numbers go in the row under the lede: 2-4 figures, no "#" placeholders on the
   live page. On vpm.org, put this block in the WIDE column of a 2-column builder row; the narrow
   column holds the vertical ad (see PASTE-ORDER.md). The row stacks on phones.
 -->
 <div class="vpm-imp26">
-  <article class="vpm-imp26-chapter vpm-imp26-chapter--education vpm-imp26-story" aria-labelledby="vpm-imp26-story-education-title">
+  <article class="vpm-imp26-chapter vpm-imp26-chapter--education vpm-imp26-story" aria-labelledby="vpm-imp26-opener-education-title">
     <div class="vpm-imp26-story__body">
-      <h3 class="vpm-imp26-story__title" id="vpm-imp26-story-education-title">[Lead story headline]</h3>
       <p class="vpm-imp26-story__lede">[Lede: the one sentence a skimmer needs.]</p>
 
       <ul class="vpm-imp26-story__stats" aria-label="By the numbers">

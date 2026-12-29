@@ -42,9 +42,10 @@
   --shadow-md: 0 8px 24px rgba(16, 24, 32, 0.10);
   --dur-fast: 120ms;
   --dur-slow: 320ms;
+  --vpm-blue-500: #1A6AA8;
   --vpm-blue-300: #6CACE4;
   --vpm-red-700:  #B81E2A;
-  --shadow-focus: 0 0 0 3px rgba(108, 172, 228, 0.55);
+  --shadow-focus: 0 0 0 2px var(--vpm-white), 0 0 0 4px var(--vpm-blue-500);
   --dur-base: 200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --imp26-max: 1100px;
@@ -92,6 +93,18 @@
 .vpm-imp26 .vpm-imp26-hero__dek {
   font-size: 18px; line-height: 1.65; color: var(--fg-on-dark-muted);
   max-width: 640px; margin-top: var(--space-5);
+}
+/* Optional media beside the headline: the print cover composite for now, the video later.
+   Delete .vpm-imp26-hero__media and the hero goes back to text only. */
+.vpm-imp26 .vpm-imp26-hero__media { margin-top: var(--space-6); }
+.vpm-imp26 .vpm-imp26-hero__img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+@media (min-width: 900px) {
+  .vpm-imp26 .vpm-imp26-hero__inner:has(.vpm-imp26-hero__media) {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-7); align-items: center;
+  }
+  .vpm-imp26 .vpm-imp26-hero__media { margin-top: 0; }
+  .vpm-imp26 .vpm-imp26-hero__img { max-height: 460px; }
 }
 
 /* ---- Jump-links nav ---- */
@@ -229,6 +242,8 @@
   clip-path: polygon(10% 0, 14% 0, 0 50%, 14% 100%, 10% 100%, -4% 50%);
   transform: translateX(-3%);
 }
+/* Cut-out composites (transparent PNG): show the whole image on a light panel, no crop. */
+.vpm-imp26 .vpm-imp26-opener__img--cutout { object-fit: contain; object-position: center bottom; background: var(--vpm-white); }
 .vpm-imp26 .vpm-imp26-opener::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--imp26-pillar);
 }
@@ -239,10 +254,7 @@
 .vpm-imp26 .vpm-imp26-story__body { max-width: 720px; }
 /* No ad beside it: center the story so the right side isn't left empty. */
 .vpm-imp26 .vpm-imp26-story--centered .vpm-imp26-story__body { margin: 0 auto; }
-.vpm-imp26 .vpm-imp26-story__title {
-  font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.15; color: var(--vpm-dark-blue); text-wrap: balance;
-}
-.vpm-imp26 .vpm-imp26-story__lede { font-size: 21px; line-height: 1.5; font-weight: 600; color: var(--vpm-dark-blue); margin-top: var(--space-5); }
+.vpm-imp26 .vpm-imp26-story__lede { font-size: 21px; line-height: 1.5; font-weight: 600; color: var(--vpm-dark-blue); }
 .vpm-imp26 .vpm-imp26-story__p { font-size: 18px; line-height: 1.7; margin-top: var(--space-5); }
 .vpm-imp26 .vpm-imp26-story__figure { margin: var(--space-6) 0; }
 .vpm-imp26 .vpm-imp26-story__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -295,40 +307,15 @@
 .vpm-imp26 .vpm-imp26-whenthen__then-text { font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--vpm-black); margin-top: var(--space-2); }
 @keyframes vpm-imp26-reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Compact "also this year" list under a chapter */
+/* Block 8: compact "More from [pillar]" list under a chapter; titles link to their stories */
 .vpm-imp26 .vpm-imp26-also { padding: var(--space-5) 0 var(--space-7); }
 .vpm-imp26 .vpm-imp26-also__title { font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--vpm-dark-blue); letter-spacing: 0.02em; }
 .vpm-imp26 .vpm-imp26-also__list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); }
 .vpm-imp26 .vpm-imp26-also__item { border-left: 3px solid var(--imp26-pillar); padding-left: var(--space-4); }
 .vpm-imp26 .vpm-imp26-also__item-title { font-size: 18px; font-weight: 700; color: var(--vpm-dark-blue); }
+.vpm-imp26 .vpm-imp26-also__link, .vpm-imp26 .vpm-imp26-story__p a { color: var(--vpm-dark-blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.vpm-imp26 .vpm-imp26-also__link:hover, .vpm-imp26 .vpm-imp26-story__p a:hover { text-decoration-thickness: 3px; }
 .vpm-imp26 .vpm-imp26-also__item-body { font-size: 15px; line-height: 1.55; margin-top: var(--space-2); }
-
-/* Block 11: "Read more" links, last in each pillar. Pillar color is the rule only;
-   link text stays dark blue so the yellow Arts pillar never carries text. */
-.vpm-imp26 .vpm-imp26-more { display: block; padding: var(--space-5) 0 var(--space-7); }
-.vpm-imp26 .vpm-imp26-more__title { font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--vpm-dark-blue); letter-spacing: 0.02em; }
-.vpm-imp26 .vpm-imp26-more__list { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-top: 3px solid var(--imp26-pillar); }
-.vpm-imp26 .vpm-imp26-more__item { border-bottom: 1px solid var(--vpm-gray-200); }
-.vpm-imp26 .vpm-imp26-more__link {
-  display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0;
-  color: var(--vpm-dark-blue); text-decoration: none;
-}
-.vpm-imp26 .vpm-imp26-more__kind {
-  flex: 0 0 72px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--vpm-gray-600);
-}
-.vpm-imp26 .vpm-imp26-more__text { flex: 1 1 auto; font-size: 18px; font-weight: 700; line-height: 1.35; }
-.vpm-imp26 .vpm-imp26-more__arrow { flex: 0 0 auto; font-weight: 700; transition: transform var(--dur-base) var(--ease-standard); }
-.vpm-imp26 .vpm-imp26-more__link:hover .vpm-imp26-more__text { text-decoration: underline; text-underline-offset: 3px; }
-.vpm-imp26 .vpm-imp26-more__link:hover .vpm-imp26-more__arrow { transform: translateX(4px); }
-@media (max-width: 600px) {
-  .vpm-imp26 .vpm-imp26-more__link { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
-  .vpm-imp26 .vpm-imp26-more__kind { flex-basis: 100%; }
-  .vpm-imp26 .vpm-imp26-more__text { flex: 1 1 0; font-size: 17px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vpm-imp26 .vpm-imp26-more__arrow { transition: none; }
-}
 
 @media (max-width: 767px) {
   .vpm-imp26 .vpm-imp26-opener { grid-template-columns: 1fr; min-height: 0; }
@@ -422,11 +409,17 @@
 
 <div class="vpm-imp26">
   <header class="vpm-imp26-hero">
-    <div class="vpm-imp26-wrap">
-      <p class="vpm-imp26-eyebrow vpm-imp26-hero__eyebrow">2026 Impact Report</p>
-      <h1 class="vpm-imp26-hero__title">[Hero headline]</h1>
-      <p class="vpm-imp26-hero__tagline">[Report theme line]</p>
-      <p class="vpm-imp26-hero__dek">[One- or two-sentence intro from the final copy.]</p>
+    <div class="vpm-imp26-wrap vpm-imp26-hero__inner">
+      <div class="vpm-imp26-hero__text">
+        <p class="vpm-imp26-eyebrow vpm-imp26-hero__eyebrow">2026 Impact Report</p>
+        <h1 class="vpm-imp26-hero__title">[Hero headline]</h1>
+        <p class="vpm-imp26-hero__tagline">[Report theme line]</p>
+        <p class="vpm-imp26-hero__dek">[One- or two-sentence intro from the final copy.]</p>
+      </div>
+      <!-- Temporary: the print cover composite (transparent PNG) until the video is ready. -->
+      <div class="vpm-imp26-hero__media">
+        <img class="vpm-imp26-hero__img" src="[photo-url]" alt="[Describe the image]">
+      </div>
     </div>
   </header>
 

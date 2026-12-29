@@ -122,6 +122,18 @@
     return sec;
   }
 
+  /* A stand-in for a CMS image block: one photo in the content column. */
+  function figureBlock(b) {
+    var sec = richText({ bg: b.bg || "gray", html: "" });
+    var fig = h("figure", "demo-figure");
+    var img = h("img", "demo-figure__img");
+    fig.appendChild(img);
+    if (b.caption) fig.appendChild(h("figcaption", null, b.caption));
+    sec.firstChild.appendChild(fig);
+    photo(img, b.image, "section photo", b.alt);
+    return sec;
+  }
+
   function quotes(b) {
     var wrap = h("div", "demo-quotes");
     (b.items || []).forEach(function (it) {
@@ -204,6 +216,11 @@
       setText(root, ".vpm-imp26-hero__title", d.title);
       setText(root, ".vpm-imp26-hero__tagline", d.tagline);
       setText(root, ".vpm-imp26-hero__dek", d.dek);
+      var heroImg = root.querySelector(".vpm-imp26-hero__img");
+      if (heroImg) {
+        if (d.image) { heroImg.loading = "eager"; photo(heroImg, d.image, "hero (video to come)", d.alt); }
+        else heroImg.closest(".vpm-imp26-hero__media").remove();
+      }
     },
     "02-impact-timeline.html": function (root, d) {
       setText(root, ".vpm-imp26-section__dek", d.intro);
@@ -251,6 +268,7 @@
       setText(root, ".vpm-imp26-opener__dek", d.dek);
       var img = root.querySelector(".vpm-imp26-opener__img");
       img.loading = "eager";
+      if (d.fit === "cutout") img.classList.add("vpm-imp26-opener__img--cutout");
       photo(img, d.image, "chapter opener", d.alt);
     },
     "06-lead-story.html": function (root, d) {
@@ -262,14 +280,23 @@
         figure: body.querySelector(".vpm-imp26-story__figure").cloneNode(true),
         quote: body.querySelector(".vpm-imp26-story__quote").cloneNode(true)
       };
-      setText(body, ".vpm-imp26-story__title", d.title);
       setText(body, ".vpm-imp26-story__lede", d.lede);
-      var keep = [body.querySelector(".vpm-imp26-story__title"), body.querySelector(".vpm-imp26-story__lede"), stats];
+      var keep = [body.querySelector(".vpm-imp26-story__lede"), stats];
       Array.prototype.slice.call(body.children).forEach(function (c) { if (keep.indexOf(c) < 0) c.remove(); });
       stats.textContent = "";
       (d.flow || []).forEach(function (it) {
         var n = tpl[it.type].cloneNode(true);
-        if (it.type === "p") n.textContent = it.text;
+        if (it.type === "p") {
+          n.textContent = it.text;
+          // Optional inline link: { "link": { "text": "words already in the paragraph", "url": "…" } }
+          var at = it.link ? it.text.indexOf(it.link.text) : -1;
+          if (at > -1) {
+            var a = h("a", null, it.link.text); a.href = it.link.url;
+            n.textContent = it.text.slice(0, at);
+            n.appendChild(a);
+            n.appendChild(document.createTextNode(it.text.slice(at + it.link.text.length)));
+          }
+        }
         if (it.type === "callout") {
           setText(n, ".vpm-imp26-callout__num", it.num); setText(n, ".vpm-imp26-callout__label", it.label);
           stats.appendChild(n); // every number goes in the row under the lede
@@ -296,19 +323,13 @@
         setText(li, ".vpm-imp26-whenthen__then-text", c.then);
       });
     },
-    "08-also-this-year.html": function (root, d) {
+    "08-more-from.html": function (root, d) {
       if (d.title) setText(root, ".vpm-imp26-also__title", d.title);
       fillList(root.querySelector(".vpm-imp26-also__list"), d.items, function (li, it) {
-        setText(li, ".vpm-imp26-also__item-title", it.title);
+        var link = li.querySelector(".vpm-imp26-also__link");
+        if (it.url) { link.href = it.url; link.textContent = it.title; }
+        else setText(li, ".vpm-imp26-also__item-title", it.title); // no story to link to: plain title
         setText(li, ".vpm-imp26-also__item-body", it.body);
-      });
-    },
-    "11-read-more.html": function (root, d) {
-      if (d.title) setText(root, ".vpm-imp26-more__title", d.title);
-      fillList(root.querySelector(".vpm-imp26-more__list"), d.links, function (li, it) {
-        li.querySelector(".vpm-imp26-more__link").href = it.url;
-        setText(li, ".vpm-imp26-more__kind", it.kind);
-        setText(li, ".vpm-imp26-more__text", it.text);
       });
     },
     "09-beats.html": function (root, d) {
@@ -390,7 +411,7 @@
       sec.querySelectorAll("script").forEach(function (s) { scripts.push(s.textContent); s.remove(); });
       main.appendChild(block.aside ? withAside(sec, block.aside) : sec);
     }
-    var builders = { richtext: richText, cards: cards, letters: letters, quotes: quotes, ad: adRow };
+    var builders = { richtext: richText, cards: cards, letters: letters, quotes: quotes, ad: adRow, figure: figureBlock };
 
     if (content.hero) addCode({ file: "01-hero-nav.html", fullWidth: true, data: content.hero });
     (content.sections || []).forEach(function (s) {

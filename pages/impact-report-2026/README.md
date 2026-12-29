@@ -2,7 +2,7 @@
 
 The 2026 Impact Report page on vpm.org: hero, pinned jump-links nav, a Making an Impact timeline,
 a feature chapter each for News, Arts & Culture and Education (opener, lead story, signature piece,
-"Also this year", Read more links), a financial report and an awards grid as Code Blocks. Letters
+linked "More from [pillar]" blurbs), a financial report and an awards grid as Code Blocks. Letters
 and donor quotes are CMS blocks between these. Same assembly as `impact-report-2025/` (CMS section
 headers own the jump-link ids), rebuilt clean under one namespace.
 
@@ -22,8 +22,7 @@ report copy, figures or donor names until the report is released. Keep drafts ou
 
 Open before build-out:
 
-- Final copy, photos (originals, not crops from the print PDF), and the 2026 awards counts, which
-  aren't in the print report.
+- Final copy and photos (originals, not crops from the print PDF).
 - A real vpm.org story for every timeline "Read more" link, or no link.
 - Whether the financials section goes on the page, and where.
 
@@ -36,12 +35,11 @@ Open before build-out:
 | `sections/03-financials.html` | Revenue and expense bars, each row labeled in text |
 | `sections/04-awards.html` | Awards grid with static final numbers |
 | `sections/05-chapter-opener.html` | Chapter opener: photo with the cover's chevron, pillar color, carries the chapter's jump-link id (template) |
-| `sections/06-lead-story.html` | Lead story with stat callouts in the margin beside their paragraphs (template) |
+| `sections/06-lead-story.html` | Lead story with a row of stats under the lede; no headline of its own (template) |
 | `sections/07-when-then.html` | Education's "When, Then" tap-to-reveal cards |
-| `sections/08-also-this-year.html` | Quieter list of the chapter's smaller stories (template) |
+| `sections/08-more-from.html` | "More from [pillar]": the chapter's smaller stories, each title linked to its story (template) |
 | `sections/09-beats.html` | News: pick a beat, see that reporter's photo and quote (tabs; all panels show without JS) |
 | `sections/10-film-feature.html` | Arts & Culture: trailer embed and a sideways photo strip with previous/next buttons |
-| `sections/11-read-more.html` | Read more links, last block of each pillar in either layout (template) |
 | `demo/` | Full-page demo, never pasted. See below. |
 
 ## Demo: preview the whole page before building it in WordPress

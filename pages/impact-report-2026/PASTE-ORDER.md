@@ -46,7 +46,7 @@ where the editor can update it without touching code.
 
 The full-page `demo/` lays out every CMS block with the theme's real markup and stylesheets, so it is the reference for what each CMS block should look like.
 
-**Chapter pattern (all three pillars mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with stat callouts beside the paragraphs they support, an optional signature interaction (When/Then for Education, reporters by beat for News, trailer and photo strip for Arts & Culture), and a quieter "More from [pillar]" list. The opener's headline is the chapter's only one; the lead story has none and is labelled by the opener's title id. Opener, lead story and More from are templates: change the pillar modifier (`--news`, `--arts`, `--education`), the `-education-` ids, and the opener's `id`.
+**Chapter pattern (all three pillars mocked up, 2026-12-03).** Blocks 5–8 make a chapter: opener (photo + pillar color + the cover's chevron), one lead story with its stats in a row under the lede, an optional signature interaction (When/Then for Education, reporters by beat for News, trailer and photo strip for Arts & Culture), and a quieter "More from [pillar]" list. The opener's headline is the chapter's only one; the lead story has none and is labelled by the opener's title id. Opener, lead story and More from are templates: change the pillar modifier (`--news`, `--arts`, `--education`), every `-education-` id **including the `aria-labelledby` values that point at them**, and the opener's `id`.
 
 A lead story with no ad beside it gets `vpm-imp26-story--centered` on its `<article>`, so it doesn't sit left with empty space to its right.
 

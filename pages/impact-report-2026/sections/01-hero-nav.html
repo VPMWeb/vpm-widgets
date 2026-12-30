@@ -289,7 +289,9 @@
   padding: var(--space-5) var(--space-5) var(--space-4); font-family: var(--font-sans);
   transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
 }
-.vpm-imp26 .vpm-imp26-whenthen__btn:focus-visible { box-shadow: var(--shadow-focus); }
+/* The transparent outline is for Windows High Contrast mode, which drops box-shadow and shows outlines.
+   Same on the beat tabs, film buttons and film strip below. */
+.vpm-imp26 .vpm-imp26-whenthen__btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--shadow-focus); }
 .vpm-imp26 .vpm-imp26-whenthen__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
 .vpm-imp26 .vpm-imp26-whenthen__label { display: block; color: var(--vpm-dark-blue); }
 .vpm-imp26 .vpm-imp26-whenthen__when { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--vpm-dark-blue); margin-top: var(--space-2); }
@@ -340,7 +342,7 @@
   font-family: var(--font-sans); transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
 }
 .vpm-imp26 .vpm-imp26-beats__tab:hover { background: var(--vpm-gray-050); }
-.vpm-imp26 .vpm-imp26-beats__tab:focus-visible { box-shadow: var(--shadow-focus); }
+.vpm-imp26 .vpm-imp26-beats__tab:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--shadow-focus); }
 .vpm-imp26 .vpm-imp26-beats__tab[aria-selected="true"] { border-left-color: var(--imp26-pillar); background: var(--vpm-blue-050); }
 .vpm-imp26 .vpm-imp26-beats__tab-area { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vpm-red-700); }
 .vpm-imp26 .vpm-imp26-beats__tab-name { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--vpm-dark-blue); margin-top: 2px; }
@@ -384,7 +386,7 @@
   transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
 }
 .vpm-imp26 .vpm-imp26-film__btn:hover { border-color: var(--vpm-yellow); }
-.vpm-imp26 .vpm-imp26-film__btn:focus-visible { box-shadow: var(--shadow-focus); }
+.vpm-imp26 .vpm-imp26-film__btn:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--shadow-focus); }
 .vpm-imp26 .vpm-imp26-film__btn[disabled] { opacity: 0.35; cursor: default; }
 .vpm-imp26 .vpm-imp26-film__controls[hidden] { display: none; }
 .vpm-imp26 .vpm-imp26-film__strip {
@@ -392,7 +394,7 @@
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); gap: var(--space-4);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin;
 }
-.vpm-imp26 .vpm-imp26-film__strip:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.vpm-imp26 .vpm-imp26-film__strip:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--shadow-focus); }
 .vpm-imp26 .vpm-imp26-film__shot { scroll-snap-align: start; margin: 0; }
 .vpm-imp26 .vpm-imp26-film__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 4px solid var(--vpm-yellow); }
 .vpm-imp26 .vpm-imp26-film__caption { font-size: 14px; line-height: 1.45; color: var(--fg-on-dark-muted); margin-top: var(--space-2); }

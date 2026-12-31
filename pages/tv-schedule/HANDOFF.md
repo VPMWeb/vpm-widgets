@@ -1,7 +1,7 @@
 # TV Schedule page — Handoff
 *Status: active — live at vpm.org/vpm-tv-schedule/ on the Myers schedule; PBS widget kept as the backup*
 *Last updated: 2026-12-31 · restyled the PBS backup; Mike had switched the page back to Myers · Last verified: 2026-12-31 — live page embeds `proweb.myersinfosys.com/wcve/day`; Myers returned 200 in under 0.2s on three checks; five channels show at an emulated phone width*
-*Live vs repo: **differ on purpose.** Live has the Myers iframe; `index.html` is the restyled PBS backup, which has never been on vpm.org. Branch `vpm-widgets-tv-schedule` is local only, not pushed or merged.*
+*Live vs repo: **differ on purpose.** Live has the Myers iframe; `index.html` is the restyled PBS backup, which has never been on vpm.org. Branch `vpm-widgets-tv-schedule` was pushed for a PR 2026-12-31.*
 
 ## Current state
 The TV schedule page is back on the Myers ProWeb iframe, the primary option. PBS's TV Schedules (JAWS)
@@ -22,7 +22,6 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
   `index.html` has the placeholder `YOUR_PBS_KEY`.
 - **Keep the WVPT (Harrisonburg) key.** The station is tied to the key, and PBS's default Richmond (WCVE)
   lineup lacks Plus, Kids and World. Wrong channel numbers and the provider picker are hidden with CSS.
-- **Branch kept local**, by choice, 2026-12-29.
 
 ## In progress / next steps
 - [x] PBS key removed from this branch's history 2026-12-31, before any push. Keep it that way: the repo is

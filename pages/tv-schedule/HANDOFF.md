@@ -16,7 +16,8 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
 - **Own frame, filled with `document.write`.** PBS's stock embed is blank on menu arrival and overwrites
   the site's jQuery; a `srcdoc` frame breaks PBS's request URLs.
 - **Restyled backup replaces the plain one** (Mike, 2026-12-31): VPM look, channel tabs and "On now" on
-  phones. The plain version that was live 2026-12-29 is in git at `3aa5970`.
+  phones. The plain version that was live 2026-12-29 is in git at `e49d0b7` (placeholder key)
+  and ready to paste at `~/Projects/vpm/tv-schedule-private/paste-ready-plain-2026-12-29.html`.
 - **Real key kept outside the repo**, in `~/Projects/vpm/tv-schedule-private/paste-ready.html`.
   `index.html` has the placeholder `YOUR_PBS_KEY`.
 - **Keep the WVPT (Harrisonburg) key.** The station is tied to the key, and PBS's default Richmond (WCVE)
@@ -24,9 +25,8 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
 - **Branch kept local**, by choice, 2026-12-29.
 
 ## In progress / next steps
-- [ ] **Before any push:** this repo is public and `CLAUDE.md` bans committing API keys, but commit
-      `3aa5970` has the PBS key in `index.html`. The current file has a placeholder, but the key is still in
-      the branch's history. Rewrite that commit, or agree an exception (the key was public in the live page's source while PBS was up).
+- [x] PBS key removed from this branch's history 2026-12-31, before any push. Keep it that way: the repo is
+      public. The real key is only in `~/Projects/vpm/tv-schedule-private/`.
 - [ ] Set up notifications for when Myers goes down (Mike is working on this). During the outage it
       returned 504s or took 18–20 seconds, so alert on slow responses as well as errors.
 - [ ] If Myers fails again: paste `~/Projects/vpm/tv-schedule-private/paste-ready.html` into the page's Code

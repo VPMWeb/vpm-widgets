@@ -1,12 +1,14 @@
 # TV Schedule
 
-PBS TV Schedules (JAWS) widget for https://www.vpm.org/vpm-tv-schedule/. Paste all of `index.html`
-into the page's Code Block HTML field, update, then Clear Caches.
+Backup schedule for https://www.vpm.org/vpm-tv-schedule/. The page normally runs the Myers ProWeb
+iframe (below). `index.html` is a PBS TV Schedules (JAWS) widget to use when Myers is down.
 
-It replaced the Myers ProWeb iframe on 2026-12-29, when Myers' server was returning 504s
-(Myers blamed AI scrapers).
+**To switch to the backup:** paste all of `index.html` into the page's Code Block HTML field, update,
+then Clear Caches.
 
-## Why it's built this way
+It was first used on 2026-12-29, when Myers' server was returning 504s (Myers blamed AI scrapers).
+
+## Why the backup is built this way
 
 - **Own frame:** vpm.org swaps pages without a full reload (theme `pjax.js`). PBS's `gc.js` waits for
   `DOMContentLoaded`, so PBS's stock embed is blank when someone arrives from the menu. It also
@@ -23,9 +25,12 @@ default WCVE lineup was missing Plus, Kids and World. Listings matched WVPT's on
 
 ## Status
 
-Live since 2026-12-29. See `HANDOFF.md` for what was checked and what's open.
+Not live. Myers was confirmed back on the page on 2026-12-31. See `HANDOFF.md` for what was checked and
+what's open.
 
-## Going back to Myers
+## The Myers embed (primary)
+
+To go back to Myers, paste this into the same field, update, then Clear Caches.
 
 ```html
 <div><iframe style="border: 0" src="https://proweb.myersinfosys.com/wcve/day" width="100%" height="700" title="VPM TV schedule"></iframe></div>

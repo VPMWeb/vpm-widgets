@@ -33,7 +33,7 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
       Block HTML field, then Clear Caches.
 - [x] `/vpm-ship` failures fixed and rechecked 2026-12-31 (see Gotchas for what isn't covered).
 - [ ] Before it's needed, if possible: check the backup on a vpm.org test page in Chrome and on a real phone.
-- [ ] OK the Google Fonts link (repo rule: outside dependencies need approval), or drop it for a system font.
+- [x] Google Fonts link approved by Mike, 2026-12-31 (repo rule: outside dependencies need approval).
 - [x] The "Watch LIVE | How To Rescan Your TV" and "Today's programming on…" lines are back on the live
       page (2026-12-31).
 - [ ] Optional: ask PBS station support to fix the WCVE lineup and issue a WCVE key.

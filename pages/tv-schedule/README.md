@@ -28,6 +28,7 @@ It was first used on 2026-12-29, when Myers' server was returning 504s (Myers bl
 - **Details panel guard:** works around a PBS bug that emptied the panel if someone tapped a show just after
   scrolling the grid.
 - **Font:** Public Sans loads from Google Fonts, because the frame can't use the site's fonts.
+  Approved 2026-12-31.
 - **Hidden with CSS:** the 51.x channel numbers and the provider picker. The API key is set to WVPT
   (Harrisonburg), so both are wrong for Richmond.
 

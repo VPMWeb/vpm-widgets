@@ -25,6 +25,8 @@ It was first used on 2026-12-29, when Myers' server was returning 504s (Myers bl
   dropdown, the tabs don't appear and PBS's dropdown shows instead.
 - **Grid alignment:** PBS can scroll to "now" before the grid has its final width, which cuts off the first
   column. A small script lines it up until the visitor clicks, types or scrolls.
+- **Details panel guard:** works around a PBS bug that emptied the panel if someone tapped a show just after
+  scrolling the grid.
 - **Font:** Public Sans loads from Google Fonts, because the frame can't use the site's fonts.
 - **Hidden with CSS:** the 51.x channel numbers and the provider picker. The API key is set to WVPT
   (Harrisonburg), so both are wrong for Richmond.

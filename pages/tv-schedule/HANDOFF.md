@@ -31,8 +31,8 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
       returned 504s or took 18–20 seconds, so alert on slow responses as well as errors.
 - [ ] If Myers fails again: paste `~/Projects/vpm/tv-schedule-private/paste-ready.html` into the page's Code
       Block HTML field, then Clear Caches.
-- [ ] Before that happens, if possible: run `/vpm-ship`, and check the restyled backup on a vpm.org test page
-      and a real phone, including arriving from the menu.
+- [x] `/vpm-ship` failures fixed and rechecked 2026-12-31 (see Gotchas for what isn't covered).
+- [ ] Before it's needed, if possible: check the backup on a vpm.org test page in Chrome and on a real phone.
 - [ ] OK the Google Fonts link (repo rule: outside dependencies need approval), or drop it for a system font.
 - [x] The "Watch LIVE | How To Rescan Your TV" and "Today's programming on…" lines are back on the live
       page (2026-12-31).
@@ -49,11 +49,16 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
 - The hiding rules and the VPM styling depend on PBS's element names. If PBS changes them, 51.x numbers and
   the Harrisonburg provider picker will reappear and parts of the look will break.
 - `index.html` and `paste-ready.html` must be changed together.
-- 2026-12-31: in Safari's engine at tablet width, show details came up empty in several checks, in the plain
-  version too. About 15 minutes later every retry worked in both. Cause unknown.
+- **Stuck details panel (fixed):** PBS empties the panel half a second after any grid scroll, even if a show
+  has been opened since, leaving a spinner over the close button. It hit every browser and the plain version
+  too. `guardDetails()` in `index.html` skips the late clean-up. It relies on PBS's `closeGridOverlay`; if PBS
+  renames that, the bug comes back.
 - PBS's script logs one console error (`reading 'html5'`); no effect found.
-- Restyled version checked locally 2026-12-31 in Chrome's and Safari's engines, 320–1200px wide. Not checked:
-  vpm.org, print, Firefox, or a real phone. Never run through `/vpm-ship`.
+- Restyled version checked 2026-12-31: locally in Chrome's and Safari's engines, 320–1280px wide, and swapped
+  into the live page in a test browser (Safari's engine only), by direct load and from a homepage link. Not
+  checked: Chrome on the live page, print, Firefox, a real phone, or the Stream Player while playing.
+- Known exceptions: calendar dates are 40px wide at 320px (seven don't fit at 44). On tablet and desktop the
+  grid's scroll arrows are 40px tall, and Tab enters the grid at midnight, not at the current time (PBS).
 - Review 2026-12-29 (Claude + Codex + agy). Codex: the committed key. agy: missing fallback, brittle CSS.
   Rejected after checking: clipped date picker, clipped phone layout, WordPress stripping backslashes.
 
@@ -66,3 +71,5 @@ could go down again. Radio schedules on the page come from NPR Cadence and were 
 - 2026-12-29: diagnosed the Myers outage, built and shipped the PBS replacement, fixed it for menu arrivals.
 - 2026-12-31: Mike had switched the page back to Myers; confirmed it live and updated this handoff.
 - 2026-12-31: restyled the PBS backup for phones and VPM's look, and moved the key out of `index.html`.
+- 2026-12-31: ran `/vpm-ship`; fixed the stuck details panel, small-phone calendar, tap targets, keyboard order
+  and lint exception.

@@ -19,6 +19,8 @@
 <title>VPM TV schedule</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap">
 <style>
+/* This stylesheet only exists inside our own frame, so it can't reach vpm.org.
+   ship-lint: allow unscoped-selector start */
 /* Values copied from tokens.css */
 :root{
   --vpm-dark-blue:#003865; --vpm-light-blue:#6CACE4; --vpm-yellow:#E0E721; --vpm-black:#101820; --vpm-white:#FFFFFF;
@@ -49,9 +51,9 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
 /* Controls */
 #tvschedule .tvss-namespace .scheduleControls{display:grid;grid-template-columns:minmax(220px,1.4fr) 1fr 1fr 1.2fr;gap:8px;overflow:visible;padding:0 0 12px;}
 #tvschedule .tvss-namespace .scheduleControls > *{float:none;margin:0;width:auto;min-width:0;}
-#tvschedule .tvss-namespace .scheduleControls .calendar{height:var(--target-min);padding:0;border:1px solid var(--vpm-gray-500);border-radius:var(--radius-md);}
-#tvschedule .tvss-namespace .scheduleControls .calendar input{width:100%;height:42px;margin:0;padding:0 48px 0 12px;font-size:16px;font-weight:600;color:var(--vpm-black);cursor:pointer;border-radius:var(--radius-md);}
-#tvschedule .tvss-namespace .scheduleControls .calendar button{display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;background:transparent;border-radius:var(--radius-md);}
+#tvschedule .tvss-namespace .scheduleControls .calendar{height:var(--target-min);padding:0;border:0;box-shadow:inset 0 0 0 1px var(--vpm-gray-500);border-radius:var(--radius-md);}
+#tvschedule .tvss-namespace .scheduleControls .calendar input{width:100%;height:var(--target-min);background:transparent;margin:0;padding:0 48px 0 12px;font-size:16px;font-weight:600;color:var(--vpm-black);cursor:pointer;border-radius:var(--radius-md);}
+#tvschedule .tvss-namespace .scheduleControls .calendar button{display:flex;align-items:center;justify-content:center;width:var(--target-min);height:var(--target-min);padding:0;background:transparent;border-radius:var(--radius-md);}
 #tvschedule .tvss-namespace .scheduleControls .button,
 #tvschedule .tvss-namespace .scheduleControls .searchButton{display:flex;align-items:center;justify-content:center;gap:4px;width:auto;height:var(--target-min);padding:0 12px;
   background:var(--vpm-white);color:var(--vpm-dark-blue);border:1px solid var(--vpm-dark-blue);border-radius:var(--radius-md);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;transition:background var(--dur-fast);}
@@ -68,6 +70,10 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
 #tvschedule .tvss-namespace .scheduleControls .searchContainer .searchButtonSmall{width:var(--target-min);height:var(--target-min);margin:0 0 0 8px;background:var(--vpm-dark-blue);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;}
 #tvschedule #printDay{color:var(--vpm-dark-blue);font-size:14px;text-decoration:underline;text-underline-offset:3px;}
 
+#tvschedule .searchDropdownContainer:not(.in){visibility:hidden;}
+#tvschedule .searchContainer :is(.searchClose,.programSearchClose){min-height:var(--target-min);line-height:var(--target-min)!important;}
+#tvschedule #printDay{display:inline-block;min-height:var(--target-min);line-height:var(--target-min);}
+
 /* "On now" */
 .vpm-tvs-now{display:inline-block;background:var(--vpm-yellow);color:var(--vpm-black);font-size:12px;font-weight:700;line-height:1;padding:5px 7px;border-radius:2px;}
 
@@ -75,10 +81,12 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
 .vpm-tvs-channels{display:none;}
 
 /* Date picker */
-#ui-datepicker-div{width:308px!important;padding:8px!important;border:1px solid var(--vpm-gray-500)!important;border-radius:var(--radius-md)!important;box-shadow:0 8px 24px rgba(16,24,32,.10);font-family:var(--font-sans)!important;}
+#ui-datepicker-div{box-sizing:border-box;width:318px!important;max-width:calc(100vw - 8px);padding:4px!important;border:1px solid var(--vpm-gray-500)!important;border-radius:var(--radius-md)!important;box-shadow:0 8px 24px rgba(16,24,32,.10);font-family:var(--font-sans)!important;}
 #ui-datepicker-div *{font-family:var(--font-sans)!important;}
+#ui-datepicker-div table{width:100%;margin:0;table-layout:fixed;border-collapse:collapse;}
+#ui-datepicker-div th{padding:8px 0;font-size:13px;}
 #ui-datepicker-div td{padding:0!important;}
-#ui-datepicker-div td > *{display:flex!important;align-items:center;justify-content:center;height:var(--target-min);padding:0!important;border:0!important;border-radius:var(--radius-md);background:none!important;font-size:15px;color:var(--vpm-gray-600)!important;}
+#ui-datepicker-div td > *{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;height:var(--target-min);padding:0!important;border:0!important;border-radius:var(--radius-md);background:none!important;font-size:15px;color:var(--vpm-gray-600)!important;}
 #ui-datepicker-div td a{color:var(--vpm-dark-blue)!important;font-weight:700;}
 #ui-datepicker-div td a.ui-state-active{background:var(--vpm-dark-blue)!important;color:var(--vpm-white)!important;}
 #ui-datepicker-div :is(.ui-datepicker-prev,.ui-datepicker-next){width:var(--target-min);height:var(--target-min);top:0;}
@@ -87,7 +95,10 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
 /* Search results */
 #tvschedule #searchContainer,#tvschedule #searchContainer :is(div,span,label,a){color:var(--vpm-black);}
 #tvschedule #searchContainer a,#tvschedule #searchContainer [role=button],#tvschedule .searchContainer a{color:var(--vpm-dark-blue)!important;text-decoration:underline;text-underline-offset:3px;}
-#tvschedule #searchContainer select{min-height:var(--target-min);font-size:16px;}
+#tvschedule #searchContainer select{height:var(--target-min);padding:0 8px;font-size:16px;color:var(--vpm-black);background:var(--vpm-white);border:1px solid var(--vpm-gray-500);border-radius:var(--radius-md);}
+#tvschedule #searchContainer :is(.entryShowHide,.moreEntryes[role=button]){height:auto;min-height:var(--target-min);padding:0;}
+#tvschedule #searchContainer :is(.entryShowHide,.moreEntryes[role=button]) a{display:inline-block;min-height:var(--target-min);line-height:var(--target-min);font-size:14px;font-weight:600;}
+#tvschedule #searchContainer .description{text-decoration:none;color:var(--vpm-black)!important;}
 
 /* Grid (tablet and desktop) */
 #tvschedule #scheduleV .schedulesMenu .schedulesTime{background:var(--vpm-dark-blue);font-size:14px;border-right-color:var(--vpm-white);}
@@ -106,7 +117,14 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
 #tvschedule #scheduleOverlayContent .ovDescription{font-size:15px;line-height:22px;color:var(--vpm-black);}
 #tvschedule #scheduleOverlayContent .ovSubData *{font-size:14px;color:var(--vpm-gray-600);}
 #tvschedule #scheduleOverlayContent .schedulesDarkButton :is(.arrowLeft,.arrowRight){display:none;}
-#tvschedule #scheduleOverlayContent :is(.schedulesDarkButton,.playPreview){background-color:var(--vpm-dark-blue)!important;color:var(--vpm-white)!important;border-radius:var(--radius-md);}
+#tvschedule #scheduleOverlayContent :is(.schedulesDarkButton,.playPreview){display:inline-flex;align-items:center;width:auto;height:var(--target-min);padding:0 14px;font-size:14px;font-weight:700;background-color:var(--vpm-dark-blue)!important;color:var(--vpm-white)!important;border-radius:var(--radius-md);}
+
+#tvschedule #scheduleOverlayContent :is(.schedulesDarkButton,.playPreview)[style*="none"]{display:none;}
+#tvschedule #scheduleOverlayContent .schedulesDarkButton{padding:0;}
+#tvschedule #scheduleOverlayContent .schedulesDarkButton > div{display:flex;align-items:center;height:var(--target-min);padding:0 14px;}
+#tvschedule #scheduleOverlayContent :is(.schedulesDarkButton,.playPreview) .buttonText{font-size:14px;line-height:20px;}
+#tvschedule #scheduleOverlayContent .detailCloseBtn{top:4px;right:4px;width:var(--target-min);height:var(--target-min);padding:0;border:0;border-radius:var(--radius-md);background-color:var(--vpm-gray-600);}
+#tvschedule #scheduleOverlayContent :is(.ovProgramTitle,.ovSubtitle){padding-right:48px;}
 
 /* List (phone) */
 /* 599px is where PBS itself switches from the grid to the list */
@@ -115,12 +133,12 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
   #tvschedule .tvss-namespace .scheduleControls .searchButton::after{content:"";width:20px;height:20px;background:currentColor;
     -webkit-mask:var(--search-icon) center/contain no-repeat;mask:var(--search-icon) center/contain no-repeat;}
   #tvschedule .tvss-namespace .scheduleControls{grid-template-columns:1fr 1fr var(--target-min);}
-  #tvschedule .tvss-namespace .scheduleControls .calendar{grid-column:1/3;grid-row:1;}
-  #tvschedule .tvss-namespace .scheduleControls .searchButton{grid-column:3;grid-row:1;padding:0;}
-  #tvschedule .tvss-namespace .scheduleControls .searchDropdownContainer{grid-row:2;}
-  #tvschedule .tvss-namespace .scheduleControls #buttonNow{grid-column:1;grid-row:3;}
-  #tvschedule .tvss-namespace .scheduleControls #buttonPrimetime{grid-column:2/4;grid-row:3;}
+  #tvschedule .tvss-namespace .scheduleControls .calendar{grid-column:1/-1;}
+  #tvschedule .tvss-namespace .scheduleControls .searchButton{padding:0;}
   #tvschedule .tvss-namespace .scheduleControls .searchContainer .scheduleSearchInput{width:calc(100% - 52px);min-width:0;}
+
+  #ui-datepicker-div{left:4px!important;}
+  #tvschedule #schedListView .episodeDetails > div{display:flex;align-items:center;min-height:var(--target-min);}
 
   .vpm-tvs-channels{display:grid;grid-template-columns:repeat(5,1fr);margin:4px 0 12px;border-bottom:1px solid var(--vpm-gray-200);}
   .vpm-tvs-channels button{min-height:48px;padding:0 2px;border:0;border-bottom:4px solid transparent;background:none;color:var(--vpm-gray-600);font-size:15px;font-weight:600;cursor:pointer;}
@@ -160,6 +178,14 @@ body,#tvschedule,#tvschedule *{font-family:var(--font-sans)!important;}
   #tvschedule .tvss-namespace #schedListView .tvssFooter #goToSearch{display:none;}
   #tvschedule .tvss-namespace #schedListView .tvssFooter #loadMore:not(.hidden){display:flex;align-items:center;justify-content:center;min-height:var(--target-min);border:1px solid var(--vpm-dark-blue);border-radius:var(--radius-md);color:var(--vpm-dark-blue);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;}
 }
+/* Seven dates can't each be 44px wide here, so use every pixel */
+@media all and (max-width:329px){
+  #ui-datepicker-div{max-width:100vw;padding:4px 0!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  #tvschedule *{transition:none!important;}
+}
+/* ship-lint: end */
 </style>
 </head>
 <body>
@@ -243,7 +269,28 @@ var PBS_CHROME_CONFIG = {'api_key': 'YOUR_PBS_KEY', 'widgets': {'tvschedules': {
       if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
     });
   }
-  function refresh() { channels(); decorate(); }
+  // PBS closes the details panel whenever the grid scrolls, then empties it half a second later, even if
+  // the visitor has opened another show by then. That left a spinner over the close button. Skip the late
+  // clean-up when the panel is open again.
+  function guardDetails() {
+    var proto = window.PBS && window.PBS.Schedules && window.PBS.Schedules.prototype;
+    if (!proto || !proto.closeGridOverlay || proto.closeGridOverlay.vpmGuard) return;
+    var close = proto.closeGridOverlay;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    proto.closeGridOverlay = function () {
+      if (calm && this.$ && this.$.fx) this.$.fx.off = true;
+      var later = window.setTimeout;
+      window.setTimeout = function (fn, ms) {
+        return later(function () {
+          var panel = document.getElementById('gridOverlay');
+          if (!panel || !panel.classList.contains('on')) fn();
+        }, ms);
+      };
+      try { return close.apply(this, arguments); } finally { window.setTimeout = later; }
+    };
+    proto.closeGridOverlay.vpmGuard = true;
+  }
+  function refresh() { guardDetails(); channels(); decorate(); }
   // PBS can size the grid after it scrolls to "now", which leaves a cut-off column. Line it up again
   // until the visitor starts using the grid.
   var touched = false;
